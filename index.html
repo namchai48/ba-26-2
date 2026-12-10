@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Data Analytics · 2/2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+  /* ใช้โหมดสว่าง/มืดเดียวกับสื่อทุกคาบ (bda_theme_mode) ตั้งก่อนวาดหน้าเพื่อไม่ให้หน้ากระพริบ */
+  (function(){ try{ var t=localStorage.getItem("bda_theme_mode"); if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t); }catch(e){} })();
+</script>
+<style>
+  :root{
+    --bg:#f2f5f8; --card:#ffffff; --ink:#14212b; --ink2:#334155; --muted:#566673;
+    --line:#d5dee6; --brand:#0b6e99; --brand2:#095a7d; --brand-soft:#dcedf5; --brand-ink:#0b4f6e;
+    --ok:#1f7a4d; --ok-soft:#dcf1e5;
+    --blue:#2563eb; --blue-soft:#dbeafe; --amber:#9a5b00; --amber-soft:#fbefdc; --red:#b3261e; --red-soft:#fbe3e1;
+    --violet:#7a5aa6; --violet-soft:#eee7f7; --tile:#fafcfd;
+    --shadow:0 10px 30px rgba(2,6,23,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d151c; --card:#15212b; --ink:#e3ecf2; --ink2:#cbd5e1; --muted:#98a9b6;
+      --line:#2b3b48; --brand:#5fb4dc; --brand2:#86c8e8; --brand-soft:#183446; --brand-ink:#9fd3ee;
+      --ok:#6cc79a; --ok-soft:#173327;
+      --blue:#60a5fa; --blue-soft:#132a4a; --amber:#f0b35a; --amber-soft:#3a2c17; --red:#f2908a; --red-soft:#3d1f1d;
+      --violet:#b9a0e0; --violet-soft:#261b45; --tile:#111c25;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+      --bg:#0d151c; --card:#15212b; --ink:#e3ecf2; --ink2:#cbd5e1; --muted:#98a9b6;
+      --line:#2b3b48; --brand:#5fb4dc; --brand2:#86c8e8; --brand-soft:#183446; --brand-ink:#9fd3ee;
+      --ok:#6cc79a; --ok-soft:#173327;
+      --blue:#60a5fa; --blue-soft:#132a4a; --amber:#f0b35a; --amber-soft:#3a2c17; --red:#f2908a; --red-soft:#3d1f1d;
+      --violet:#b9a0e0; --violet-soft:#261b45; --tile:#111c25;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:64px}
+  body{margin:0; font-family:Sarabun,"Noto Sans Thai",Tahoma,sans-serif; color:var(--ink); background:var(--bg); line-height:1.7; font-size:16.5px}
+  a{color:var(--brand2)}
+  header.top{position:sticky; top:0; z-index:50; backdrop-filter:blur(8px); background:rgba(14,42,71,.95); color:#fff; border-bottom:1px solid rgba(255,255,255,.08)}
+  .top-inner{max-width:1100px; margin:0 auto; padding:9px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .brand-mini{font-weight:800; letter-spacing:.4px; font-size:15px; white-space:nowrap}
+  .brand-mini span{color:#7dd3fc}
+  .status{display:flex; gap:8px; align-items:center; margin-left:auto; flex-wrap:wrap}
+  .chip{font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.1); color:#e2e8f0; white-space:nowrap; border:none; font-family:inherit; text-decoration:none; cursor:pointer}
+  .chip:hover{background:rgba(255,255,255,.18)}
+  main{max-width:1100px; margin:0 auto; padding:22px 16px 40px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:var(--shadow); margin-bottom:20px}
+  .hero{background:linear-gradient(135deg,#0e2a47,#0b6e99); color:#fff; border:none}
+  .pill{display:inline-block; font-size:13px; font-weight:700; padding:3px 12px; border-radius:999px; background:var(--brand-soft); color:var(--brand-ink)}
+  .hero .pill{background:rgba(255,255,255,.15); color:#bae6fd}
+  h1{font-size:32px; line-height:1.3; margin:10px 0 6px}
+  h2{font-size:22px; margin:0 0 4px; display:flex; align-items:center; gap:8px}
+  .lead{color:#e2e8f0; margin:0; font-size:17px}
+  .muted{color:var(--muted); font-size:14.5px}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+
+  /* ประกาศ */
+  .notice{display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-left:4px solid var(--brand); background:var(--brand-soft); padding:12px 16px; border-radius:12px; margin-bottom:10px}
+  .notice:last-child{margin-bottom:0}
+  .notice .nt{flex:1 1 260px}
+  .notice .nt b{display:block}
+  .notice .nt span{font-size:14.5px; color:var(--ink2)}
+
+  /* การ์ดแต่ละคาบ */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px}
+  .sess{display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--ink); background:var(--tile); border:1px solid var(--line); border-radius:16px; padding:18px; transition:transform .12s, border-color .12s, box-shadow .12s; position:relative}
+  a.sess:hover{transform:translateY(-2px); border-color:var(--brand); box-shadow:0 8px 22px rgba(11,110,153,.15)}
+  a.sess:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+  .sess .no{font-size:13px; font-weight:800; color:var(--brand-ink); background:var(--brand-soft); align-self:flex-start; padding:2px 10px; border-radius:999px}
+  .sess .ic{font-size:30px; line-height:1}
+  .sess .tt{font-size:19px; font-weight:800; line-height:1.35}
+  .sess .tp{font-size:14px; color:var(--muted); flex:1}
+  .sess .go{font-weight:700; color:var(--brand2); font-size:14.5px}
+  .sess.soon{opacity:.55; pointer-events:none; border-style:dashed}
+  .sess.soon .no{background:var(--line); color:var(--muted)}
+  .sess .tag{position:absolute; top:14px; right:14px; font-size:12px; font-weight:700; color:var(--violet); background:var(--violet-soft); padding:1px 8px; border-radius:999px}
+  .files{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+
+  /* สถานะการส่งงาน */
+  .sum{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; margin-bottom:16px}
+  .sum-box{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--tile)}
+  .sum-box .lb{font-weight:700; font-size:14.5px}
+  .sum-box .n{font-size:28px; font-weight:800; color:var(--brand2); line-height:1.2}
+  .sum-box .n small{font-size:14px; color:var(--muted); font-weight:600}
+  .sum-box .st{font-size:13px; color:var(--muted)}
+  .sum-box a.fm{font-size:13.5px; font-weight:700}
+  .bar{height:6px; border-radius:99px; background:var(--line); overflow:hidden; margin:6px 0 4px}
+  .bar i{display:block; height:100%; background:var(--brand)}
+  .tools{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px}
+  .tools input{flex:1 1 220px; font:inherit; padding:9px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink)}
+  .tools input:focus{outline:2px solid var(--brand); border-color:transparent}
+  .btn{font:inherit; font-weight:700; font-size:14.5px; padding:8px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; text-decoration:none; display:inline-flex; gap:6px; align-items:center}
+  .btn:hover{border-color:var(--brand)}
+  .tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px}
+  table{border-collapse:collapse; width:100%; font-size:15px}
+  th,td{padding:8px 12px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap}
+  th{background:var(--brand-soft); color:var(--brand-ink); font-weight:800; position:sticky; top:0}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:var(--tile)}
+  td.c, th.c{text-align:center}
+  .ok{display:inline-flex; gap:4px; align-items:center; font-weight:700; color:var(--ok); background:var(--ok-soft); padding:1px 10px; border-radius:999px; font-size:13.5px}
+  .no-sub{display:inline-block; font-weight:700; color:var(--red); background:var(--red-soft); padding:1px 10px; border-radius:999px; font-size:13.5px}
+  .late{color:var(--amber); background:var(--amber-soft)}
+  .when{display:block; font-size:12px; color:var(--muted)}
+  .note{border-left:4px solid var(--amber); background:var(--amber-soft); padding:10px 14px; border-radius:10px; font-size:14.5px; margin:10px 0}
+  .note.info{border-color:var(--blue); background:var(--blue-soft)}
+  .empty{padding:22px; text-align:center; color:var(--muted)}
+  footer{max-width:1100px; margin:0 auto; padding:0 16px 30px; text-align:center; color:var(--muted); font-size:13.5px}
+  @media (max-width:640px){ h1{font-size:25px} .card{padding:17px} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-mini">BUSINESS <span>DATA ANALYTICS</span> · 2/2569</div>
+    <div class="status">
+      <a class="chip" href="#media">📚 สื่อการสอน</a>
+      <a class="chip" href="#submit">📤 สถานะการส่งงาน</a>
+      <button class="chip" id="themeBtn" type="button" title="สลับโหมดสว่าง/มืด">🌓</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card hero">
+    <span class="pill">คณะโลจิสติกส์ · มหาวิทยาลัยบูรพา · ภาคเรียนที่ 2/2569</span>
+    <h1>Business Data Analytics</h1>
+    <p class="lead">หน้ารวมสื่อการสอนทุกครั้ง กดเลือกครั้งที่ต้องการเพื่อเปิดสื่อ และตรวจสอบสถานะการส่งงานของตัวเองได้ด้านล่าง</p>
+  </section>
+
+  <section class="card" id="notice" hidden>
+    <h2>📢 ประกาศ</h2>
+    <div id="noticeList" style="margin-top:10px"></div>
+  </section>
+
+  <section class="card" id="media">
+    <div class="sec-head">
+      <div>
+        <h2>📚 สื่อการสอน</h2>
+        <div class="muted">สื่อเปิดในเบราว์เซอร์ได้ทันที ไฟล์ข้อมูลสำหรับลงมือทำอยู่ในโฟลเดอร์ไฟล์แบบฝึกหัด</div>
+      </div>
+      <a class="btn" id="filesBtn" href="#" target="_blank" rel="noopener" hidden>📥 โฟลเดอร์ไฟล์แบบฝึกหัด</a>
+    </div>
+    <div class="grid" id="sessGrid"></div>
+  </section>
+
+  <section class="card" id="submit">
+    <div class="sec-head">
+      <div>
+        <h2>📤 สถานะการส่งงาน</h2>
+        <div class="muted" id="updInfo">กำลังโหลดข้อมูล…</div>
+      </div>
+      <button class="btn" id="reloadBtn" type="button">🔄 โหลดใหม่</button>
+    </div>
+    <div class="sum" id="sumGrid"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="🔎 ค้นหาด้วยรหัสนิสิตหรือชื่อ" autocomplete="off">
+    </div>
+    <div class="tbl-wrap"><table id="tbl"></table></div>
+    <div class="note info">ข้อมูลจาก Google Form อาจใช้เวลาสักครู่ (ไม่เกิน 5 นาที) กว่าจะแสดงในตารางนี้ ถ้าส่งแล้วแต่ไม่ขึ้นเกิน 1 วัน ให้แจ้งผู้สอน</div>
+  </section>
+</main>
+
+<footer>
+  Business Data Analytics · ผู้สอน Namchai Sokai (P'Jack) · คณะโลจิสติกส์ มหาวิทยาลัยบูรพา · ภาคเรียนที่ 2/2569
+</footer>
+
+<script>
+/* ======================= ตั้งค่า (แก้เฉพาะส่วนนี้) =======================
+   - เพิ่มสื่อครั้งใหม่: เพิ่ม 1 แถวใน SESSIONS (url = ลิงก์สื่อ เช่น "class3")
+   - งานที่ต้องส่ง: ใส่ใน work ของครั้งนั้น
+       form     = ลิงก์ Google Form ให้นิสิตกดส่ง
+       csv      = ลิงก์ CSV ของชีตคำตอบ (ว่างไว้ = ยังไม่แสดงสถานะ)
+                  ชีตที่แชร์ "ทุกคนที่มีลิงก์ดูได้":
+                  https://docs.google.com/spreadsheets/d/<ID>/gviz/tq?tqx=out:csv&gid=<GID>&tq=select%20A%2CB
+       deadline = กำหนดส่ง เช่น "2026-12-20T23:59" (ว่างไว้ = ไม่ตรวจส่งช้า)
+   - ROSTER_CSV = ลิงก์ CSV รายชื่อนิสิตทั้งห้อง (ว่างไว้ = แสดงเฉพาะคนที่ส่งแล้ว)
+   - PLAN = หัวข้อคาบที่ยังไม่เปิด (แสดงเป็นการ์ดล็อก)
+   - NOTICES = ประกาศด้านบน (ใส่ url แล้วจึงแสดง)
+========================================================================= */
+const FILES_URL = "https://drive.google.com/drive/folders/1J2tcWlqCABxxULzuovzTBbVmkqUdpKiU?usp=sharing";
+
+const SESSIONS = [
+  { no:1, icon:"📊", title:"Introduction & Excel พื้นฐาน",
+    topics:"กรอบ Data Analytics 4 ระดับ · ธรรมาภิบาลข้อมูล & PDPA · ฟังก์ชันพื้นฐาน · COUNTIFS · PivotTable",
+    url:"class1", work:null },
+  { no:2, icon:"🧹", title:"Power Query",
+    topics:"รวมข้อมูล 3 คลัง · ทำความสะอาด · Append / Merge · From Folder · Data Model",
+    url:"class2",
+    work:{ name:"รายงาน Power Query",
+           form:"https://docs.google.com/forms/d/e/1FAIpQLSeYqg7VVUk-1HJYLAIlAkuFzGp9eSTcVUa5vN_vnBwe1OWj2w/viewform",
+           csv:"", deadline:"" } },
+  // { no:3, icon:"📈", title:"Power BI & DAX",
+  //   topics:"Data Model · Measure · DAX · แดชบอร์ดผลการดำเนินงานคลังสินค้า · สั่ง Project 1",
+  //   url:"class3",
+  //   work:{ name:"แดชบอร์ด Power BI", form:"", csv:"", deadline:"" } },
+];
+
+const PLAN = {
+  3:"Power BI & DAX", 4:"สถิติเพื่อการวินิจฉัย", 5:"หาต้นตอปัญหา & Storytelling", 6:"SQL",
+  7:"Project 1 + ทบทวนกลางภาค", 8:"Python พื้นฐาน", 9:"Pandas & Matplotlib", 10:"Linear Regression",
+  11:"Classification (KNN)", 12:"Clustering (K-Means)", 13:"Tree-based Models", 14:"Prescriptive · Project 2"
+};
+const UPCOMING = 2;   // จำนวนการ์ด "เร็ว ๆ นี้" ที่แสดงต่อท้าย
+
+const NOTICES = [
+  { icon:"🚌", title:"ลงทะเบียนเลือกกลุ่มไปดูงาน", text:"กลุ่มละไม่เกิน 45 คน ลงได้คนละ 1 ครั้ง", url:"" },
+];
+
+const ROSTER_CSV = "";
+/* ======================================================================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* โหมดสว่าง/มืด ใช้ key เดียวกับสื่อทุกคาบ */
+(function(){
+  const k = "bda_theme_mode", root = document.documentElement, btn = $("#themeBtn");
+  const cur = () => root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const label = () => { btn.textContent = cur()==="dark" ? "☀️" : "🌙"; };
+  btn.onclick = () => { const t = cur()==="dark" ? "light" : "dark"; root.dataset.theme = t; try{ localStorage.setItem(k,t); }catch(e){} label(); };
+  label();
+})();
+
+/* ประกาศ */
+(function(){
+  const list = NOTICES.filter(n => n.url);
+  if(!list.length) return;
+  $("#noticeList").innerHTML = list.map(n => `
+    <div class="notice">
+      <div class="nt"><b>${n.icon||"📢"} ${esc(n.title)}</b><span>${esc(n.text||"")}</span></div>
+      <a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">เปิดลิงก์ →</a>
+    </div>`).join("");
+  $("#notice").hidden = false;
+})();
+
+/* การ์ดสื่อแต่ละคาบ */
+(function(){
+  if(FILES_URL){ $("#filesBtn").href = FILES_URL; $("#filesBtn").hidden = false; }
+  let h = SESSIONS.map(s => `
+    <a class="sess" href="${esc(s.url)}" target="_blank" rel="noopener">
+      ${s.work ? `<span class="tag">📤 มีงานส่ง</span>` : ""}
+      <span class="no">ครั้งที่ ${s.no}</span>
+      <span class="ic">${s.icon||"📘"}</span>
+      <span class="tt">${esc(s.title)}</span>
+      <span class="tp">${esc(s.topics||"")}</span>
+      <span class="go">เปิดสื่อ →</span>
+    </a>`).join("");
+  const last = SESSIONS.length ? SESSIONS[SESSIONS.length-1].no : 0;
+  for(let i=1; i<=UPCOMING && last+i<=14; i++){
+    const n = last+i;
+    h += `<div class="sess soon" aria-disabled="true"><span class="no">ครั้งที่ ${n}</span><span class="ic">🔒</span><span class="tt">${esc(PLAN[n]||"เร็ว ๆ นี้")}</span><span class="tp">สื่อจะเปิดให้ในสัปดาห์ที่สอน</span></div>`;
+  }
+  $("#sessGrid").innerHTML = h;
+})();
+
+/* ---------- CSV ---------- */
+function parseCSV(text){
+  const rows=[]; let row=[], f="", q=false;
+  text = text.replace(/^﻿/,"");
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f=""; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=""; }
+    else f+=c;
+  }
+  if(f!==""||row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()!==""));
+}
+const findCol = (hdr, re, not) => hdr.findIndex(h => re.test(h) && !(not && not.test(h)));
+function normId(v){ const s=String(v||"").trim(); const m=s.match(/\d{6,}/); return m ? m[0] : s.toUpperCase(); }
+
+/* วันที่จาก Google Sheets: "11/24/2026 14:02:04" (ด/ว/ป) หรือ "24/11/2026 14:02:04" (ว/ด/ป) */
+const DT_RE = /(\d{1,2})\/(\d{1,2})\/(\d{4})[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?/;
+function detectOrder(vals){
+  for(const v of vals){ const m=String(v||"").match(DT_RE); if(!m) continue; if(+m[1]>12) return "dm"; if(+m[2]>12) return "md"; }
+  return "md";
+}
+function parseWhen(s, order){
+  if(!s) return null;
+  const m=String(s).match(DT_RE);
+  if(m){ let y=+m[3]; if(y>2400) y-=543; const [mo,d] = order==="dm" ? [+m[2],+m[1]] : [+m[1],+m[2]]; return new Date(y, mo-1, d, +m[4], +m[5], +(m[6]||0)); }
+  const iso=Date.parse(s); return isNaN(iso) ? null : new Date(iso);
+}
+const fmtWhen = d => d ? d.toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "";
+
+/* ชีตที่แชร์ด้วยลิงก์ (gviz) → โหลดแบบ JSONP ใช้ได้ทั้งบนเว็บและเปิดไฟล์ในเครื่อง ไม่ติด CORS */
+let _gvN=0;
+function fetchGviz(url){
+  return new Promise((resolve,reject)=>{
+    const cb="__gv"+(++_gvN)+"_"+Date.now();
+    const u=url.replace(/tqx=[^&]*/, "tqx=out:json;responseHandler:"+cb) + "&_t="+Date.now();
+    const sc=document.createElement("script");
+    const done=(fn,v)=>{ clearTimeout(tm); delete window[cb]; sc.remove(); fn(v); };
+    const tm=setTimeout(()=>done(reject,new Error("หมดเวลา")),15000);
+    window[cb]=resp=>{
+      if(!resp || resp.status==="error") return done(reject,new Error((resp&&resp.errors&&resp.errors[0]&&resp.errors[0].detailed_message)||"ชีตไม่อนุญาตให้อ่าน"));
+      const t=resp.table;
+      const hdr=t.cols.map((c,i)=>c.label||c.id||("col"+i));
+      const rows=t.rows.map(r=>(r.c||[]).map(c=> c==null ? "" : String(c.f!=null ? c.f : (c.v!=null ? c.v : ""))));
+      done(resolve,[hdr,...rows]);
+    };
+    sc.onerror=()=>done(reject,new Error("เชื่อมต่อ Google Sheets ไม่ได้"));
+    sc.src=u; document.head.appendChild(sc);
+  });
+}
+async function fetchCSV(url){
+  if(/\/gviz\/tq/.test(url)) return fetchGviz(url);
+  const u=url+(url.includes("?")?"&":"?")+"_t="+Date.now();
+  const r=await fetch(u,{cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  const t=await r.text();
+  if(/^\s*<(!doctype|html)/i.test(t)) throw new Error("ไม่ใช่ไฟล์ CSV (ตรวจว่าเผยแพร่เป็น CSV แล้ว)");
+  return parseCSV(t);
+}
+
+/* อ่านชีตคำตอบ → Map(id → {name, when, count})
+   รองรับคอลัมน์รหัสแยก หรือคอลัมน์เดียวแบบ "6809xxxx นายสมชาย ใจดี" โดยไม่นับคอลัมน์ผู้ตรวจ/ไฟล์/อีเมล */
+const SKIP_COL=/ผู้ตรวจ|ตรวจ|reviewer|ลิงก์|ลิงค์|link|รูป|ไฟล์|file|อีเมล|email/i;
+function splitIdName(v){
+  const s=String(v||"").trim(); const m=s.match(/\d{6,}/);
+  return { id: m ? m[0] : "", name: m ? s.replace(m[0],"").replace(/^[\s\-–:·,]+/,"").trim() : s };
+}
+function readResponses(rows){
+  const hdr=rows[0].map(h=>h.trim()), data=rows.slice(1);
+  const iTs=findCol(hdr,/timestamp|ประทับเวลา/i);
+  let iId=findCol(hdr,/รหัส|student\s*id|^id$/i, SKIP_COL);
+  if(iId<0){ iId=hdr.findIndex((h,i)=> i!==iTs && !SKIP_COL.test(h) && data.filter(r=>/\d{8}/.test(r[i]||"")).length >= Math.max(1,data.length*0.6)); }
+  if(iId<0 && data.length===0) iId=hdr.findIndex((h,i)=> i!==iTs && !SKIP_COL.test(h));
+  if(iId<0) throw new Error("ไม่พบคอลัมน์รหัสนิสิต");
+  let iName=findCol(hdr,/ชื่อ|name/i,/รหัส|ไฟล์|file|ผู้|user|อีเมล|email|กลุ่ม|group|ตรวจ/);
+  if(iName===iId) iName=-1;
+  const order = iTs>=0 ? detectOrder(data.map(r=>r[iTs])) : "md";
+  const map=new Map();
+  for(const r of data){
+    const sp=splitIdName(r[iId]); const id=sp.id || normId(r[iId]); if(!id) continue;
+    const when = iTs>=0 ? parseWhen(r[iTs],order) : null;
+    const name = (iName>=0 ? (r[iName]||"").trim() : "") || (sp.id ? sp.name : "");
+    const p=map.get(id);
+    if(!p) map.set(id,{name,when,count:1});
+    else { p.count++; if(name && !p.name) p.name=name; if(when && (!p.when || when>p.when)) p.when=when; }
+  }
+  return map;
+}
+
+/* ---------- สถานะ ---------- */
+const WORK = SESSIONS.filter(s=>s.work).map(s=>({no:s.no, ...s.work}));
+let STATE = {students:new Map(), data:{}, err:{}, hasRoster:false};
+
+async function loadStatus(){
+  $("#updInfo").textContent="กำลังโหลดข้อมูล…";
+  const jobs = WORK.map(async w=>{
+    if(!w.csv){ STATE.err[w.no]="ยังไม่เปิดแสดงสถานะ"; return; }
+    try{ STATE.data[w.no]=readResponses(await fetchCSV(w.csv)); delete STATE.err[w.no]; }
+    catch(e){ STATE.err[w.no]="โหลดไม่สำเร็จ ("+e.message+")"; }
+  });
+  let roster=null;
+  if(ROSTER_CSV){
+    jobs.push(fetchCSV(ROSTER_CSV).then(rows=>{
+      const hdr=rows[0]; let iId=findCol(hdr,/รหัส|id/i); const iN=findCol(hdr,/ชื่อ|name/i,/รหัส/);
+      if(iId<0) iId=0;
+      roster=rows.slice(1).map(r=>({id:normId(r[iId]), name: iN>=0 ? (r[iN]||"").trim() : ""})).filter(x=>x.id);
+    }).catch(()=>{}));
+  }
+  await Promise.all(jobs);
+  const st=new Map();
+  if(roster){ roster.forEach(x=>st.set(x.id,{name:x.name})); STATE.hasRoster=true; }
+  for(const w of WORK){
+    const m=STATE.data[w.no]; if(!m) continue;
+    for(const [id,v] of m){ if(!st.has(id)) st.set(id,{name:v.name}); else if(!st.get(id).name && v.name) st.get(id).name=v.name; }
+  }
+  STATE.students=new Map([...st.entries()].sort((a,b)=>a[0].localeCompare(b[0])));
+  $("#updInfo").textContent="อัปเดตล่าสุด "+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})+" น.";
+  renderSummary(); renderTable();
+}
+
+function renderSummary(){
+  if(!WORK.length){ $("#sumGrid").innerHTML=""; return; }
+  const total = STATE.hasRoster ? STATE.students.size : null;
+  $("#sumGrid").innerHTML = WORK.map(w=>{
+    const m=STATE.data[w.no], err=STATE.err[w.no];
+    const n = m ? m.size : 0;
+    const dl = w.deadline ? `กำหนดส่ง ${fmtWhen(new Date(w.deadline))}` : "";
+    const pct = total ? Math.round(n/total*100) : 0;
+    return `<div class="sum-box">
+      <div class="lb">ครั้งที่ ${w.no} · ${esc(w.name)}</div>
+      ${m ? `<div class="n">${n}${total ? ` <small>/ ${total} คน</small>` : ` <small>คนส่งแล้ว</small>`}</div>
+             ${total ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ""}`
+          : `<div class="st">⏳ ${esc(err||"")}</div>`}
+      ${dl ? `<div class="st">🗓️ ${dl}</div>` : ""}
+      ${w.form ? `<a class="fm" href="${esc(w.form)}" target="_blank" rel="noopener">📤 ส่งงานที่ Google Form →</a>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function cell(w,id){
+  const m=STATE.data[w.no];
+  if(!m) return `<span class="muted">–</span>`;
+  const v=m.get(id);
+  if(!v) return `<span class="no-sub">✗ ยังไม่ส่ง</span>`;
+  const late = w.deadline && v.when && v.when > new Date(w.deadline);
+  return `<span class="ok ${late?"late":""}">✓ ${late?"ส่งช้า":"ส่งแล้ว"}</span>${v.when ? `<span class="when">${fmtWhen(v.when)}${v.count>1 ? ` · ส่ง ${v.count} ครั้ง` : ""}</span>` : ""}`;
+}
+
+function renderTable(){
+  const q=$("#q").value.trim().toLowerCase();
+  const anyData=WORK.some(w=>STATE.data[w.no]);
+  const showName=[...STATE.students.values()].some(v=>v.name);
+  const head=`<thead><tr><th>#</th><th>รหัสนิสิต</th>${showName?"<th>ชื่อ</th>":""}${WORK.map(w=>`<th class="c">ครั้งที่ ${w.no}<br><span style="font-weight:600;font-size:12.5px">${esc(w.name)}</span></th>`).join("")}</tr></thead>`;
+  const cols=2+(showName?1:0)+WORK.length;
+  if(!anyData && !STATE.hasRoster){
+    $("#tbl").innerHTML=head+`<tbody><tr><td colspan="${cols}" class="empty">ยังไม่มีข้อมูลการส่งงานให้แสดง</td></tr></tbody>`;
+    return;
+  }
+  const rows=[...STATE.students.entries()].filter(([id,v])=>!q || id.toLowerCase().includes(q) || (v.name||"").toLowerCase().includes(q));
+  const body = rows.length
+    ? rows.map(([id,v],i)=>`<tr><td>${i+1}</td><td><b>${esc(id)}</b></td>${showName?`<td>${esc(v.name||"")}</td>`:""}${WORK.map(w=>`<td class="c">${cell(w,id)}</td>`).join("")}</tr>`).join("")
+    : `<tr><td colspan="${cols}" class="empty">ไม่พบ “${esc(q)}” ${STATE.hasRoster?"ในรายชื่อ":"ในรายการที่ส่งแล้ว อาจยังไม่ได้ส่งงาน"}</td></tr>`;
+  $("#tbl").innerHTML=head+"<tbody>"+body+"</tbody>";
+}
+
+$("#q").addEventListener("input", renderTable);
+$("#reloadBtn").onclick = loadStatus;
+loadStatus();
+</script>
+</body>
+</html>
