@@ -81,6 +81,34 @@
   .sess .tag{position:absolute; top:14px; right:14px; font-size:12px; font-weight:700; color:var(--violet); background:var(--violet-soft); padding:1px 8px; border-radius:999px}
   .files{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
 
+  /* แท็บ ส่งงาน / แผนการสอน */
+  .tabbar{display:flex; gap:6px; padding:5px; background:var(--bg); border:1px solid var(--line); border-radius:14px; margin-bottom:20px}
+  .tabbar button{flex:1; font:inherit; font-weight:800; font-size:16px; padding:10px 12px; border:none; border-radius:10px; background:transparent; color:var(--muted); cursor:pointer}
+  .tabbar button:hover{color:var(--ink)}
+  .tabbar button[aria-selected="true"]{background:var(--card); color:var(--brand-ink); box-shadow:0 2px 8px rgba(2,6,23,.08)}
+  .tabbar button:focus-visible{outline:3px solid var(--brand); outline-offset:1px}
+
+  /* แผนการสอน */
+  .phase{font-weight:800; font-size:15px; color:var(--brand-ink); margin:18px 0 8px; display:flex; gap:8px; align-items:center}
+  .phase:first-of-type{margin-top:4px}
+  .phase.p2{color:var(--violet)}
+  ol.plan{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+  ol.plan li{display:flex; gap:14px; align-items:flex-start; border:1px solid var(--line); border-radius:14px; padding:12px 14px; background:var(--tile)}
+  ol.plan li .num{flex:0 0 38px; height:38px; border-radius:12px; display:grid; place-items:center; font-weight:800; font-size:17px; background:var(--brand-soft); color:var(--brand-ink)}
+  ol.plan li.p2 .num{background:var(--violet-soft); color:var(--violet)}
+  ol.plan li .bd{flex:1; min-width:0}
+  ol.plan li .tp{font-weight:800; line-height:1.45}
+  ol.plan li .oc{font-size:14.5px; color:var(--muted)}
+  ol.plan li .act{flex:0 0 auto; align-self:center}
+  ol.plan li a.open{font-weight:700; font-size:14px; text-decoration:none; color:#fff; background:var(--brand); padding:5px 12px; border-radius:10px; white-space:nowrap}
+  ol.plan li a.open:hover{background:var(--brand2)}
+  :root[data-theme="dark"] ol.plan li a.open{color:#08141c}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) ol.plan li a.open{color:#08141c} }
+  ol.plan li .wait{font-size:12.5px; color:var(--muted); white-space:nowrap}
+  ol.plan li.has{border-color:var(--brand)}
+  ol.plan li.exam{justify-content:center; background:var(--amber-soft); border-color:transparent; color:var(--amber); font-weight:800; padding:8px}
+  @media (max-width:640px){ ol.plan li{flex-wrap:wrap} ol.plan li .act{flex-basis:100%; padding-left:52px} }
+
   /* สถานะการส่งงาน */
   .sum{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; margin-bottom:16px}
   .sum-box{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--tile)}
@@ -121,7 +149,8 @@
     <div class="brand-mini">BUSINESS <span>DATA ANALYTICS</span> · 2/2569</div>
     <div class="status">
       <a class="chip" href="#media">📚 สื่อการสอน</a>
-      <a class="chip" href="#submit">📤 สถานะการส่งงาน</a>
+      <a class="chip" href="#submit">📤 การส่งงาน</a>
+      <a class="chip" href="#plan">🗓️ แผนการสอน</a>
       <button class="chip" id="themeBtn" type="button" title="สลับโหมดสว่าง/มืด">🌓</button>
     </div>
   </div>
@@ -150,20 +179,36 @@
     <div class="grid" id="sessGrid"></div>
   </section>
 
-  <section class="card" id="submit">
-    <div class="sec-head">
-      <div>
-        <h2>📤 สถานะการส่งงาน</h2>
-        <div class="muted" id="updInfo">กำลังโหลดข้อมูล…</div>
+  <section class="card" id="info">
+    <span id="submit"></span><span id="plan"></span>
+    <div class="tabbar" role="tablist" aria-label="เลือกข้อมูลที่ต้องการดู">
+      <button type="button" role="tab" id="tab-submit" data-tab="submit" aria-controls="pane-submit" aria-selected="true">📤 ตรวจสอบการส่งงาน</button>
+      <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="pane-plan" aria-selected="false">🗓️ แผนการสอน</button>
+    </div>
+    <div class="pane" id="pane-submit" role="tabpanel" aria-labelledby="tab-submit">
+      <div class="sec-head">
+        <div>
+          <h2>📤 สถานะการส่งงาน</h2>
+          <div class="muted" id="updInfo">กำลังโหลดข้อมูล…</div>
+        </div>
+        <button class="btn" id="reloadBtn" type="button">🔄 โหลดใหม่</button>
       </div>
-      <button class="btn" id="reloadBtn" type="button">🔄 โหลดใหม่</button>
+      <div class="sum" id="sumGrid"></div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="🔎 ค้นหาด้วยรหัสนิสิตหรือชื่อ" autocomplete="off">
+      </div>
+      <div class="tbl-wrap"><table id="tbl"></table></div>
+      <div class="note info">ข้อมูลจาก Google Form อาจใช้เวลาสักครู่ (ไม่เกิน 5 นาที) กว่าจะแสดงในตารางนี้ ถ้าส่งแล้วแต่ไม่ขึ้นเกิน 1 วัน ให้แจ้งผู้สอน</div>
     </div>
-    <div class="sum" id="sumGrid"></div>
-    <div class="tools">
-      <input id="q" type="search" placeholder="🔎 ค้นหาด้วยรหัสนิสิตหรือชื่อ" autocomplete="off">
+    <div class="pane" id="pane-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+      <div class="sec-head">
+        <div>
+          <h2>🗓️ แผนการสอน 14 ครั้ง</h2>
+          <div class="muted">ภาพรวมทั้งภาคเรียน ครั้งที่มีสื่อแล้วกดเปิดได้จากปุ่มด้านขวา</div>
+        </div>
+      </div>
+      <div id="planList"></div>
     </div>
-    <div class="tbl-wrap"><table id="tbl"></table></div>
-    <div class="note info">ข้อมูลจาก Google Form อาจใช้เวลาสักครู่ (ไม่เกิน 5 นาที) กว่าจะแสดงในตารางนี้ ถ้าส่งแล้วแต่ไม่ขึ้นเกิน 1 วัน ให้แจ้งผู้สอน</div>
   </section>
 </main>
 
@@ -181,7 +226,7 @@
                   https://docs.google.com/spreadsheets/d/<ID>/gviz/tq?tqx=out:csv&gid=<GID>&tq=select%20A%2CB
        deadline = กำหนดส่ง เช่น "2026-12-20T23:59" (ว่างไว้ = ไม่ตรวจส่งช้า)
    - ROSTER_CSV = ลิงก์ CSV รายชื่อนิสิตทั้งห้อง (ว่างไว้ = แสดงเฉพาะคนที่ส่งแล้ว)
-   - PLAN = หัวข้อคาบที่ยังไม่เปิด (แสดงเป็นการ์ดล็อก)
+   - PLAN / PHASES = แผนการสอน 14 ครั้ง (แท็บแผนการสอน และชื่อการ์ดที่ยังล็อก)
    - NOTICES = ประกาศด้านบน (ใส่ url แล้วจึงแสดง)
 ========================================================================= */
 const FILES_URL = "https://drive.google.com/drive/folders/1J2tcWlqCABxxULzuovzTBbVmkqUdpKiU?usp=sharing";
@@ -193,20 +238,55 @@ const SESSIONS = [
   { no:2, icon:"🧹", title:"Power Query",
     topics:"รวมข้อมูล 3 คลัง · ทำความสะอาด · Append / Merge · From Folder · Data Model",
     url:"class2",
-    work:{ name:"รายงาน Power Query",
+    work:{ name:"แบบฝึกหัด Power Query",
            form:"https://docs.google.com/forms/d/e/1FAIpQLSeYqg7VVUk-1HJYLAIlAkuFzGp9eSTcVUa5vN_vnBwe1OWj2w/viewform",
-           csv:"", deadline:"" } },
-  // { no:3, icon:"📈", title:"Power BI & DAX",
-  //   topics:"Data Model · Measure · DAX · แดชบอร์ดผลการดำเนินงานคลังสินค้า · สั่ง Project 1",
-  //   url:"class3",
-  //   work:{ name:"แดชบอร์ด Power BI", form:"", csv:"", deadline:"" } },
+           // ชีตคำตอบ (Sheet1) แชร์แบบทุกคนที่มีลิงก์ดูได้ · ดึงเฉพาะคอลัมน์ A (เวลา) และ B (รหัส + ชื่อ)
+           csv:"https://docs.google.com/spreadsheets/d/1c46GDY9W7D77VQyhJXOgCrpReedUuy1QXAPMjil_QYM/gviz/tq?tqx=out:csv&gid=106716585&tq=select%20A%2CB",
+           deadline:"" } },
+  { no:3, icon:"📈", title:"Power BI & DAX",
+    topics:"Data Model · Measure · DAX · แดชบอร์ดผลการดำเนินงานคลังสินค้า",
+    url:"class3",
+    work:null }, // เมื่อมีฟอร์มส่งงาน: work:{ name:"แดชบอร์ด Power BI", form:"", csv:"", deadline:"" }
+  // { no:4, icon:"🔬", title:"สถิติเพื่อการวินิจฉัย",
+  //   topics:"Drill-down · Box plot · Outlier · t-test · ANOVA · Correlation · Simpson’s Paradox · สั่ง Project 1",
+  //   url:"class4",
+  //   work:{ name:"ทดสอบสมมติฐานเคสคลัง B", form:"", csv:"", deadline:"" } },
 ];
 
-const PLAN = {
-  3:"Power BI & DAX", 4:"สถิติเพื่อการวินิจฉัย", 5:"หาต้นตอปัญหา & Storytelling", 6:"SQL",
-  7:"Project 1 + ทบทวนกลางภาค", 8:"Python พื้นฐาน", 9:"Pandas & Matplotlib", 10:"Linear Regression",
-  11:"Classification (KNN)", 12:"Clustering (K-Means)", 13:"Tree-based Models", 14:"Prescriptive · Project 2"
-};
+const PLAN = [
+  { no:1,  short:"Introduction & Excel พื้นฐาน", title:"Introduction · กรอบ Data Analytics 4 ระดับ · Excel พื้นฐาน",
+    oc:"อธิบายกรอบ 4 ระดับกับงานคลังสินค้า ใช้ฟังก์ชัน Excel, COUNTIFS และ PivotTable สรุปข้อมูลคำสั่งซื้อ และรู้หลัก PDPA" },
+  { no:2,  short:"Power Query", title:"Power Query: รวม ทำความสะอาด และสร้าง Data Model",
+    oc:"ทำความสะอาดข้อมูล รวมตารางด้วย Append / Merge / From Folder เพิ่มสถานะ SLA และโหลดเข้า Data Model" },
+  { no:3,  short:"Power BI & DAX", title:"Power BI & DAX: แดชบอร์ดผลการดำเนินงานคลังสินค้า",
+    oc:"จัด Star Schema เขียน Measure / CALCULATE / Time Intelligence และออกแบบแดชบอร์ด KPI 3 แถว" },
+  { no:4,  short:"สถิติเพื่อการวินิจฉัย", title:"สถิติเพื่อการวินิจฉัย: เปรียบเทียบกลุ่มและทดสอบสมมติฐาน",
+    oc:"Drill-down หาจุดที่ปัญหากระจุก อ่าน Box plot หา Outlier ใช้ t-test / ANOVA คู่กับขนาดผลต่าง และระวัง Simpson’s Paradox" },
+  { no:5,  short:"หาต้นตอปัญหา & Storytelling", title:"Diagnostic: หาต้นตอปัญหา (Root Cause Analysis) และ Data Storytelling",
+    oc:"ใช้ Hypothesis Tree, Pareto, Waterfall, Fishbone และ 5 Whys หาต้นตอ แล้วเขียนรายงานที่ตีมูลค่าเป็นเงิน" },
+  { no:6,  short:"SQL", title:"SQL: ถามคำถามกับฐานข้อมูลคลังสินค้า",
+    oc:"เขียน SELECT / WHERE / GROUP BY / HAVING และ JOIN หลายตารางจาก warehouse_db" },
+  { no:7,  short:"Project 1 + ทบทวนกลางภาค", title:"นำเสนอ Project 1 และทบทวนก่อนสอบกลางภาค",
+    oc:"นำเสนอข้อสรุปและข้อเสนอจากข้อมูล เชื่อมเครื่องมือครึ่งแรกเข้ากับกรอบ 4 ระดับ และรู้แนวข้อสอบ" },
+  { no:8,  short:"Python พื้นฐาน", title:"Python พื้นฐานกับข้อมูลคลังสินค้า",
+    oc:"ใช้ตัวแปร if / elif / else, list, dict, ลูป และเขียนฟังก์ชันใน Colab" },
+  { no:9,  short:"Pandas & Matplotlib", title:"Pandas & Matplotlib: ทำงาน Excel / Power BI ด้วยโค้ด",
+    oc:"อ่าน กรอง จัดการค่าว่าง groupby / pivot_table พล็อตกราฟภาษาไทย และบันทึกกลับเป็น Excel" },
+  { no:10, short:"Linear Regression", title:"Machine Learning & Linear Regression",
+    oc:"ทำ ML workflow พยากรณ์ยอดสั่งซื้อรายวัน วัดผลด้วย MAE / RMSE / R² เทียบ baseline และใช้ cross-validation" },
+  { no:11, short:"Classification (KNN)", title:"Classification: ออเดอร์นี้จะส่งช้าไหม (KNN)",
+    oc:"เลือก feature โดยไม่ให้ leakage ทำ Encoding / Scaling สร้าง KNN และอ่าน Confusion Matrix, Precision / Recall" },
+  { no:12, short:"Clustering (K-Means)", title:"Clustering: K-Means แบ่งกลุ่มลูกค้า",
+    oc:"ปรับสเกล เลือก K ด้วย Elbow / Silhouette ตั้งชื่อกลุ่มลูกค้า และเสนอการใช้งานทางธุรกิจ" },
+  { no:13, short:"Tree-based Models", title:"Tree-based Models & Feature Importance",
+    oc:"อ่าน Decision Tree เทียบ Random Forest กับ XGBoost อธิบาย Feature Importance และเลือกโมเดลที่ดีที่สุด" },
+  { no:14, short:"Prescriptive · Project 2", title:"Prescriptive Analytics · นำเสนอ Project 2 · ทบทวนปลายภาค",
+    oc:"แปลงปัญหาจัดสรรสินค้าจาก 3 คลังเป็นตัวแปร–เป้าหมาย–ข้อจำกัด อ่านผล Optimization และนำเสนอ Project 2" },
+];
+const PHASES = [
+  { from:1, to:7,  cls:"p1", label:"ช่วงที่ 1 · ครั้งที่ 1–7 · Descriptive & Diagnostic ด้วย Excel, Power BI, สถิติ และ SQL", exam:"📝 สอบกลางภาค (เนื้อหาครั้งที่ 1–6)" },
+  { from:8, to:14, cls:"p2", label:"ช่วงที่ 2 · ครั้งที่ 8–14 · Python, Machine Learning และ Prescriptive Analytics", exam:"📝 สอบปลายภาค (เนื้อหาครั้งที่ 8–14)" },
+];
 const UPCOMING = 2;   // จำนวนการ์ด "เร็ว ๆ นี้" ที่แสดงต่อท้าย
 
 const NOTICES = [
@@ -255,10 +335,37 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
   const last = SESSIONS.length ? SESSIONS[SESSIONS.length-1].no : 0;
   for(let i=1; i<=UPCOMING && last+i<=14; i++){
     const n = last+i;
-    h += `<div class="sess soon" aria-disabled="true"><span class="no">ครั้งที่ ${n}</span><span class="ic">🔒</span><span class="tt">${esc(PLAN[n]||"เร็ว ๆ นี้")}</span><span class="tp">สื่อจะเปิดให้ในสัปดาห์ที่สอน</span></div>`;
+    h += `<div class="sess soon" aria-disabled="true"><span class="no">ครั้งที่ ${n}</span><span class="ic">🔒</span><span class="tt">${esc((PLAN.find(p=>p.no===n)||{}).short||"เร็ว ๆ นี้")}</span><span class="tp">สื่อจะเปิดให้ในสัปดาห์ที่สอน</span></div>`;
   }
   $("#sessGrid").innerHTML = h;
 })();
+
+/* แผนการสอน */
+(function(){
+  const open = new Map(SESSIONS.map(s=>[s.no, s.url]));
+  $("#planList").innerHTML = PHASES.map(ph => `
+    <div class="phase ${ph.cls==="p2"?"p2":""}">${esc(ph.label)}</div>
+    <ol class="plan">${PLAN.filter(p=>p.no>=ph.from && p.no<=ph.to).map(p=>{
+      const url = open.get(p.no);
+      return `<li class="${ph.cls} ${url?"has":""}"><span class="num">${p.no}</span>
+        <div class="bd"><div class="tp">${esc(p.title)}</div><div class="oc">${esc(p.oc)}</div></div>
+        <div class="act">${url ? `<a class="open" href="${esc(url)}" target="_blank" rel="noopener">เปิดสื่อ →</a>` : `<span class="wait">ยังไม่เปิด</span>`}</div></li>`;
+    }).join("")}<li class="exam">${esc(ph.exam)}</li></ol>`).join("");
+})();
+
+/* แท็บ ส่งงาน / แผนการสอน (เปิดจากลิงก์ #submit หรือ #plan ได้) */
+function showTab(name, scroll){
+  document.querySelectorAll(".tabbar [role=tab]").forEach(b=>{
+    const on = b.dataset.tab===name;
+    b.setAttribute("aria-selected", on?"true":"false");
+    $("#pane-"+b.dataset.tab).hidden = !on;
+  });
+  if(scroll) $("#info").scrollIntoView({behavior:"smooth"});
+}
+document.querySelectorAll(".tabbar [role=tab]").forEach(b=> b.onclick = () => { showTab(b.dataset.tab); history.replaceState(null,"","#"+b.dataset.tab); });
+function fromHash(scroll){ const h=location.hash.slice(1); if(h==="plan"||h==="submit") showTab(h, scroll); }
+window.addEventListener("hashchange", ()=>fromHash(true));
+fromHash(false);
 
 /* ---------- CSV ---------- */
 function parseCSV(text){
