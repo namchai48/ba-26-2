@@ -38,8 +38,11 @@ header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
 .top-in{max-width:1040px;margin:0 auto;padding:8px 16px;display:flex;gap:10px;align-items:center}
 .brand{font-weight:800;font-size:14px;letter-spacing:.04em;white-space:nowrap}
 .brand span{color:var(--hi,#7fd0f2)}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-left:auto;min-width:0;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.45) transparent}
+nav.tabs::-webkit-scrollbar{height:6px}
+nav.tabs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.45);border-radius:6px}
+nav.tabs::-webkit-scrollbar-track{background:transparent}
+nav.tabs button{flex:0 0 auto}
 nav.tabs button{font:inherit;font-size:14px;font-weight:600;background:transparent;color:#c9d8e4;border:0;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 nav.tabs button[aria-selected="true"]{background:#fff;color:var(--navy)}
 .pbar{height:3px;background:rgba(255,255,255,.12)}.pbar div{height:100%;background:var(--hi,#7fd0f2);width:0;transition:width .3s}
@@ -121,6 +124,24 @@ code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92
 .tbtn{font:inherit;font-size:14px;font-weight:700;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .fig{margin:14px 0;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--border)}
 .fig img{display:block;width:100%;height:auto;max-width:800px;margin:0 auto}
+.mono{font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+tr.brk td{color:var(--muted);background:var(--surface-2)}
+.doit{border:2px dashed var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px 16px;margin:14px 0 6px;font-size:15.5px}
+.doit b.h{display:block;color:var(--ok);font-size:16px;margin-bottom:2px}
+.act{display:grid;gap:10px}
+.aq{background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.aq .q{font-weight:600;margin-bottom:8px}
+.aq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.aq .opts button{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:4px 10px;border-radius:999px;cursor:pointer}
+.aq .opts button.right{background:var(--ok);border-color:var(--ok);color:var(--on-accent)}
+.aq .opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.aq .why{margin-top:8px;font-size:15px;display:none}
+.aq.done .why{display:block}
+.qlist{counter-reset:q;list-style:none;padding:0;margin:8px 0}
+.qlist li{counter-increment:q;padding:8px 0 8px 40px;position:relative;border-bottom:1px solid var(--border)}
+.qlist li::before{content:counter(q);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qlist.p2{counter-reset:q 10}
+.qlist small{display:block;color:var(--muted)}
 .foot{max-width:1040px;margin:0 auto;padding:0 16px 40px;font-size:13.5px;color:var(--muted)}
 @media print{header.top,.noprint{display:none!important}section.page{display:block!important}body{background:#fff}}
 </style>
@@ -156,6 +177,34 @@ code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92
 
   <div class="grid g2">
     <div class="card">
+      <div class="kicker">จบคาบนี้ นิสิตสามารถ…</div>
+      <h2>🎯 เป้าหมายการเรียนรู้</h2>
+      <ol class="steps-list">
+        <li>อธิบายกระบวนการวิเคราะห์ข้อมูล 4 ขั้น และจัดคำถามธุรกิจในคลังสินค้าเข้ากรอบ 4 ระดับได้</li>
+        <li>บอกหลักธรรมาภิบาลข้อมูล และแยกได้ว่าข้อมูลไหนเป็นข้อมูลส่วนบุคคลตาม PDPA</li>
+        <li>ใช้ SUM, AVERAGE, COUNT/COUNTA/COUNTBLANK, IF, COUNTIF, SUMIF, AVERAGEIF กับตารางคำสั่งซื้อ</li>
+        <li>สรุปข้อมูลหลายเงื่อนไขด้วย COUNTIFS / AVERAGEIFS และ PivotTable แล้วตั้งคำถามต่อจากผลที่เห็น</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="kicker">4 ชั่วโมงของวันนี้</div>
+      <h2>⏱️ ลำดับในคาบ</h2>
+      <div class="tbl"><table>
+        <tr><td class="mono">0:00–0:25</td><td>แนะนำวิชา เกณฑ์คะแนน จับกลุ่ม 3–4 คน (ใช้กลุ่มเดิมทั้งเทอม)</td></tr>
+        <tr><td class="mono">0:25–0:40</td><td>เตรียมเครื่องมือ · ทุกคนลองเปิด Excel และ Colab</td></tr>
+        <tr><td class="mono">0:40–1:25</td><td>Analytics คืออะไร · 4 ระดับ · กิจกรรมกลุ่ม</td></tr>
+        <tr class="brk"><td class="mono">1:25–1:40</td><td>พัก</td></tr>
+        <tr><td class="mono">1:40–2:15</td><td>ธรรมาภิบาลข้อมูล & PDPA · กิจกรรมสถานการณ์</td></tr>
+        <tr><td class="mono">2:15–3:05</td><td>Lab Excel ตอนที่ 1: ฟังก์ชันพื้นฐาน (ข้อ 1–10)</td></tr>
+        <tr class="brk"><td class="mono">3:05–3:15</td><td>พัก</td></tr>
+        <tr><td class="mono">3:15–3:50</td><td>Lab Excel ตอนที่ 2: COUNTIFS · PivotTable · กราฟ (ข้อ 11–15)</td></tr>
+        <tr><td class="mono">3:50–4:00</td><td>สรุปคาบ · ถาม–ตอบ · เตรียมเครื่องสำหรับคาบ 2</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
       <div class="kicker">ผู้สอน</div>
       <h2 style="margin-bottom:4px">Namchai Sokai (P'Jack)</h2>
       <p class="muted">Lecturer, Faculty of Logistics — Burapha University · namchai.so@go.buu.ac.th</p>
@@ -174,8 +223,8 @@ code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92
     <div class="half">ครึ่งแรก · เครื่องมือ no-code / BI / SQL</div>
     <div class="road">
       <div class="rm now"><div class="n">1</div>Intro · 4 ระดับ · ธรรมาภิบาลข้อมูล · Excel พื้นฐาน</div>
-      <div class="rm"><div class="n">2</div>Excel ขั้นสูง · Lookup · PivotTable</div>
-      <div class="rm"><div class="n">3</div>Power Query (ETL)</div>
+      <div class="rm"><div class="n">2</div>Power Query: ETL · Clean · Append · Merge</div>
+      <div class="rm"><div class="n">3</div>Power Query ขั้นสูง · From Folder · Data Model</div>
       <div class="rm"><div class="n">4</div>Power BI & DAX · Warehouse Dashboard</div>
       <div class="rm"><div class="n">5</div>สถิติ · Diagnostic · Storytelling</div>
       <div class="rm"><div class="n">6</div>SQL · warehouse_db</div>
@@ -230,7 +279,7 @@ code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92
     <p class="lead">ทั้งเทอมเราใช้ 4 เครื่องมือ ติดตั้งและทดลองเปิดให้เรียบร้อยก่อนคาบที่ต้องใช้ จะได้ไม่เสียเวลาเรียนไปกับการติดตั้ง</p>
     <div class="tbl"><table>
       <tr><th>เครื่องมือ</th><th>ใช้ในคาบ</th><th>ต้องเตรียมอะไร</th></tr>
-      <tr><td><b>📗 Microsoft Excel</b></td><td>1–3 (และใช้ต่อทั้งเทอม)</td><td>ใช้ Excel เวอร์ชันเต็มบนคอมพิวเตอร์ (Microsoft 365 หรือ 2021 ขึ้นไป) หรือใช้ Excel ออนไลน์ตามวิธีด้านล่าง เพราะคาบ 2 ใช้ XLOOKUP และ FILTER ที่เวอร์ชันเก่าไม่มี คาบ 3 ใช้ Power Query ซึ่งอยู่ในแท็บ <b>ข้อมูล (Data)</b></td></tr>
+      <tr><td><b>📗 Microsoft Excel</b></td><td>1–3 (และใช้ต่อทั้งเทอม)</td><td>ใช้ Excel เวอร์ชันเต็มบนคอมพิวเตอร์ (Microsoft 365 หรือ 2021 ขึ้นไป) หรือใช้ Excel ออนไลน์ตามวิธีด้านล่าง เพราะคาบ 2–3 ใช้ Power Query ซึ่งอยู่ในแท็บ <b>ข้อมูล (Data)</b></td></tr>
       <tr><td><b>📊 Power BI Desktop</b></td><td>4–7</td><td>ติดตั้งได้ฟรีบน Windows เท่านั้น ค้นหา “Power BI Desktop” ใน Microsoft Store แล้วลองเปิดให้เห็นหน้าจอเริ่มต้น ถ้าใช้ Mac, iPad หรือแท็บเล็ต Android ให้ใช้เวอร์ชันออนไลน์ตามวิธีด้านล่าง</td></tr>
       <tr><td><b>🗄️ เครื่องมือ SQL</b></td><td>6</td><td>ใช้ SQLite ที่ทำงานในเบราว์เซอร์ ไม่ต้องติดตั้ง อาจารย์จะแจกลิงก์ในคาบ</td></tr>
       <tr><td><b>🐍 Google Colab</b></td><td>8–14</td><td>ต้องมีบัญชี Google แล้วลองเข้า <b>colab.research.google.com</b> เพื่อสร้างสมุดเปล่า 1 ไฟล์ ใช้ Python บนเบราว์เซอร์ได้เลย ไม่ต้องติดตั้ง</td></tr>
@@ -250,7 +299,7 @@ code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92
           <li>ทดสอบพิมพ์ <code>=XLOOKUP(</code> ในเซลล์ ถ้ามีคำแนะนำขึ้นมาแปลว่าใช้ได้</li>
           <li>Power Query: ไปที่แท็บ <b>ข้อมูล (Data) → Get Data</b> เลือก <b>Transform data</b> เพื่อแก้ไข และ <b>Close &amp; Load</b> เพื่อโหลดผล</li>
         </ol>
-        <p class="muted" style="font-size:14.5px;margin:6px 0 0">Microsoft ระบุว่าการดูและรีเฟรชคิวรีใช้ได้กับผู้สมัครใช้ Microsoft 365 ทุกราย ส่วนความสามารถเพิ่มเติมขึ้นกับแพ็กเกจ ถ้าเมนูไหนไม่ขึ้น ให้แจ้งอาจารย์ก่อนคาบ 3</p>
+        <p class="muted" style="font-size:14.5px;margin:6px 0 0">Microsoft ระบุว่าการดูและรีเฟรชคิวรีใช้ได้กับผู้สมัครใช้ Microsoft 365 ทุกราย ส่วนความสามารถเพิ่มเติมขึ้นกับแพ็กเกจ ถ้าเมนูไหนไม่ขึ้น ให้แจ้งอาจารย์ก่อนคาบ 2</p>
       </div>
       <div class="tile">
         <b>📊 Power BI ออนไลน์ (Power BI Service)</b>
@@ -273,6 +322,14 @@ code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92
       <div class="tile"><b>Excel ไม่มี XLOOKUP</b>เวอร์ชันเก่าเกินไป ลองใช้ Excel ออนไลน์ตามวิธีด้านบน แล้วแจ้งอาจารย์ถ้ายังใช้ไม่ได้</div>
       <div class="tile"><b>Power BI ติดตั้งไม่ได้</b>คอมพิวเตอร์ส่วนตัวอาจไม่ใช่ Windows หรือถูกจำกัดสิทธิ์ ให้ลองใช้ Power BI ออนไลน์ หรือแจ้งอาจารย์ก่อนคาบ 4</div>
       <div class="tile"><b>เข้า Colab ไม่ได้</b>ตรวจว่าล็อกอิน Google อยู่ และลองเปิดในหน้าต่างส่วนตัว หรือเปลี่ยนเบราว์เซอร์</div>
+    </div>
+    <div class="doit"><b class="h">🖐️ ลงมือในห้อง (15 นาที)</b>
+      <ol class="steps-list">
+        <li>เปิด Excel แล้วพิมพ์ <code>=XLOOKUP(</code> ในเซลล์ว่าง ถ้ามีคำแนะนำขึ้นมาแปลว่าเวอร์ชันใช้ได้</li>
+        <li>ไปที่แท็บ <b>Data</b> ดูว่ามีปุ่ม <b>Get Data</b> (ใช้ในคาบ 2–3)</li>
+        <li>เข้า <b>colab.research.google.com</b> สร้างสมุดเปล่า พิมพ์ <code>print("BDA")</code> แล้วกด ▶</li>
+        <li>ใครใช้ Mac หรือแท็บเล็ต ให้ลองเปิด Excel ออนไลน์ และจับคู่กับเพื่อนในกลุ่มที่ใช้ Windows ไว้สำหรับคาบ 2–4</li>
+      </ol>
     </div>
     <div class="next"><button class="btn ghost" data-go="0">← ย้อนกลับ</button><button class="btn" data-go="2">ถัดไป: Analytics คืออะไร →</button></div>
   </div>
@@ -343,6 +400,14 @@ code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92
       <div class="tile"><b>What will happen?</b>Predictive · ทำนาย</div>
       <div class="tile"><b>What should we do?</b>Prescriptive · แนะนำทางเลือก</div>
     </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">กิจกรรมกลุ่ม · 15 นาที</div>
+    <h2>🧩 คำถามนี้อยู่ระดับไหน</h2>
+    <p>คุยกันในกลุ่มก่อน แล้วค่อยกดเลือกระดับเพื่อดูคำอธิบาย บางข้อมีคำที่ชวนให้เข้าใจผิด ให้ดูว่าคำถาม <b>ต้องการคำตอบแบบไหน</b> ไม่ใช่ดูว่าใช้เครื่องมืออะไร</p>
+    <div class="act" id="act4"></div>
+    <div class="doit"><b class="h">🖐️ ต่อในกลุ่ม (10 นาที)</b>ให้แต่ละกลุ่มเลือกธุรกิจที่รู้จัก เช่น ร้านสะดวกซื้อ ท่าเรือ หรือบริษัทขนส่งพัสดุ แล้วเขียนคำถามระดับละ 1 ข้อ (รวม 4 ข้อ) พร้อมบอกว่าต้องใช้ข้อมูลอะไร อาจารย์จะสุ่ม 2–3 กลุ่มมาเล่าให้เพื่อนฟัง</div>
     <div class="next"><button class="btn ghost" data-go="2">← ย้อนกลับ</button><button class="btn" data-go="4">ถัดไป: ธรรมาภิบาลข้อมูล →</button></div>
   </div>
 
@@ -378,6 +443,13 @@ code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92
       <tr><td>เก็บไฟล์ในไดรฟ์ที่จำกัดสิทธิ์</td><td>ตั้งลิงก์ “ทุกคนที่มีลิงก์” กับไฟล์ข้อมูลส่วนบุคคล</td></tr>
       <tr><td>บอกแหล่งที่มาของข้อมูลในรายงาน</td><td>นำข้อมูลลูกค้าไปใช้ในงานที่ไม่ได้ขอความยินยอม</td></tr>
     </table></div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">กิจกรรมกลุ่ม · 15 นาที</div>
+    <h2>⚖️ สถานการณ์นี้ทำได้ไหม</h2>
+    <p>อ่านสถานการณ์ที่อาจเกิดขึ้นจริงระหว่างทำโปรเจกต์ คุยในกลุ่มว่า “ทำได้” หรือ “ไม่ควรทำ” และถ้าไม่ควรทำ ควรทำแทนอย่างไร แล้วค่อยกดดูคำอธิบาย</p>
+    <div class="act" id="actGov"></div>
     <div class="next"><button class="btn ghost" data-go="3">← ย้อนกลับ</button><button class="btn" data-go="5">ถัดไป: Excel →</button></div>
   </div>
 </section>
@@ -400,11 +472,60 @@ code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92
     <div class="grid g3">
       <div class="tile"><b>คำนวณพื้นฐาน</b>SUM · AVERAGE · MAX · MIN · ROUND</div>
       <div class="tile"><b>นับ</b>COUNT · COUNTA · COUNTBLANK · SUBTOTAL</div>
-      <div class="tile"><b>ตรรกะและเงื่อนไข</b>IF · IFS · AND · OR · COUNTIF(S) · SUMIF(S) · AVERAGEIF</div>
+      <div class="tile"><b>ตรรกะและเงื่อนไข</b>IF · IFS · AND · OR · COUNTIF(S) · SUMIF(S) · AVERAGEIF(S)</div>
     </div>
-    <h3>✍️ แบบฝึกหัดในคาบ</h3>
-    <p>เปิดโฟลเดอร์ด้านล่างแล้วดาวน์โหลดไฟล์ <b>BDA_class1_Orders.xlsx</b> ชีต <code>Orders</code> มีคำสั่งซื้อจากลูกค้าค้าส่ง 60 คำสั่งซื้อในเดือน ม.ค. ทำตามโจทย์ในชีต <code>โจทย์</code> แล้วตรวจคำตอบกับเพื่อน</p>
+    <div class="note"><b>IF กับ IFS ต่างกันตรงไหน:</b> ฟังก์ชันที่ลงท้ายด้วย S (COUNTIFS, SUMIFS, AVERAGEIFS) รับได้หลายเงื่อนไขพร้อมกัน เช่น “คลัง B <b>และ</b> เกิน 24 ชม.” ลำดับอาร์กิวเมนต์ของ SUMIFS / AVERAGEIFS ต่างจาก SUMIF คือใส่ <b>ช่วงที่จะคำนวณไว้ก่อน</b> แล้วค่อยตามด้วยคู่ ช่วงเงื่อนไข–เงื่อนไข</div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">ลงมือ · ตอนที่ 1 · 50 นาที</div>
+    <h2>✍️ แบบฝึกหัดในคาบ ตอนที่ 1: ฟังก์ชันพื้นฐาน</h2>
+    <p>เปิดโฟลเดอร์ด้านล่างแล้วดาวน์โหลดไฟล์ <b>BDA_class1_Orders.xlsx</b> ชีต <code>Orders</code> มีคำสั่งซื้อจากลูกค้าค้าส่ง 60 คำสั่งซื้อในเดือน ม.ค. ทำตามโจทย์ในชีต <code>โจทย์</code> แล้วตรวจคำตอบกับเพื่อนในกลุ่ม</p>
     <div class="row"><a class="btn" id="dl" href="https://drive.google.com/drive/folders/1J2tcWlqCABxxULzuovzTBbVmkqUdpKiU?usp=sharing" target="_blank" rel="noopener">📥 เปิดโฟลเดอร์ไฟล์แบบฝึกหัด</a></div>
+    <ol class="qlist">
+      <li>จำนวนคำสั่งซื้อทั้งหมดในเดือนนี้<small>COUNTA</small></li>
+      <li>จำนวนชิ้นรวมทั้งเดือน<small>SUM</small></li>
+      <li>จำนวนชิ้นเฉลี่ยต่อคำสั่งซื้อ (ปัดทศนิยม 0 ตำแหน่ง)<small>ROUND + AVERAGE</small></li>
+      <li>มีกี่คำสั่งซื้อที่ยังไม่มีตัวเลขจำนวนชิ้น<small>COUNTBLANK</small></li>
+      <li>ชั่วโมงดำเนินการสูงสุด และต่ำสุด<small>MAX / MIN</small></li>
+      <li>เพิ่มคอลัมน์ I “สถานะ”: เกิน 24 ชม. = “เกินเป้า” ไม่เช่นนั้น “ตามเป้า”<small>IF</small></li>
+      <li>มีกี่คำสั่งซื้อที่ “เกินเป้า”<small>COUNTIF</small></li>
+      <li>จำนวนคำสั่งซื้อของคลัง A, B, C<small>COUNTIF · ตารางสรุป 3 แถว</small></li>
+      <li>จำนวนชิ้นรวมของลูกค้าแต่ละราย<small>SUMIF · ตารางสรุป 4 แถว</small></li>
+      <li>ชั่วโมงดำเนินการเฉลี่ยของแต่ละคลัง แล้วเขียน 1 ประโยค: คลังไหนมีปัญหา และควรถามต่อว่าอะไร<small>AVERAGEIF</small></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="kicker">ลงมือ · ตอนที่ 2 · 35 นาที (หลังพัก)</div>
+    <h2>📊 ตอนที่ 2: หลายเงื่อนไข · PivotTable · กราฟ</h2>
+    <p>ตอนที่ 1 บอกว่าคลัง B ช้าที่สุด ตอนนี้เราจะขุดต่ออีกนิดว่า “ช้าเพราะงานหนักกว่าหรือเปล่า” และ “ช้ากับลูกค้าทุกรายไหม” ซึ่งเป็นก้าวแรกจาก Descriptive ไปสู่ Diagnostic</p>
+    <ol class="qlist p2">
+      <li>มีกี่คำสั่งซื้อของคลัง B ที่เกิน 24 ชม.<small>COUNTIFS</small></li>
+      <li>ร้อยละของคำสั่งซื้อที่เกินเป้าในแต่ละคลัง<small>COUNTIFS ÷ COUNTIF · ROUND 1 ตำแหน่ง</small></li>
+      <li>คอลัมน์ J “ชิ้นต่อพนักงาน” = จำนวนชิ้น ÷ จำนวนพนักงานหยิบ แล้วหาค่าเฉลี่ยรายคลัง · คลัง B งานหนักกว่าจริงไหม<small>IF (เว้นว่างถ้าจำนวนชิ้นว่าง) · AVERAGEIF · ROUND</small></li>
+      <li>PivotTable: แถว = ลูกค้า · คอลัมน์ = คลัง · ค่า = Average ของชั่วโมงดำเนินการ · คลัง B ช้าเฉพาะบางลูกค้า หรือช้ากับทุกราย<small>PivotTable · Value Field Settings</small></li>
+      <li>งานกลุ่ม: กราฟแท่งชั่วโมงเฉลี่ยรายคลัง + เขียนคำถามจากข้อมูลชุดนี้ ระดับละ 1 ข้อ<small>Insert → Chart · กรอบ 4 ระดับ</small></li>
+    </ol>
+    <h3>สร้าง PivotTable ใน 5 ขั้น</h3>
+    <ol class="steps-list">
+      <li>คลิกเซลล์ใดก็ได้ในตาราง <code>Orders</code> → <b>Insert → PivotTable</b> → <b>New Worksheet</b></li>
+      <li>ลาก <b>ลูกค้า</b> ไปช่อง Rows และ <b>คลัง</b> ไปช่อง Columns</li>
+      <li>ลาก <b>ชั่วโมงดำเนินการ</b> ไปช่อง Values (ค่าเริ่มต้นจะเป็น Sum)</li>
+      <li>คลิกที่ <b>Sum of ชั่วโมงดำเนินการ</b> → <b>Value Field Settings</b> → เลือก <b>Average</b> → Number Format ทศนิยม 1 ตำแหน่ง</li>
+      <li>เลือกเซลล์ใน PivotTable → <b>PivotTable Analyze → PivotChart</b> ถ้าอยากได้กราฟที่ขยับตาม PivotTable</li>
+    </ol>
+    <div class="note warn"><b>กับดัก:</b> ถ้าค่าใน Values เป็น <b>Count</b> แทน Sum/Average แปลว่าคอลัมน์นั้นมีช่องว่างหรือข้อความปน ให้ตรวจข้อมูลก่อน · และอย่าลืมว่า PivotTable ไม่อัปเดตเองเมื่อแก้ข้อมูล ต้องกด <b>Refresh</b></div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">ปิดคาบ · 10 นาที</div>
+    <h2>🧭 สรุปวันนี้ และก่อนคาบหน้า</h2>
+    <div class="grid g3">
+      <div class="tile"><b>วันนี้ได้อะไร</b>Analytics มี 4 ระดับ ตามคำถามที่อยากรู้ · ข้อมูลต้องถูกต้องและใช้อย่างรับผิดชอบ · Excel สรุปได้ว่า “คลัง B ช้า” แต่ยังไม่รู้ว่า “ทำไม”</div>
+      <div class="tile"><b>ส่งอะไร</b>ไฟล์ BDA_class1 ที่ทำครบ 15 ข้อ ตามช่องทางที่อาจารย์แจ้งในห้อง</div>
+      <div class="tile"><b>คาบหน้า: Power Query</b>ข้อมูลจริงไม่ได้มาสะอาดแบบวันนี้ เตรียมเครื่องที่มี Excel เวอร์ชันเต็ม (Windows แนะนำที่สุด) มาด้วย</div>
+    </div>
     <div class="next"><button class="btn ghost" data-go="4">← ย้อนกลับ</button><span></span></div>
   </div>
 </section>
@@ -423,6 +544,7 @@ function go(i){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===i));
   document.getElementById('pbar').style.width=((i+1)/pages.length*100)+'%';
   window.scrollTo({top:0});
+  const _t=document.querySelector('#tabs button[data-p="'+i+'"]'); if(_t) _t.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -445,7 +567,7 @@ document.querySelectorAll('#steps .step').forEach(b=>b.onclick=()=>{
 
 /* ---------- levels ---------- */
 const LVS=[
- ['Descriptive · เกิดอะไรขึ้น?','“เดือนที่แล้วศูนย์กระจายสินค้ารับคำสั่งซื้อกี่รายการ กี่ชิ้น และใช้เวลาดำเนินการเฉลี่ยกี่ชั่วโมง”','Excel · PivotTable · Power BI dashboard (คาบ 1–4)'],
+ ['Descriptive · เกิดอะไรขึ้น?','“เดือนที่แล้วศูนย์กระจายสินค้ารับคำสั่งซื้อกี่รายการ กี่ชิ้น และใช้เวลาดำเนินการเฉลี่ยกี่ชั่วโมง”','Excel · Power Query · Power BI dashboard (คาบ 1–4)'],
  ['Diagnostic · ทำไมจึงเกิด?','“ทำไมคำสั่งซื้อที่คลัง B ใช้เวลานานขึ้น 20% ในเดือน มิ.ย.”','Drill-down · Correlation · Fishbone · 5 Whys (คาบ 5)'],
  ['Predictive · จะเกิดอะไรขึ้น?','“สัปดาห์หน้าจะมีคำสั่งซื้อเข้ามากี่รายการ และคำสั่งซื้อไหนเสี่ยงส่งไม่ทันกำหนด”','Regression · Classification · Clustering (คาบ 10–13)'],
  ['Prescriptive · ควรทำอย่างไร?','“ควรส่งสินค้าจากคลังไหนให้ลูกค้ารายใดกี่ชิ้น ให้ต้นทุนขนส่งต่ำที่สุดภายใต้สต็อกและความจุรถ”','Optimization · What-if (คาบ 14)']
@@ -482,7 +604,9 @@ const FN=[
  ['IF','=IF(E3>24,"เกินเป้า","ตามเป้า")',()=>ROWS[1][4]>24?'"เกินเป้า"':'"ตามเป้า"',['E3'],'SO-0102 ใช้เวลา 31 ชม. มากกว่าเป้า 24 ชม.'],
  ['COUNTIF','=COUNTIF(C2:C7,"B")',()=>col('C').filter(v=>v==='B').length+' คำสั่งซื้อ',['C'],'นับคำสั่งซื้อที่คลัง B'],
  ['SUMIF','=SUMIF(B2:B7,"บ้านสุขมาร์ท",D2:D7)',()=>nf(ROWS.filter(r=>r[1]==='บ้านสุขมาร์ท').reduce((a,r)=>a+(r[3]||0),0))+' ชิ้น',['B','D'],'รวมจำนวนชิ้นเฉพาะลูกค้าบ้านสุขมาร์ท'],
- ['AVERAGEIF','=AVERAGEIF(C2:C7,"B",E2:E7)',()=>r1(ROWS.filter(r=>r[2]==='B').reduce((a,r)=>a+r[4],0)/ROWS.filter(r=>r[2]==='B').length)+' ชม.',['C','E'],'เวลาเฉลี่ยของคำสั่งซื้อที่คลัง B · เทียบกับค่าเฉลี่ยทุกคลังแล้วถามต่อว่า “ทำไม”']
+ ['AVERAGEIF','=AVERAGEIF(C2:C7,"B",E2:E7)',()=>r1(ROWS.filter(r=>r[2]==='B').reduce((a,r)=>a+r[4],0)/ROWS.filter(r=>r[2]==='B').length)+' ชม.',['C','E'],'เวลาเฉลี่ยของคำสั่งซื้อที่คลัง B · เทียบกับค่าเฉลี่ยทุกคลังแล้วถามต่อว่า “ทำไม”'],
+ ['COUNTIFS','=COUNTIFS(C2:C7,"B",E2:E7,">24")',()=>ROWS.filter(r=>r[2]==='B'&&r[4]>24).length+' คำสั่งซื้อ',['C','E'],'นับเมื่อเข้า 2 เงื่อนไขพร้อมกัน: อยู่คลัง B และใช้เวลาเกิน 24 ชม. (SO-0102, SO-0103, SO-0106)'],
+ ['AVERAGEIFS','=AVERAGEIFS(E2:E7,C2:C7,"A",B2:B7,"บ้านสุขมาร์ท")',()=>r1(ROWS.filter(r=>r[2]==='A'&&r[1]==='บ้านสุขมาร์ท').reduce((a,r)=>a+r[4],0)/ROWS.filter(r=>r[2]==='A'&&r[1]==='บ้านสุขมาร์ท').length)+' ชม.',['B','C','E'],'ช่วงที่จะหาค่าเฉลี่ย (E) มาก่อน แล้วตามด้วยคู่เงื่อนไข: คลัง A และลูกค้าบ้านสุขมาร์ท มีแถวเดียวคือ SO-0101']
 ];
 function drawXL(hl){
   hl=hl||[];
@@ -499,6 +623,35 @@ document.querySelectorAll('#fnbar button').forEach(b=>b.onclick=()=>{
   const f=FN[b.dataset.i]; document.getElementById('fx').textContent=f[1]; document.getElementById('fres').textContent=f[2](); document.getElementById('fexp').textContent=f[4]; drawXL(f[3]);
 });
 
+
+/* ---------- group activities (no score) ---------- */
+function activity(el,opts,items){
+  document.getElementById(el).innerHTML=items.map((it,i)=>`<div class="aq" data-i="${i}"><div class="q">${i+1}. ${it[0]}</div><div class="opts">${opts.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div class="why">${it[2]}</div></div>`).join('');
+  document.querySelectorAll('#'+el+' .aq').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const it=items[q.dataset.i];
+    q.querySelectorAll('button').forEach(x=>x.className='');
+    b.className=(+b.dataset.k===it[1])?'right':'wrong';
+    q.querySelector('[data-k="'+it[1]+'"]').className='right';
+    q.classList.add('done');
+  }));
+}
+activity('act4',['Descriptive','Diagnostic','Predictive','Prescriptive'],[
+ ['เดือนที่แล้วคลัง B ส่งคำสั่งซื้อไม่ทัน 24 ชม. กี่ครั้ง',0,'<b>Descriptive</b> นับสิ่งที่เกิดขึ้นแล้ว ใช้ COUNTIF ก็ตอบได้'],
+ ['ทำไมช่วงแคมเปญ 11.11 เวลาหยิบสินค้าที่คลัง B จึงนานขึ้น',1,'<b>Diagnostic</b> ถามหาสาเหตุ ต้องเจาะข้อมูลตามลูกค้า ขนาดออเดอร์ จำนวนพนักงาน แล้วเทียบกัน'],
+ ['สัปดาห์หน้ามีวันหยุดยาว จะมีคำสั่งซื้อเข้ามาประมาณกี่รายการ',2,'<b>Predictive</b> คาดการณ์อนาคตจากรูปแบบในอดีต เช่น Regression ในคาบ 10'],
+ ['ควรจัดพนักงานหยิบกะเช้า–บ่ายกี่คน ให้ส่งทัน 24 ชม. ด้วยค่าแรงต่ำที่สุด',3,'<b>Prescriptive</b> ต้องการ “คำแนะนำว่าควรทำอะไร” ภายใต้ข้อจำกัด เป็นปัญหา Optimization'],
+ ['แดชบอร์ดแสดง Fill Rate รายลูกค้าแบบเรียลไทม์',0,'<b>Descriptive</b> ถึงจะดูทันสมัยและเป็นเรียลไทม์ ก็ยังเป็นการรายงานสิ่งที่เกิดขึ้น ไม่ได้อธิบายสาเหตุหรือทำนาย'],
+ ['คำสั่งซื้อเลขที่ SO-2603-001 ที่เพิ่งเข้ามา มีโอกาสส่งไม่ทันกำหนดหรือไม่',2,'<b>Predictive</b> ทำนายผลของคำสั่งซื้อที่ยังไม่เกิด เป็นงาน Classification ในคาบ 11'],
+ ['สินค้าที่ค้างคลังนานเกิน 90 วัน มีลักษณะร่วมอะไรกันบ้าง',1,'<b>Diagnostic</b> หาปัจจัยที่เกี่ยวข้องกับปัญหาที่เกิดแล้ว (ระวัง: ปัจจัยที่พบร่วมกันยังไม่ใช่สาเหตุเสมอไป)'],
+ ['ถ้าคลัง B ปิดปรับปรุง 1 เดือน ควรส่งสินค้าจากคลัง A และ C ไปลูกค้าแต่ละรายเท่าไร',3,'<b>Prescriptive</b> แบบ What-if: หาแผนที่ดีที่สุดเมื่อเงื่อนไขเปลี่ยน (Transportation Problem คาบ 14)']
+]);
+activity('actGov',['ทำได้','ไม่ควรทำ'],[
+ ['ส่งไฟล์ Excel ที่มีชื่อ เบอร์โทร และที่อยู่ผู้รับพัสดุ 5,000 ราย เข้าไลน์กลุ่มโปรเจกต์ เพื่อให้เพื่อนช่วยทำกราฟ',1,'<b>ไม่ควรทำ</b> กราฟไม่ต้องใช้ชื่อและเบอร์โทร ให้ลบคอลัมน์ที่ระบุตัวบุคคล หรือแทนด้วยรหัสก่อน แล้วแชร์ผ่านไดรฟ์ที่จำกัดสิทธิ์'],
+ ['ใช้ยอดคำสั่งซื้อรายคลังและรายเดือนของบริษัท (ไม่มีข้อมูลบุคคล) ทำรายงานส่งอาจารย์ โดยระบุแหล่งที่มา',0,'<b>ทำได้</b> ข้อมูลระดับคลังและรายเดือนไม่ระบุตัวบุคคล และได้รับอนุญาตให้ใช้ (ยังต้องดูข้อตกลงความลับของบริษัทด้วย)'],
+ ['ทำตาราง “ยอดหยิบรายคน” ที่มีชื่อ–นามสกุลพนักงาน ติดบอร์ดหน้าคลังเพื่อจัดอันดับคนหยิบช้า',1,'<b>ไม่ควรทำ</b> ผลงานรายบุคคลที่ผูกกับชื่อเป็นข้อมูลส่วนบุคคล การเปิดเผยต่อสาธารณะเกินวัตถุประสงค์ ควรสรุประดับทีม/กะ หรือแจ้งผลเป็นรายบุคคล'],
+ ['รหัสสินค้าในระบบรับคำสั่งซื้อกับระบบคลังเขียนไม่เหมือนกัน (fd-1002 กับ FD-1002) จึงแก้ให้เป็นแบบเดียวกันก่อนวิเคราะห์ และแจ้งเจ้าของข้อมูลให้แก้ที่ต้นทาง',0,'<b>ทำได้</b> นี่คือหลัก “สม่ำเสมอ” ของธรรมาภิบาลข้อมูล และการแจ้งต้นทางช่วยไม่ให้ปัญหาเกิดซ้ำ (คาบ 2 จะทำด้วย Power Query)'],
+ ['ตั้งลิงก์ Google Drive ของไฟล์ข้อมูลลูกค้าเป็น “ทุกคนที่มีลิงก์” เพราะสะดวกกับสมาชิกกลุ่ม',1,'<b>ไม่ควรทำ</b> ลิงก์อาจหลุดไปถึงคนนอก ให้แชร์เฉพาะอีเมลสมาชิกกลุ่ม และตั้งวันหมดอายุถ้าทำได้']
+]);
 
 /* ---------- light / dark toggle ---------- */
 let tMode=load('bda_theme_mode');

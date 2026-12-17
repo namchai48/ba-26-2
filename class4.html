@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDA ครั้งที่ 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f8; --surface:#ffffff; --surface-2:#eaf0f5; --text:#14212b; --muted:#566673; --border:#d5dee6;
+  --navy:#0e2a47; --accent:#0b6e99; --accent-soft:#dcedf5; --on-accent:#ffffff;
+  --ok:#1f7a4d; --ok-soft:#dcf1e5; --bad:#b3261e; --bad-soft:#fbe3e1; --warn:#9a5b00; --warn-soft:#fbefdc;
+  --l1:#3a6ea5; --l2:#7a5aa6; --l3:#b06a1f; --l4:#1f7a4d;
+  --code-bg:#0e2a47; --code-text:#e7f1f8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d151c; --surface:#15212b; --surface-2:#1c2a36; --text:#e3ecf2; --muted:#98a9b6; --border:#2b3b48;
+    --navy:#0a1d30; --accent:#5fb4dc; --accent-soft:#183446; --on-accent:#08141c;
+    --ok:#6cc79a; --ok-soft:#173327; --bad:#f2908a; --bad-soft:#3d1f1d; --warn:#f0b35a; --warn-soft:#3a2c17;
+    --l1:#86b2e0; --l2:#b9a0e0; --l3:#e5a764; --l4:#6cc79a;
+    --code-bg:#08141c; --code-text:#d8e6ef;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d151c; --surface:#15212b; --surface-2:#1c2a36; --text:#e3ecf2; --muted:#98a9b6; --border:#2b3b48;
+  --navy:#0a1d30; --accent:#5fb4dc; --accent-soft:#183446; --on-accent:#08141c;
+  --ok:#6cc79a; --ok-soft:#173327; --bad:#f2908a; --bad-soft:#3d1f1d; --warn:#f0b35a; --warn-soft:#3a2c17;
+  --l1:#86b2e0; --l2:#b9a0e0; --l3:#e5a764; --l4:#6cc79a;
+  --code-bg:#08141c; --code-text:#d8e6ef;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Sarabun,"Noto Sans Thai",Tahoma,sans-serif;font-size:16.5px;line-height:1.7}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.top-in{max-width:1040px;margin:0 auto;padding:8px 16px;display:flex;gap:10px;align-items:center}
+.brand{font-weight:800;font-size:14px;letter-spacing:.04em;white-space:nowrap}
+.brand span{color:var(--hi,#7fd0f2)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-left:auto;min-width:0;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.45) transparent}
+nav.tabs::-webkit-scrollbar{height:6px}
+nav.tabs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.45);border-radius:6px}
+nav.tabs::-webkit-scrollbar-track{background:transparent}
+nav.tabs button{flex:0 0 auto}
+nav.tabs button{font:inherit;font-size:14px;font-weight:600;background:transparent;color:#c9d8e4;border:0;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:#fff;color:var(--navy)}
+.pbar{height:3px;background:rgba(255,255,255,.12)}.pbar div{height:100%;background:var(--hi,#7fd0f2);width:0;transition:width .3s}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 72px}
+section.page{display:none}section.page.on{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin:0 0 18px}
+.hero{background:var(--navy);color:#fff;border:0}
+.hero .muted{color:#b9cad8}
+.kicker{color:var(--accent);font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.hero .kicker{color:var(--hi,#7fd0f2)}
+h1{font-size:30px;line-height:1.3;margin:6px 0 8px}
+h2{font-size:22px;line-height:1.35;margin:4px 0 10px}
+h3{font-size:17.5px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.lead{font-size:17.5px}
+.grid{display:grid;gap:12px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.btn{font:inherit;font-weight:700;font-size:15px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);padding:8px 16px;border-radius:10px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.hero .btn{background:#fff;color:var(--navy);border-color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.submitwrap{text-align:center;margin:22px 0 6px}
+.btn.submit{display:inline-block;font-size:19px;padding:14px 44px;border-radius:14px;background:#1f8a4c;border-color:#1f8a4c;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(31,138,76,.35);transition:transform .15s,box-shadow .15s}
+.btn.submit:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,138,76,.45)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tile{background:var(--surface-2);border-radius:12px;padding:14px}
+.tile b{display:block;margin-bottom:2px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--muted);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.note{border-left:3px solid var(--accent);background:var(--surface-2);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15.5px;margin:12px 0}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+/* roadmap */
+.road{display:grid;gap:8px}
+@media(min-width:760px){.road{grid-template-columns:repeat(7,1fr)}}
+.rm{background:var(--surface-2);border-radius:12px;padding:10px;font-size:14px;line-height:1.45;position:relative}
+.rm .n{font-weight:800;font-size:20px;color:var(--accent)}
+.rm.now{outline:2px solid var(--accent)}
+.rm.exam{background:transparent;border:1px dashed var(--border);text-align:center;display:flex;align-items:center;justify-content:center;font-weight:700}
+.half{font-weight:700;margin:14px 0 6px;font-size:15px}
+/* steps */
+.steps{display:grid;gap:8px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{font:inherit;text-align:left;background:var(--surface-2);border:2px solid transparent;border-radius:12px;padding:12px;cursor:pointer;color:var(--text)}
+.step[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.step b{display:block;font-size:16px}
+.reveal{margin-top:12px;min-height:72px}
+/* levels */
+.levels{display:grid;gap:8px}
+@media(min-width:760px){.levels{grid-template-columns:repeat(4,1fr)}}
+.lv{font:inherit;text-align:left;border:0;border-radius:12px;padding:14px;cursor:pointer;color:#fff}
+.lv small{display:block;opacity:.9}
+.lv b{font-size:18px}
+.lv[aria-pressed="true"]{outline:3px solid var(--text);outline-offset:2px}
+.lv1{background:var(--l1)}.lv2{background:var(--l2)}.lv3{background:var(--l3)}.lv4{background:var(--l4)}
+:root[data-theme="dark"] .lv, :root:not([data-theme="light"]) .lv{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lv{color:#0d151c}}
+:root[data-theme="dark"] .lv{color:#0d151c}
+/* checklist */
+.steps-list{margin:8px 0 0;padding-left:1.3em}
+.steps-list li{margin:6px 0}
+.tile .steps-list b{display:inline;margin:0}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92em}
+/* excel */
+.xl{border-collapse:collapse;font-size:14.5px;min-width:560px}
+.xl th{background:var(--surface-2);text-align:center;color:var(--muted);font-weight:700;border:1px solid var(--border);padding:4px 8px}
+.xl td{border:1px solid var(--border);padding:5px 8px}
+.xl td.rn{background:var(--surface-2);color:var(--muted);text-align:center;width:36px}
+.xl td.hl{background:var(--accent-soft);outline:2px solid var(--accent);outline-offset:-2px}
+.fnbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.fnbar button{font:inherit;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;font-weight:700;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:5px 10px;border-radius:8px;cursor:pointer}
+.fnbar button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.formula{background:var(--code-bg);color:var(--code-text);font-family:ui-monospace,Consolas,monospace;border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.formula .res{font-weight:800;color:var(--hi,#7fd0f2)}
+.fnexp{margin-top:8px;font-size:15px}
+.tbtn{font:inherit;font-size:14px;font-weight:700;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.fig{margin:14px 0;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--border)}
+.fig img{display:block;width:100%;height:auto;max-width:800px;margin:0 auto}
+.foot{max-width:1040px;margin:0 auto;padding:0 16px 40px;font-size:13.5px;color:var(--muted)}
+@media print{header.top,.noprint{display:none!important}section.page{display:block!important}body{background:#fff}}
+
+/* ---- session 2 additions ---- */
+.mono{font-family:ui-monospace,Consolas,monospace}
+.road .rm.now{outline:2px solid var(--accent)}
+.src3{display:grid;gap:10px}
+@media(min-width:760px){.src3{grid-template-columns:repeat(3,1fr)}}
+.mini{font-size:13px;border-collapse:collapse;width:100%}
+.mini td,.mini th{border:1px solid var(--border);padding:3px 6px;white-space:nowrap}
+.mini th{background:var(--surface-2);color:var(--muted);font-weight:700;font-size:12.5px}
+.mini td.bad{background:var(--bad-soft);color:var(--bad);font-weight:700}
+.mini td.nul{color:var(--muted);font-style:italic}
+.mini td.err{background:var(--bad-soft);color:var(--bad);font-weight:800}
+.mini td.new{background:var(--ok-soft)}
+.mini tr.title td{color:var(--muted)}
+.etl{display:grid;gap:10px}
+@media(min-width:760px){.etl{grid-template-columns:1fr 1fr 1fr}}
+.etl .tile b{font-size:18px}
+/* manual vs PQ */
+.cmp{display:grid;gap:10px;margin-top:10px}
+.barrow{display:grid;grid-template-columns:120px 1fr 90px;gap:8px;align-items:center;font-size:15px}
+.bar{height:22px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.bar div{height:100%;border-radius:6px;transition:width .3s}
+.bar .man{background:var(--warn)}.bar .pq{background:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+/* PQ editor mock */
+.pqwin{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);font-size:14px}
+.pqrib{background:var(--surface-2);padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.pqrib span{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-size:12.5px}
+.pqbody{display:grid;grid-template-columns:1fr;min-height:200px}
+@media(min-width:760px){.pqbody{grid-template-columns:150px 1fr 190px}}
+.pqpane{padding:10px;border-right:1px solid var(--border)}
+.pqpane:last-child{border-right:0}
+.pqfx{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:var(--surface-2);padding:4px 8px;border-radius:6px;margin-bottom:8px;overflow-x:auto;white-space:nowrap}
+.hot{cursor:pointer;position:relative;transition:box-shadow .2s}
+.hot:hover,.hot.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.num-b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:12.5px;margin-right:6px}
+/* cleaning lab */
+.opbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.opbar button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:5px 10px;border-radius:8px;cursor:pointer}
+.opbar button:hover{border-color:var(--accent)}
+.opbar button.used{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.lab{display:grid;gap:12px}.lab>div,.jres>div,.grid>div{min-width:0}
+@media(min-width:860px){.lab{grid-template-columns:1fr 240px}}
+.applied{background:var(--surface-2);border-radius:12px;padding:10px;font-size:14.5px}
+.applied ol{margin:6px 0 0;padding-left:1.4em}
+.applied li{margin:3px 0;display:list-item}
+.applied li .x{font:inherit;border:0;background:transparent;color:var(--bad);cursor:pointer;font-weight:800;margin-left:4px;padding:0 4px}
+.applied li.err{color:var(--bad);font-weight:700}
+.status{margin-top:10px;font-weight:700;padding:8px 12px;border-radius:10px;font-size:15px}
+.status.ok{background:var(--ok-soft);color:var(--ok)}
+.status.no{background:var(--warn-soft);color:var(--warn)}
+.status.bad{background:var(--bad-soft);color:var(--bad)}
+pre.m{background:var(--code-bg);color:var(--code-text);font-family:ui-monospace,Consolas,monospace;font-size:13px;border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0;line-height:1.55}
+pre.m .k{color:var(--hi,#7fd0f2);font-weight:700}
+/* join */
+.jk{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.jk button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 12px;border-radius:999px;cursor:pointer}
+.jk button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.venn{width:74px;height:42px;flex:0 0 auto}
+.jres{display:grid;gap:12px}
+@media(min-width:760px){.jres{grid-template-columns:1fr 1fr}}
+.sw{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;font-size:15px}
+.sw input{width:18px;height:18px;accent-color:var(--accent)}
+select{font:inherit;font-size:15px;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+/* checklist */
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{padding:6px 0;border-bottom:1px dashed var(--border)}
+.chk label{display:flex;gap:10px;cursor:pointer;align-items:flex-start}
+.chk input{width:18px;height:18px;margin-top:4px;accent-color:var(--ok);flex:0 0 auto}
+.chk input:checked + span{color:var(--muted);text-decoration:line-through}
+.prog{font-weight:700;color:var(--accent)}
+.qlist{counter-reset:q;list-style:none;padding:0;margin:8px 0}
+.qlist li{counter-increment:q;padding:8px 0 8px 40px;position:relative;border-bottom:1px solid var(--border)}
+.qlist li::before{content:counter(q);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qlist small{display:block;color:var(--muted)}
+.qlist.ch{counter-reset:q 13}
+tr.brk td{color:var(--muted);background:var(--surface-2)}
+.doit{border:2px dashed var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px 16px;margin:14px 0 6px;font-size:15.5px}
+.doit b.h{display:block;color:var(--ok);font-size:16px;margin-bottom:2px}
+.big{font-size:26px;font-weight:800;color:var(--accent)}
+.mini td.fix{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.mini-key .bad{color:var(--bad);font-weight:700}.mini-key .fix{color:var(--ok);font-weight:700}
+.ba .lbl{display:block;font-size:14.5px;margin-bottom:4px}
+/* ---- folder / data model ---- */
+.fgrid{border-collapse:collapse;width:100%;font-size:14px}
+.fgrid th,.fgrid td{border:1px solid var(--border);padding:5px 8px;text-align:center}
+.fgrid th{background:var(--surface-2);color:var(--muted);font-weight:700}
+.fgrid td.ok{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.fgrid td.er{background:var(--bad-soft);color:var(--bad);font-weight:700}
+.fgrid td.new{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.fgrid td.wait{color:var(--muted)}
+.helpq{display:grid;gap:8px}
+@media(min-width:760px){.helpq{grid-template-columns:repeat(4,1fr)}}
+.helpq .tile{font-size:14.5px}.helpq .tile b{display:block}
+.helpq .tile.key{outline:2px solid var(--accent)}
+input[type=range]{width:220px;accent-color:var(--accent)}
+.dm{width:100%;max-width:760px;height:auto;display:block;margin:8px auto}
+.dm .bx{fill:var(--surface-2);stroke:var(--border)}
+.dm .bx.f{fill:var(--accent-soft);stroke:var(--accent)}
+.dm text{fill:var(--text);font-family:Sarabun,Tahoma,sans-serif;font-size:13px}
+.dm text.h{font-weight:800;font-size:14px}
+.dm text.k{fill:var(--accent);font-weight:700}
+.dm line{stroke:var(--muted);stroke-width:1.6}
+.dm text.c{fill:var(--muted);font-weight:800;font-size:13px}
+table.agenda td:first-child{white-space:nowrap;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:var(--muted)}
+
+/* ---- session 3 ---- */
+@media(min-width:760px){.flow{display:grid;gap:8px}
+@media(min-width:760px){.flow{grid-template-columns:repeat(6,1fr)}}
+.flow .tile{font-size:14.5px;line-height:1.5}
+.flow .tile.now{outline:2px solid var(--accent)}
+.flow .tile .n{font-weight:800;color:var(--accent)}
+.fd{display:grid;gap:10px}
+@media(min-width:760px){.fd{grid-template-columns:repeat(5,1fr)}}
+.fd .tile{font-size:14px;display:flex;flex-direction:column;gap:6px}
+.fd .tile .cols{color:var(--muted);font-size:13px;line-height:1.45;flex:1}
+.fd .tile .row{gap:6px}
+.fd .tile button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:3px 10px;border-radius:999px;cursor:pointer}
+.fd .tile.right{outline:2px solid var(--ok)} .fd .tile.wrong{outline:2px solid var(--bad)}
+.fd .fb{font-size:13px;font-weight:700}
+.fd .tile.right .fb{color:var(--ok)} .fd .tile.wrong .fb{color:var(--bad)}
+.star{width:100%;max-width:820px;height:auto;display:block;margin:8px auto}
+.star .bx{fill:var(--surface-2);stroke:var(--border);stroke-width:1.5}
+.star .bx.f{fill:var(--accent-soft);stroke:var(--accent)}
+.star g.dim{cursor:pointer}
+.star g.dim:hover .bx,.star g.dim.on .bx{stroke:var(--ok);stroke-width:3}
+.star text{fill:var(--text);font-family:Sarabun,Tahoma,sans-serif;font-size:13px}
+.star text.h{font-weight:800;font-size:14px}
+.star text.k{fill:var(--accent);font-weight:700}
+.star text.c{fill:var(--muted);font-weight:800}
+.star line{stroke:var(--muted);stroke-width:1.6}
+.star line.on{stroke:var(--ok);stroke-width:4}
+.star .fact.on .bx{stroke:var(--ok);stroke-width:3}
+pre.m .c{color:#8fb3c9;font-style:italic}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);padding:4px;border-radius:999px}
+.seg button{font:inherit;font-size:14px;font-weight:700;border:0;background:transparent;color:var(--muted);padding:4px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 0 0 1px var(--border)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 12px}
+.ctl .lb{font-size:13.5px;color:var(--muted);font-weight:700;margin-right:4px}
+.kpi{display:grid;gap:10px}
+@media(min-width:620px){.kpi{grid-template-columns:repeat(4,1fr)}}
+.kpi.k3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kc{background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.kc .t{font-size:13px;color:var(--muted);font-weight:700}
+.kc .v{font-size:26px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+.kc .d{font-size:13px;font-weight:700}
+.up{color:var(--ok)} .dn{color:var(--bad)} .neu{color:var(--muted)}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-family:Sarabun,Tahoma,sans-serif;font-size:12px}
+.chart text.v{fill:var(--text);font-weight:700}
+.chart .ax{stroke:var(--border)}
+.chart .b1{fill:var(--accent)} .chart .b0{fill:var(--border)}
+.chart .bar{cursor:pointer}.chart .bar:hover{opacity:.8}
+.chart .l1{stroke:var(--accent);fill:none;stroke-width:2.5} .chart .l0{stroke:var(--muted);fill:none;stroke-width:2;stroke-dasharray:5 4}
+.chart .p1{fill:var(--accent)} .chart .p0{fill:var(--muted)}
+.chart .tg{stroke:var(--bad);stroke-dasharray:4 3;stroke-width:1.5}
+.chart .hl{fill:var(--accent-soft)}
+.lgd{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.lgd i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;background:var(--accent)}
+.lgd i.o{background:var(--muted)}
+.cvm{display:grid;gap:12px}
+@media(min-width:760px){.cvm{grid-template-columns:1.4fr 1fr}}
+.mini tr.off td{opacity:.35;text-decoration:line-through}
+.mini td.cc{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.mx{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.mx th,.mx td{border:1px solid var(--border);padding:6px 8px;text-align:center}
+.mx th{background:var(--surface-2);color:var(--muted);font-weight:700}
+.mx td.hot{cursor:pointer}
+.mx td.hot:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+.mx td.sel{box-shadow:inset 0 0 0 3px var(--accent);font-weight:800}
+.mx td.tot{font-weight:800;background:var(--surface-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok)}
+.chip.x{background:var(--warn-soft);color:var(--warn)}
+.mx td.fz{background:var(--warn-soft)}
+.fn3{display:grid;gap:8px}
+@media(min-width:760px){.fn3{grid-template-columns:repeat(3,1fr)}}
+.fn3 .tile .mono{font-size:13px;color:var(--accent);display:block;margin-top:4px}
+.vq{display:grid;gap:10px}
+.vq .tile{display:flex;flex-direction:column;gap:6px}
+.vq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.vq .opts button{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:3px 10px;border-radius:8px;cursor:pointer}
+.vq .opts button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.vq .opts button.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.vq .fb{font-size:14px;color:var(--muted)}
+.dodont{display:grid;gap:12px}
+@media(min-width:760px){.dodont{grid-template-columns:1fr 1fr}}
+.dodont ul{margin:6px 0 0;padding-left:1.2em}.dodont li{margin:4px 0}
+.dodont .tile.do{border-left:4px solid var(--ok)} .dodont .tile.dont{border-left:4px solid var(--bad)}
+.layout3{display:grid;gap:6px;font-size:13.5px}
+.layout3 .r{border-radius:10px;padding:10px;background:var(--surface-2);border:1px dashed var(--border)}
+.layout3 .r b{color:var(--accent)}
+.layout3 .r4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.layout3 .r4 div,.layout3 .r2 div{background:var(--surface);border-radius:8px;padding:8px;text-align:center;font-size:12.5px}
+.layout3 .r2{display:grid;grid-template-columns:1.4fr 1fr;gap:6px;margin-top:6px}
+/* bad dashboard */
+.baddash{position:relative;background:#fff;border:1px solid #ccc;border-radius:10px;padding:10px;color:#222;font-size:12.5px;display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.baddash .bx{border:1px solid #ddd;border-radius:6px;padding:6px;position:relative;cursor:pointer;min-height:84px}
+.baddash .bx:hover{box-shadow:0 0 0 2px #0b6e99}
+.baddash .bx.found{box-shadow:0 0 0 3px #1f7a4d}
+.baddash .bx.found::after{content:"✓";position:absolute;top:2px;right:6px;color:#1f7a4d;font-weight:800;font-size:16px}
+.baddash .bx.ok-area{cursor:default}
+.baddash .bx.ok-area:hover{box-shadow:none}
+.baddash .ttl{font-weight:700;font-size:12px;color:#555}
+.baddash .big{font-size:22px;color:#222}
+.foundlist{margin:8px 0 0;padding-left:1.3em;font-size:15px}
+.foundlist li{margin:4px 0}
+/* dashboard */
+.dash{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--bg)}
+.dash .hdr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.dash .hdr b{font-size:17px}
+.dash .r2{display:grid;gap:10px;margin-top:10px}
+@media(min-width:760px){.dash .r2{grid-template-columns:1.25fr 1fr}}
+.dash .pan{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:0}
+.dash .pan h4{margin:0 0 4px;font-size:14.5px}
+.dash .drow{margin:12px 0 6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.dash .hdr+.drow{margin-top:0}
+.mini td.r{text-align:right}
+.dash .kc{background:var(--surface);border:1px solid var(--border)}
+.crumb{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.crumb button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:8px;padding:1px 8px;cursor:pointer}
+.crumb button:disabled{opacity:.45;cursor:default}
+.ptl{display:grid;gap:8px}
+@media(min-width:760px){.ptl{grid-template-columns:repeat(5,1fr)}}
+.ptl .tile{font-size:14px;line-height:1.5}
+.ptl .tile .n{font-weight:800;color:var(--accent);font-size:13px}
+.ptl .tile.now{outline:2px solid var(--accent)}
+.rub{display:flex;border-radius:10px;overflow:hidden;font-size:13.5px;font-weight:700;color:#fff;margin:8px 0}
+.rub div{padding:8px 10px;min-width:0}
+:root[data-theme="dark"] .rub div{color:#0d151c}
+.mx td.bad{background:var(--bad-soft);color:var(--bad);font-weight:700}
+.qlist.ch3{counter-reset:q 11}
+@media(max-width:620px){.baddash{grid-template-columns:1fr 1fr}}
+/* ---- session 4 ---- */
+.tile b:not(:first-child){display:inline;margin:0}
+.lvs{display:grid;gap:8px;margin:12px 0}
+@media(min-width:760px){.lvs{grid-template-columns:repeat(4,1fr)}}
+.lvs .lvt{border:1px solid var(--border);background:var(--surface-2);border-radius:12px;padding:12px;font-size:14px}
+.lvs .lvt small{display:block;color:var(--muted);font-weight:700}
+.lvs .lvt b{display:block;font-size:17px}
+.lvs .lvt .q{font-weight:700;margin:2px 0 6px}
+.lvs .lvt.done{border-color:var(--ok);background:var(--ok-soft)}
+.lvs .lvt.now{border:2px solid var(--accent);background:var(--accent-soft)}
+.lvs .lvt .tag{display:block;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--accent)}
+.lvs .lvt.done .tag{color:var(--ok)}
+.lvs .lvt.later{opacity:.8}
+.hyp{display:grid;gap:10px}
+@media(min-width:760px){.hyp{grid-template-columns:repeat(2,1fr)}}
+.hyp .tile .n{font-weight:800;color:var(--accent);font-size:13px;display:block}
+.sv{width:100%;height:auto;display:block}
+.sv text{fill:var(--muted);font-family:Sarabun,Tahoma,sans-serif;font-size:12px}
+.sv text.v{fill:var(--text);font-weight:700}
+.sv .ax{stroke:var(--border)}
+.sv .hb{fill:var(--accent);opacity:.85}
+.sv .hb.alt{fill:var(--muted);opacity:.55}
+.sv .mean{stroke:var(--bad);stroke-width:2.5}
+.sv .med{stroke:var(--ok);stroke-width:2.5;stroke-dasharray:6 4}
+.sv .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.sv .wk{stroke:var(--text);stroke-width:1.6}
+.sv .fence{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:4 3}
+.sv .out{fill:var(--bad)}
+.sv .pt{opacity:.7}
+.sv .g0{fill:var(--l1)} .sv .g1{fill:var(--l3)} .sv .g2{fill:var(--l4)}
+.sv .t0{stroke:var(--l1)} .sv .t1{stroke:var(--l3)} .sv .t2{stroke:var(--l4)}
+.sv .tall{stroke:var(--text);stroke-width:2.5;stroke-dasharray:7 4}
+.sv .tl{stroke-width:2.5}
+.sv .obs{stroke:var(--bad);stroke-width:2.5}
+.sv .tgt{stroke:var(--bad);stroke-dasharray:4 3;stroke-width:1.5}
+.lg0{background:var(--l1)!important}.lg1{background:var(--l3)!important}.lg2{background:var(--l4)!important}
+.res{display:grid;gap:10px}
+@media(min-width:620px){.res{grid-template-columns:repeat(4,1fr)}}
+.tp{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:420px}
+.tp td,.tp th{border:1px solid var(--border);padding:4px 10px}
+.tp th{background:var(--surface-2);color:var(--muted);font-weight:700;text-align:left}
+.tp td.n{text-align:right}
+.tp tr.key td{background:var(--accent-soft);font-weight:800}
+.tp tr.key td:first-child::after{content:"  ← อ่านค่านี้";color:var(--accent);font-weight:700;font-size:12.5px}
+.es{display:grid;gap:8px}
+@media(min-width:760px){.es{grid-template-columns:repeat(4,1fr)}}
+.es .tile{font-size:14.5px}
+.bw{display:grid;gap:12px}
+@media(min-width:760px){.bw{grid-template-columns:1fr 1fr}}
+.bw .tile.bad{border-left:4px solid var(--bad)} .bw .tile.good{border-left:4px solid var(--ok)}
+.pres{display:grid;gap:8px}
+@media(min-width:760px){.pres{grid-template-columns:repeat(3,1fr)}}
+.pres .tile{font-size:14.5px}
+.grp{border:2px dashed var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:14px 0 6px;font-size:15.5px}
+.grp b.h{display:block;color:var(--accent);font-size:16px;margin-bottom:2px}
+.exp{margin-top:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:14.5px}
+.exp b{color:var(--ok)}
+.doit .tbl{margin-top:6px}
+.qlist.ch4{counter-reset:q 14}
+.shot{margin:14px 0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px}.shot figcaption{font-size:14.5px;color:var(--muted,#666);margin-top:6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">BDA <span>· ครั้งที่ 4</span></div>
+    <nav class="tabs" role="tablist" id="tabs">
+      <button data-p="0" aria-selected="true">ภาพรวม</button>
+      <button data-p="1" aria-selected="false">Filter Context & CALCULATE</button>
+      <button data-p="2" aria-selected="false">Time Intelligence</button>
+      <button data-p="3" aria-selected="false">แดชบอร์ด</button>
+      <button data-p="4" aria-selected="false">เคสคลัง B</button>
+      <button data-p="5" aria-selected="false">Drill-down</button>
+      <button data-p="6" aria-selected="false">Workshop</button>
+      <button data-p="7" aria-selected="false">Project 1</button>
+    </nav>
+    <button class="tbtn" id="themeBtn" aria-label="สลับโหมดสว่าง/มืด"></button>
+  </div>
+  <div class="pbar"><div id="pbar"></div></div>
+</header>
+
+<main>
+<!-- ================= 0 OVERVIEW ================= -->
+<section class="page on" id="p0">
+  <div class="card hero">
+    <div class="kicker">Business Data Analytics · ภาคเรียนที่ 2/2569</div>
+    <h1>ครั้งที่ 4 — Power BI (ต่อ): CALCULATE · Time Intelligence · แดชบอร์ด · Drill-down</h1>
+    <p class="lead muted">ทำต่อจากไฟล์ .pbix คาบ 3 จนได้แดชบอร์ด แล้วใช้ Drill-down หาว่าปัญหาของคลัง B อยู่ตรงไหน · เริ่ม Project 1</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" data-go="1">เริ่มบทเรียน →</button>
+      <button class="btn ghost" data-go="6">ดู Workshop</button>
+      <button class="btn ghost" data-go="7">Project 1</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">คาบนี้มี 2 ส่วน</div>
+    <h2>🧭 ส่วนที่ 1 ต่อ Power BI · ส่วนที่ 2 Drill-down</h2>
+    <div class="grid g2">
+      <div class="tile"><b>① ทบทวนและต่อจากคาบ 3</b>Filter Context &amp; CALCULATE · Time Intelligence · แดชบอร์ด → ได้แดชบอร์ดที่บอกว่า <b>“เกิดอะไรขึ้น”</b><br><span class="muted">โจทย์ข้อ 1–7</span>
+        <div class="row" style="margin-top:8px"><button class="btn ghost" data-go="1">ไปส่วนที่ 1 →</button></div></div>
+      <div class="tile"><b>② เริ่มวินิจฉัย</b>เคสคลัง B · Drill-down หาว่า <b>แย่ที่ลูกค้ารายไหน เดือนไหน</b><br><span class="muted">โจทย์ข้อ 8</span>
+        <div class="row" style="margin-top:8px"><button class="btn ghost" data-go="4">ไปส่วนที่ 2 →</button></div></div>
+    </div>
+    <div class="note">ทั้งคาบใช้ <b>Power BI Desktop</b> กับไฟล์ <code>BDA_class3_รหัสนิสิต.pbix</code> · ปีในไฟล์เป็น ค.ศ. (2026 = พ.ศ. 2569) · ข้อ 1–8 ในแต่ละแท็บคือฝึกพร้อมกัน (ไม่ต้องส่ง) · งานที่ส่งคือ <b>Workshop</b> 1 ข้อ · ท้ายคาบเริ่ม <b>Project 1</b></div>
+    <div class="next"><span></span><button class="btn" data-go="1">ถัดไป: Filter Context &amp; CALCULATE →</button></div>
+  </div>
+</section>
+
+<!-- ================= 1 FILTER CONTEXT ================= -->
+<section class="page" id="p1">
+    <div class="card">
+    <div class="kicker">ทบทวนคาบ 3</div>
+    <h2>🔁 ทบทวนโมเดลและ Measure</h2>
+    <div class="grid g3">
+      <div class="tile"><b>⭐ Star Schema</b>Fact อยู่กลาง Dim อยู่รอบ · เส้น Many-to-one ทิศ Single จาก Dim ไป Fact</div>
+      <div class="tile"><b>📅 DimDate</b>สร้างด้วย <code>CALENDAR</code> · Mark as date table · เป็นฐานของ Time Intelligence</div>
+      <div class="tile"><b>🧮 Measure</b><code>DISTINCTCOUNT</code> · <code>DIVIDE</code> · <code>SUMX</code> + <code>RELATED</code> · คิดใหม่ตามตัวกรองทุกครั้ง</div>
+    </div>
+    <div class="row" style="margin-top:12px;align-items:center"><a class="btn" href="https://drive.google.com/drive/u/1/folders/1J2tcWlqCABxxULzuovzTBbVmkqUdpKiU" target="_blank" rel="noopener">📥 เปิดโฟลเดอร์ไฟล์แบบฝึกหัด</a><span class="muted" style="font-size:14.5px">ไม่มีไฟล์ .pbix คาบ 3? ดาวน์โหลด BDA_class3_PowerBI_Data.xlsx ได้ที่นี่</span></div>
+    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 1 (15 นาที)</b>
+      <ol class="steps-list">
+        <li><b>Model view:</b> ตรวจว่าเส้น Relationship ครบ และ DimDate ถูก Mark as date table</li>
+        <li><b>Matrix:</b> Rows = <code>DimWarehouse[คลัง]</code> · Columns = <code>DimDate[ปี]</code> · Values = จำนวนคำสั่งซื้อ · Fill Rate · มูลค่าสั่งซื้อ</li>
+        <li><b>Slicer</b> <code>DimDate[เลขเดือน]</code> = 1–6 (ปี 2568 มีครบ 12 เดือน)</li>
+      </ol>
+      ตอบ: คลังไหนคำสั่งซื้อเพิ่มมากที่สุด (%) และคลังไหน Fill Rate ลดมากที่สุด
+      <div class="exp"><b>ควรเห็น:</b> แถวรวม 191 → 241 · ถ้าปี 2568 ได้ 393 แปลว่ายังไม่ได้กรองเดือน</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="kicker">หัวใจของ DAX</div>
+    <h2>🎯 Filter Context: “ตอนนี้เหลือแถวไหน”</h2>
+    <p>Measure คิดจาก <b>แถวที่เหลือหลังตัวกรองทุกตัวทำงาน</b> · ตัวกรองมาจาก 4 ทาง</p>
+    <div class="grid g4">
+      <div class="tile"><b>① Slicer</b>ผู้ใช้เลือกปี 2569</div>
+      <div class="tile"><b>② แถว/คอลัมน์ของวิชวล</b>ช่อง “คลัง B × เม.ย.”</div>
+      <div class="tile"><b>③ คลิกวิชวลอื่น</b>คลิกแท่งคลัง B กราฟอื่นกรองตาม</div>
+      <div class="tile"><b>④ ในสูตร</b>ด้วย CALCULATE</div>
+    </div>
+    <div class="note"><b>📖 ศัพท์</b> <b>Filter Context</b> = ชุดแถวที่เหลือหลังกรอง · <b>Slicer</b> = ตัวกรองบนหน้ารายงานที่ผู้ใช้กดเลือก</div>
+    <div class="note warn">ช่องรวมของ % คิดใหม่จากทุกแถว <b>ไม่ใช่</b> เอา % ของช่องย่อยมาเฉลี่ย</div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">ฟังก์ชันสำคัญที่สุด</div>
+    <h2>⚡ CALCULATE: สั่งให้สูตร “มองใหม่”</h2>
+    <div class="formula"><span>CALCULATE(</span><span>สิ่งที่จะคำนวณ</span><span>,</span><span>ตัวกรองที่ 1</span><span>,</span><span>ตัวกรองที่ 2 …</span><span>)</span></div>
+    <p style="margin-top:10px">คำนวณใหม่โดยเปลี่ยนตัวกรอง · <b>ระบุคอลัมน์ = ยึดค่านั้น</b> (ทับตัวกรองเดิม) · <b>ALL(ตาราง) = ล้างตัวกรอง</b></p>
+    <div class="grid g3">
+      <div class="tile"><b>คล้าย COUNTIFS / SUMIFS</b>แต่ครอบ Measure ไหนก็ได้ และเปลี่ยนหรือล้างตัวกรองเดิมได้</div>
+      <div class="tile"><b>ต่อยอด Measure เดิม</b>เรียก <code>[จำนวนคำสั่งซื้อ]</code> <code>[Fill Rate]</code> ได้เลย ไม่ต้องเขียนซ้ำ</div>
+      <div class="tile"><b>ทำสิ่งที่ Slicer ทำไม่ได้</b>เทียบกับภาพรวม (ALL) หรือดูปีก่อน ขณะหน้ารายงานเลือกปีนี้</div>
+    </div>
+    <p class="muted" style="font-size:14.5px;margin:12px 0 0">ลองกด Slicer แล้วดูว่าคอลัมน์ไหนขยับ คอลัมน์ไหนนิ่ง</p>
+    <div class="ctl">
+      <span><span class="lb">Slicer: ปี</span><span class="seg" id="clY"></span></span>
+      <span><span class="lb">Slicer: ประเภทลูกค้า</span><span class="seg" id="clC"></span></span>
+    </div>
+    <div class="tbl"><table class="mx" id="clT"></table></div>
+    <div class="note" id="clMsg"></div>
+    <label class="sw" style="margin-top:6px"><input type="checkbox" id="clFact"> ลองผิด: ใช้ <code>FactOrderLine[คลัง]</code> เป็นแถวของ Matrix แทน <code>DimWarehouse[คลัง]</code></label>
+    <div class="note warn" id="clFactMsg" style="display:none"></div>
+    <div class="note warn"><b>ระวัง:</b> ยึดคอลัมน์ไหน Slicer ของคอลัมน์นั้นจะไม่มีผล · ใช้กับ Measure เป็นหลัก · ตั้งชื่อ Measure ให้บอกเงื่อนไข เช่น “คำสั่งซื้อ คลัง B”</div>
+<div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 2 · ยึดค่า (5 นาที)</b>เขียน <code>คำสั่งซื้อ คลัง B = CALCULATE([จำนวนคำสั่งซื้อ], DimWarehouse[คลัง] = "B")</code> → Matrix: Rows = <code>DimWarehouse[คลัง]</code> · Values = จำนวนคำสั่งซื้อ และ คำสั่งซื้อ คลัง B · Slicer ปี = 2026 · ตอบ: ทำไมแถว A และ C ของคอลัมน์ใหม่ไม่ใช่ 74 และ 60
+      <div class="exp"><b>ควรเห็น:</b> คอลัมน์ใหม่เป็น <b>107</b> ทุกแถว เพราะ CALCULATE ยึดคลัง B ทับตัวกรองของแถว</div></div>
+    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 3 · ล้างตัวกรอง (10 นาที)</b>เขียน <code>% คำสั่งซื้อของทั้งหมด = DIVIDE([จำนวนคำสั่งซื้อ], CALCULATE([จำนวนคำสั่งซื้อ], ALL(DimWarehouse)))</code> → Matrix คลัง × ปี · ตอบ: คลัง B มีสัดส่วนคำสั่งซื้อกี่ % ในปี 2568 และ 2569</div>
+    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 4 · เทียบกับภาพรวม (10 นาที)</b>เขียน <code>ส่วนต่าง Fill Rate จากทุกคลัง</code> = Fill Rate − Fill Rate ของทุกคลัง (CALCULATE + ALL) → Matrix คลัง × <code>DimDate[เดือน]</code> · Slicer ปี = 2026 · Conditional formatting ให้ช่องติดลบเป็นสีแดง · ตอบ: คลังไหนต่ำกว่าภาพรวมทุกเดือน และเดือนไหนห่างที่สุด
+      <div class="exp"><b>ควรเห็น:</b> คลัง B ติดลบทุกเดือน ห่างที่สุด <b>มี.ค. −3.8</b> และ เม.ย. −3.4 (ช่วงแคมเปญ) · เก็บเป็นเบาะแสไว้ดูต่อใน Drill-down</div></div>
+    <h3>ประยุกต์: ใช้หลายคำสั่งรวมกัน</h3>
+    <p class="muted">1 คำสั่งซื้อมีหลายบรรทัด จึงต้องตัดสิน “ตรงเวลา” ทีละคำสั่งซื้อด้วย <code>VALUES</code> + <code>FILTER</code> + <code>CALCULATE</code></p>
+    <pre class="m">คำสั่งซื้อตรงเวลา = <span class="k">COUNTROWS</span>( <span class="k">FILTER</span>( <span class="k">VALUES</span>(FactOrderLine[เลขที่คำสั่งซื้อ]),
+                     <span class="k">CALCULATE</span>( <span class="k">MAX</span>(FactOrderLine[ชั่วโมงดำเนินการ]) ) &lt;= 24 ) )
+% ตรงเวลา       = <span class="k">DIVIDE</span>( [คำสั่งซื้อตรงเวลา], [จำนวนคำสั่งซื้อ] )</pre>
+    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 5 (15 นาที)</b>เขียน 2 Measure ตามโค้ดด้านบน → Matrix คลัง × <code>DimDate[เดือน]</code> · Slicer ปี = 2026 · Conditional formatting ให้ช่องที่ต่ำเป็นสีแดง · ตอบ: เดือนไหนคลังไหน % ตรงเวลาต่ำที่สุด</div>
+    <div class="next"><button class="btn ghost" data-go="0">← ย้อนกลับ</button><button class="btn" data-go="2">ถัดไป: Time Intelligence →</button></div>
+  </div>
+</section>
+
+<!-- ================= 2 TIME ================= -->
+<section class="page" id="p2">
+  <div class="card">
+    <div class="kicker">เทียบเวลา</div>
+    <h2>📅 Time Intelligence: ปีนี้ต่างจากปีก่อนแค่ไหน</h2>
+    <p>ฟังก์ชันสำเร็จรูปของ DAX ใช้ได้เมื่อมี DimDate ที่ Mark as date table · เขียนต่อกันเป็นชั้น</p>
+<pre class="m">จำนวนคำสั่งซื้อ     = <span class="k">DISTINCTCOUNT</span>( FactOrderLine[เลขที่คำสั่งซื้อ] )
+คำสั่งซื้อ YTD       = <span class="k">TOTALYTD</span>( [จำนวนคำสั่งซื้อ], DimDate[Date] )
+คำสั่งซื้อ ปีก่อน     = <span class="k">CALCULATE</span>( [จำนวนคำสั่งซื้อ], <span class="k">SAMEPERIODLASTYEAR</span>( DimDate[Date] ) )
+YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั่งซื้อ] - [คำสั่งซื้อ ปีก่อน], [คำสั่งซื้อ ปีก่อน] )
+<span class="c">-- เสริม: เทียบเดือนก่อน (MoM)</span>
+คำสั่งซื้อ เดือนก่อน  = <span class="k">CALCULATE</span>( [จำนวนคำสั่งซื้อ], <span class="k">DATEADD</span>( DimDate[Date], -1, <span class="k">MONTH</span> ) )</pre>
+    <div class="grid g3">
+      <div class="tile"><b>SAMEPERIODLASTYEAR</b>เลื่อนช่วงวันที่ถอยหลัง 1 ปี แล้วคิด Measure เดิม (ผลเท่ากับ <code>DATEADD(…, -1, YEAR)</code>)</div>
+      <div class="tile"><b>ใช้ DimDate[Date] เสมอ</b>ถ้าใช้วันที่ใน Fact วันที่ไม่มีคำสั่งซื้อจะหายไป ผลเพี้ยน</div>
+      <div class="tile"><b>MoM หลอกตาได้</b>มี.ค.–เม.ย. มีแคมเปญ เดือนต่อเดือนจึงขึ้นลงแรง · YoY เทียบเดือนเดียวกันจึงตัดผลฤดูกาล</div>
+    </div>
+    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 6 (15 นาที)</b>เขียน 3 Measure (YTD · ปีก่อน · YoY %) → Matrix: Rows = <code>DimWarehouse[คลัง]</code> แล้วเพิ่ม <code>DimCustomer[ชื่อลูกค้า]</code> · Values = จำนวนคำสั่งซื้อ, คำสั่งซื้อ ปีก่อน, YoY % · Slicer ปี = 2026 และเดือน 1–6 · ตอบ: แต่ละคลังโตกี่ % และคลัง B โตจากลูกค้ารายไหน
+      <div class="exp"><b>ระวัง:</b> ถ้าไม่กรองเดือน จะได้ YoY −38.7% เพราะปี 2568 มีครบ 12 เดือน</div></div>
+    <div class="next"><button class="btn ghost" data-go="1">← ย้อนกลับ</button><button class="btn" data-go="3">ถัดไป: แดชบอร์ด →</button></div>
+  </div>
+</section>
+
+<!-- ================= 3 DASHBOARD ================= -->
+<section class="page" id="p3">
+  <div class="card">
+    <div class="kicker">แผง Visualizations</div>
+    <h2>🎨 กราฟประเภทต่าง ๆ ใน Power BI</h2>
+    <div style="display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:18px;align-items:start">
+      <figure class="shot" style="margin:0"><img src="data:image/webp;base64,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" alt="ไอคอนวิชวลในแผง Visualizations ของ Power BI Desktop" loading="lazy"><figcaption>แผง Visualizations ใน Report view</figcaption></figure>
+      <div class="grid" style="grid-template-columns:1fr;gap:8px">
+        <div class="tile"><b>แผนภูมิแท่ง (Bar / Column Chart)</b>เทียบขนาดและจัดอันดับ · Bar แนวนอน · Column แนวตั้ง</div>
+        <div class="tile"><b>แผนภูมิเส้น (Line Chart)</b>การเปลี่ยนแปลงตามเวลา</div>
+        <div class="tile"><b>แผนภูมิวงกลม (Pie / Donut Chart)</b>สัดส่วนของทั้งหมด · ไม่เกิน 5 หมวด</div>
+        <div class="tile"><b>แผนภูมิต้นไม้ (Treemap)</b>สัดส่วนด้วยพื้นที่ · รับหมวดได้มากกว่าวงกลม</div>
+        <div class="tile"><b>การ์ด (Card)</b>ตัวเลขสรุปตัวเดียว</div>
+        <div class="tile"><b>Slicer</b>ตัวกรองให้ผู้ใช้เลือกดูเอง</div>
+        <div class="tile"><b>KPI</b>ตัวเลขเทียบเป้าหมาย พร้อมแนวโน้ม</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">เลือกวิชวลให้ตรงคำถาม</div>
+    <h2>📈 คำถามนี้ ใช้วิชวลอะไร</h2>
+    <p>เลือกจาก <b>คำถาม</b> ไม่ใช่ความสวย · อันดับ → แท่ง · แนวโน้ม → เส้น · ตัวเลขเดียว → การ์ด · ไขว้ 2 มิติ → Matrix · ความสัมพันธ์ 2 ตัวเลข → Scatter · ให้ผู้ใช้เลือกเอง → Slicer</p>
+    <div class="vq" id="vq"></div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">แนวทางที่แนะนำ</div>
+    <h2>🧱 แดชบอร์ด 3 แถว · ตอบ 3 คำถามตามลำดับสายตา</h2>
+    <div class="layout3">
+      <div class="r"><b>แถวบน · “ตอนนี้เป็นอย่างไร”</b> การ์ด KPI 3–5 ใบ มีค่าเปรียบเทียบทุกใบ
+        <div class="r4"><div>คำสั่งซื้อ<br>▲ เทียบปีก่อน</div><div>มูลค่าสั่งซื้อ<br>▲ เทียบปีก่อน</div><div>% ตรงเวลา</div><div>Fill Rate</div></div></div>
+      <div class="r"><b>แถวกลาง · “ทำไมถึงเป็นแบบนั้น”</b> แนวโน้มและเทียบระหว่างคลัง
+        <div class="r2"><div>กราฟเส้นรายเดือน 2 ปี</div><div>กราฟแท่งเทียบ 3 คลัง</div></div></div>
+      <div class="r"><b>แถวล่าง · “ต้องทำอะไรต่อ”</b> ตารางคำสั่งซื้อที่เกินเป้า</div>
+    </div>
+    <div class="note"><b>📖 อ้างอิง</b> เป็นแนวปฏิบัติ ไม่ใช่กฎ · <a href="https://learn.microsoft.com/en-gb/power-bi/create-reports/service-dashboards-design-tips" target="_blank" rel="noopener">Microsoft Learn</a>: วางข้อมูลสำคัญที่สุดไว้บนซ้าย แล้วลงรายละเอียดตามทิศการอ่าน · <a href="https://www.tableau.com/blog/research-how-do-people-read-dashboards" target="_blank" rel="noopener">Tableau Research (IEEE VIS 2026)</a>: ผู้อ่านมักเริ่มจากบนซ้าย แต่ลำดับไม่ตายตัว (ศึกษาผู้ใช้ 16 คน)</div>
+    <div class="dodont" style="margin-top:12px">
+      <div class="tile do"><b>✅ ทำ</b><ul>
+        <li>KPI สำคัญที่สุดไว้มุมบนซ้าย</li>
+        <li>ใส่ค่าเปรียบเทียบเสมอ: ปีก่อน หรือ เป้าหมาย</li>
+        <li>ใช้สีสื่อความหมายเท่านั้น: แดง = ต้องแก้ และใช้ให้น้อย</li>
+        <li>1 หน้า = 1 คำถามธุรกิจ · Slicer อยู่ที่เดียวกันทุกหน้า</li></ul></div>
+      <div class="tile dont"><b>❌ ไม่ทำ</b><ul>
+        <li>ยัดกราฟ 10 กว่าอันในหน้าเดียว</li>
+        <li>กราฟวงกลมที่มีเกิน 5 ชิ้น</li>
+        <li>กราฟ 3 มิติ เงา หรือสีรุ้งที่ไม่มีความหมาย</li>
+        <li>แกน Y ของกราฟแท่งไม่เริ่มที่ 0</li>
+        <li>การ์ดตัวเลขลอย ๆ ที่ไม่บอกว่าดีหรือแย่</li></ul></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">ลองใช้เหมือนผู้จัดการ</div>
+    <h2>🖥️ แดชบอร์ดผลการดำเนินงานคลังสินค้า (จำลอง)</h2>
+    <p class="muted" style="font-size:15px">ข้อมูลชุดเดียวกับไฟล์ที่ใช้ในคาบ · ปุ่มเลือกปีและคลังทำหน้าที่เหมือน Slicer</p>
+    <div class="dash">
+      <div class="hdr"><b id="dTitle">ผลการดำเนินงานคลังสินค้า</b>
+        <div class="ctl" style="margin:0"><span class="seg" id="dY"></span><span class="seg" id="dW"></span></div></div>
+      <div class="drow">แถวบน · “ตอนนี้เป็นอย่างไร”</div>
+      <div class="kpi" id="dK"></div>
+      <div class="drow">แถวกลาง · “ทำไมถึงเป็นแบบนั้น”</div>
+      <div class="r2" style="margin-top:0">
+        <div class="pan"><h4 id="dLT">แนวโน้มรายเดือน</h4><svg class="chart" id="dL" viewBox="0 0 460 220"></svg><div class="lgd"><span><i></i><span id="dLy1"></span></span><span><i class="o"></i><span id="dLy0"></span></span></div></div>
+        <div class="pan"><h4 id="dBT">% ตรงเวลา แยกคลัง</h4>
+          <div class="crumb" style="display:none"><button id="dUp" disabled>↑ ขึ้น</button><span id="dCr"></span></div>
+          <svg class="chart" id="dB" viewBox="0 0 400 230"></svg></div>
+      </div>
+      <div class="drow">แถวล่าง · “ต้องทำอะไรต่อ”</div>
+      <div class="pan"><h4 id="dTT">คำสั่งซื้อที่เกินเป้า 24 ชม.</h4><div class="tbl"><table class="mini" id="dT"></table></div></div>
+    </div>
+    <div class="note">แดชบอร์ดบอกว่า <b>คลัง B ตรงเวลาแย่ลง</b> (เกิดอะไรขึ้น) · ส่วนที่ 2 ใช้ Drill-down หาว่าแย่ที่ลูกค้ารายไหน เดือนไหน</div>
+    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 7 (30 นาที)</b>สร้างแดชบอร์ด 1 หน้า 3 แถว: การ์ด 4 ใบที่มีค่าเปรียบเทียบ · กราฟเส้นรายเดือน Legend = ปี · กราฟแท่งเทียบ 3 คลัง · ตารางคำสั่งซื้อที่เกิน 24 ชม. · Slicer ปีและคลัง (จาก Dim) → บันทึก .pbix และ Export ภาพ</div>
+    <div class="next"><button class="btn ghost" data-go="2">← ย้อนกลับ</button><button class="btn" data-go="4">ถัดไป: เคสคลัง B →</button></div>
+  </div>
+</section>
+
+<!-- ================= 4 เคสคลัง B ================= -->
+<section class="page" id="p4">
+  <div class="card">
+    <div class="kicker">ส่วนที่ 2 · Data Analytics 4 ระดับ</div>
+    <h2>📊 ตอนนี้เรากำลังเข้าระดับที่ 2</h2>
+    <div class="lvs">
+      <div class="lvt done"><small>ระดับ 1</small><b>Descriptive</b><div class="q">เกิดอะไรขึ้น?</div><span class="tag">✅ แดชบอร์ด (ส่วนที่ 1)</span></div>
+      <div class="lvt now"><small>ระดับ 2</small><b>Diagnostic</b><div class="q">ทำไมจึงเกิด?</div><span class="tag">📍 วันนี้ · Drill-down</span></div>
+      <div class="lvt later"><small>ระดับ 3</small><b>Predictive</b><div class="q">จะเกิดอะไรขึ้น?</div><span class="tag">คาบ 10–13</span></div>
+      <div class="lvt later"><small>ระดับ 4</small><b>Prescriptive</b><div class="q">ควรทำอย่างไร?</div><span class="tag">คาบ 14</span></div>
+    </div>
+    <p style="margin:0">ระดับ 1 บอกว่า “36%” · ระดับ 2 เริ่มจากหาว่า <b>แย่ที่ไหน เมื่อไร</b> แล้วจึงถามว่า <b>เพราะอะไร</b> (คาบ 5)</p>
+  </div>
+
+  <div class="card">
+    <div class="kicker">เคสของวันนี้</div>
+    <h2>🔎 คลัง B แย่ลงที่ลูกค้ารายไหน เดือนไหน?</h2>
+    <p>ผู้จัดการเห็นแดชบอร์ดแล้วถามต่อทันที · ถ้าชี้จุดผิด อาจเพิ่มคนผิดคลัง หรือโทษแคมเปญผิดเรื่อง</p>
+    <div class="kpi">
+      <div class="kc"><div class="t">คำสั่งซื้อคลัง B (ม.ค.–มิ.ย.)</div><div class="v">69 → 107</div><div class="d dn">+55% จากปีก่อน</div></div>
+      <div class="kc"><div class="t">% ตรงเวลา คลัง B</div><div class="v">86% → 36%</div><div class="d dn">เป้าหมาย ≤ 24 ชม.</div></div>
+      <div class="kc"><div class="t">Cycle Time เฉลี่ย คลัง B</div><div class="v">22.0 → 24.9</div><div class="d dn">ชั่วโมงต่อคำสั่งซื้อ</div></div>
+      <div class="kc"><div class="t">คลัง A และ C</div><div class="v">21.5 · 18.9</div><div class="d neu">ชม. ปี 2569 ยังอยู่ในเป้า</div></div>
+    </div>
+    <div class="next"><button class="btn ghost" data-go="3">← ย้อนกลับ</button><button class="btn" data-go="5">ถัดไป: Drill-down →</button></div>
+  </div>
+</section>
+
+<!-- ================= 5 DRILL-DOWN ================= -->
+<section class="page" id="p5">
+  <div class="card">
+    <div class="kicker">ส่วนที่ 2 · หาจุดที่ปัญหากระจุก</div>
+    <h2>🔽 Drill-down: กดลงไปดูให้ละเอียดขึ้น</h2>
+    <p>แดชบอร์ดบอกแค่ว่า “คลัง B แย่ลง” · Drill-down หาว่า <b>แย่ที่ลูกค้ารายไหน เดือนไหน</b> ได้เป็นเบาะแสไปหาต้นตอในคาบ 5</p>
+    <div class="note"><b>📖 ศัพท์</b> <b>Hierarchy</b> = คอลัมน์เรียงจากกว้างไปละเอียด เช่น ปี → ไตรมาส → เดือน · <b>Drill-down</b> = กดแท่งเพื่อดูระดับที่ละเอียดกว่าของแท่งนั้น · <b>Drill-up</b> = ย้อนขึ้น</div>
+    <div class="grid g3">
+      <div class="tile"><b>⬇ Drill down</b>เปิดโหมดที่มุมวิชวล แล้วคลิกแท่ง = ลงเฉพาะแท่งนั้น</div>
+      <div class="tile"><b>⇊ Go to next level</b>ลงทั้งระดับพร้อมกัน · <b>⤵ Expand all</b> แสดง 2 ระดับคู่กัน</div>
+      <div class="tile"><b>⤴ Drill up</b>ขึ้นระดับ · ถ้าไม่เปิดโหมด ⬇ การคลิกแท่งจะกรองวิชวลอื่นแทน</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">ลองกดเหมือนใน Power BI</div>
+    <h2>🖱️ Drill-down จำลอง (ตัวอย่างปี 2568)</h2>
+    <p>เลือกลำดับชั้นและตัวชี้วัด แล้ว <b>กดแท่ง</b> เพื่อลงระดับ</p>
+    <div class="ctl"><span class="lb">ลำดับชั้น</span><div class="seg" id="drH"></div><span class="lb">ตัวชี้วัด</span><div class="seg" id="drM"></div></div>
+    <div class="dash">
+      <div class="crumb"><button id="drUp" disabled>⤴ ขึ้น</button><button id="drAll">⇊ ลงทั้งระดับ</button><span id="drCr"></span></div>
+      <h4 id="drT" style="margin:8px 0 4px;font-size:15px"></h4>
+      <svg class="sv" id="drSvg" viewBox="0 0 760 300" role="img" aria-label="กราฟแท่ง Drill-down"></svg>
+    </div>
+    <div class="note">ระดับคำสั่งซื้อแสดง 12 ใบที่นานที่สุด · สีแดง = เกิน 24 ชม. · ในโจทย์ให้ทำแบบเดียวกันกับปี 2569</div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">ใน Power BI Desktop</div>
+    <h2>🛠️ สร้าง Hierarchy</h2>
+    <div class="grid g2">
+      <div class="tile"><b>เวลา: ปี → ไตรมาส → เดือน</b>คลิกขวา <code>DimDate[ปี]</code> → <b>Create hierarchy</b> → เพิ่ม ไตรมาส และ เดือน (Add to hierarchy) → ลากไปที่แกน X</div>
+      <div class="tile"><b>ข้ามตาราง: คลัง → ลูกค้า → คำสั่งซื้อ</b>Hierarchy อยู่ได้ในตารางเดียว แต่ลากหลายคอลัมน์ซ้อนกันในช่อง Y-axis ได้ ผลเหมือนกัน</div>
+    </div>
+    <div class="note warn">Drill-down บอก <b>ที่ไหน เมื่อไร</b> ไม่ได้บอก <b>เพราะอะไร</b> · เดือนที่มีคำสั่งซื้อน้อย % จะเหวี่ยงแรง ดูจำนวนคำสั่งซื้อคู่กันเสมอ</div>
+    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 8 (15 นาที)</b>
+      <ol class="steps-list">
+        <li>สร้าง Hierarchy ปี → ไตรมาส → เดือน ใน DimDate</li>
+        <li>กราฟแท่ง % ตรงเวลา (Slicer ปี = 2026) · Y-axis ซ้อน คลัง → ชื่อลูกค้า → เลขที่คำสั่งซื้อ · Drill down ที่คลังที่ต่ำที่สุด</li>
+        <li>กราฟ % ตรงเวลาของคลังนั้นตาม Hierarchy เวลา</li>
+      </ol>
+      ตอบ: ลูกค้ารายไหนต่ำที่สุด (ประเภทไหน) · ไตรมาสและเดือนไหนต่ำที่สุด (กี่คำสั่งซื้อ) · จดเบาะแส 2 ข้อ
+      <div class="exp"><b>ควรเห็น:</b> 3 แท่ง → กดแท่งต่ำสุดได้ 4 แท่ง (ลูกค้า) · Q1 · Q2 → กดลงได้ 3 เดือนต่อไตรมาส</div>
+    </div>
+    <div class="next"><button class="btn ghost" data-go="4">← ย้อนกลับ</button><button class="btn" data-go="6">ถัดไป: Workshop →</button></div>
+  </div>
+</section>
+
+
+<!-- ================= 6 WORKSHOP ================= -->
+<section class="page" id="p6">
+  <div class="card">
+    <div class="kicker">งานที่ส่ง · ทำเดี่ยว</div>
+    <h2>🛠️ Workshop: สร้างแดชบอร์ดคลังสินค้าเองตั้งแต่ต้น</h2>
+    <p>เปิด <b>Power BI Desktop ไฟล์ใหม่</b> แล้วเริ่มจาก <b>BDA_class4_Workshop_Data.xlsx</b> · ข้อมูลชุดใหม่ของคลัง D, E, F (ไม่ใช่ข้อมูลคาบ 3) · ใช้ทุกอย่างที่ฝึกในข้อ 1–8</p>
+    <div class="row"><a class="btn" href="https://drive.google.com/drive/u/1/folders/1J2tcWlqCABxxULzuovzTBbVmkqUdpKiU" target="_blank" rel="noopener">📥 เปิดโฟลเดอร์ไฟล์แบบฝึกหัด</a></div>
+    <div class="note"><b>โจทย์:</b> ครึ่งปีแรก 2569 เทียบ 2568 คลังไหนแย่ลง และปัญหาอยู่ที่ลูกค้ารายไหน เดือนไหน</div>
+    <h3>ทำตามลำดับ</h3>
+    <ol class="qlist">
+      <li><b>โมเดล:</b> นำเข้า 5 ตาราง · ตรวจ Relationship แบบ Star Schema · สร้าง DimDate และ Mark as date table<small>เครื่องมือ: Get data · Model view · CALENDAR</small></li>
+      <li><b>Measure:</b> จำนวนคำสั่งซื้อ · Fill Rate · มูลค่าสั่งซื้อ · % ตรงเวลา · % ของทั้งหมด · คำสั่งซื้อ ปีก่อน · YoY %<small>เครื่องมือ: DISTINCTCOUNT · DIVIDE · SUMX · CALCULATE · ALL · SAMEPERIODLASTYEAR</small></li>
+      <li><b>แดชบอร์ด 1 หน้า 3 แถว:</b> การ์ด 4 ใบมีค่าเปรียบเทียบ · กราฟเส้นรายเดือนเทียบปีก่อน · กราฟแท่ง 3 คลัง · ตารางคำสั่งซื้อที่เกิน 24 ชม. · Slicer ปี เดือน และคลัง<small>เครื่องมือ: Card · Line · Bar · Table · Slicer</small></li>
+      <li><b>Drill-down:</b> กราฟ % ตรงเวลา แบบ คลัง → ลูกค้า → คำสั่งซื้อ และ Hierarchy ปี → ไตรมาส → เดือน<small>เครื่องมือ: Create hierarchy · Drill down</small></li>
+    </ol>
+    <div class="exp"><b>ส่ง 2 ไฟล์:</b> <code>BDA_class4_Workshop_รหัสนิสิต.pbix</code> และภาพหน้าจอแดชบอร์ด <code>BDA_class4_Workshop_รหัสนิสิต.png</code></div>
+    <div class="note warn">กรองเดือน 1–6 ทั้งสองปีก่อนเทียบ · ใช้คอลัมน์จาก Dim เป็นแถวและ Slicer · การ์ดทุกใบต้องบอกว่าดีขึ้นหรือแย่ลง</div>
+    <div class="submitwrap"><a class="btn submit" href="https://docs.google.com/forms/d/e/1FAIpQLSfh4K-dD5MvF-Efh1e7rfzO0-FEjGFpJg5dF_7kfdIn2veWkg/viewform" target="_blank" rel="noopener">📤 ส่งงาน Workshop</a></div>
+    <div class="next"><button class="btn ghost" data-go="5">← ย้อนกลับ</button><button class="btn" data-go="7">ถัดไป: Project 1 →</button></div>
+  </div>
+</section>
+
+<!-- ================= 7 PROJECT 1 ================= -->
+<section class="page" id="p7">
+  <div class="card">
+    <div class="kicker">งานกลุ่มครึ่งแรก</div>
+    <h2>📦 Project 1: รายงานผลการดำเนินงานคลังสินค้า พร้อมคำอธิบายว่า “ทำไม”</h2>
+    <p>ใช้เครื่องมือครึ่งแรก <b>Excel → Power Query → Power BI</b> · กลุ่ม 3–4 คน · นำเสนอกลุ่มละ <b>7 + 3 นาที</b></p>
+    <div class="note warn"><b>กำหนดส่ง:</b> วันจันทร์ที่ <b>11 ม.ค. 2570</b> · <b>นำเสนอ:</b> วันที่ <b>15 ม.ค. 2570</b> (คาบ 7)</div>
+    <h3>📂 ข้อมูลที่ใช้ (ชุดใหม่สำหรับ Project 1)</h3>
+    <p>ศูนย์กระจายสินค้าเดิม คลัง A, B, C แต่มีข้อมูล <b>ครึ่งปีหลัง 2569 (ก.ค.–ธ.ค.)</b> ที่ยังไม่มีใครวิเคราะห์ · มีลูกค้าใหม่ 2 ราย และข้อมูลพนักงาน ค่าปรับ ต้นทุน ให้ตีเป็นเงินได้</p>
+    <div class="grid g2">
+      <div class="tile"><b>① Orders_ก.ค.-ธ.ค.2569 (18 ไฟล์)</b>ไฟล์ดิบรายเดือนต่อคลัง <b>ยังไม่สะอาด</b> แต่ละไฟล์มีปัญหาต่างกัน → รวมด้วย Power Query (From Folder)</div>
+      <div class="tile"><b>② BDA_Project1_Data.xlsx</b>ประวัติ ม.ค. 2568 – มิ.ย. 2569 · สินค้าคงเหลือ · Dim · Staffing (พนักงาน/OT) · PenaltyRule (ค่าปรับส่งช้า) · ชีต คำอธิบาย</div>
+    </div>
+    <div class="row" style="margin-top:10px"><a class="btn" href="https://drive.google.com/drive/u/1/folders/1J2tcWlqCABxxULzuovzTBbVmkqUdpKiU" target="_blank" rel="noopener">📥 เปิดโฟลเดอร์ไฟล์ Project 1</a></div>
+    <h3>สิ่งที่ต้องส่ง</h3>
+    <div class="grid g3">
+      <div class="tile"><b>1 · ไฟล์ข้อมูล</b>Power Query ที่รวม 18 ไฟล์ได้ · .pbix ที่ Refresh ได้</div>
+      <div class="tile"><b>2 · แดชบอร์ด Power BI</b>อย่างน้อย 1 หน้าตามหลัก 3 แถว · Measure ชื่ออ่านรู้เรื่อง · กราฟที่ Drill-down ได้</div>
+      <div class="tile"><b>3 · บทวิเคราะห์ 1 หน้า</b><b>เกิดอะไรขึ้น</b> (แดชบอร์ด) · <b>ทำไม</b> (Drill-down + หาต้นตอคาบ 5) · ข้อเสนอที่ตีเป็นเงิน (ค่าปรับ · ยอดขายที่เสีย · ต้นทุนเก็บ)</div>
+    </div>
+    <h3>ตัวอย่างหัวข้อ (เลือก 1 หรือเสนอเอง)</h3>
+    <ul class="steps-list">
+      <li>ผลการดำเนินงานรายไตรมาส: ครึ่งปีหลังคลังไหนต้องแก้ก่อน แก้อะไร</li>
+      <li>ลูกค้ารายเดิมและรายใหม่: ลูกค้ารายไหนเสี่ยงไม่พอใจ และเสียค่าปรับเท่าไร</li>
+      <li>สินค้าคงคลังกับการส่งไม่ครบ: ต้นทุนเก็บรักษาและยอดขายที่เสียไปเท่าไร</li>
+    </ul>
+    <h3>แต่ละคาบเติมส่วนไหนของ Project 1</h3>
+    <div class="ptl">
+      <div class="tile"><span class="n">คาบ 3–4</span><br>ต่อยอดทักษะแดชบอร์ดจาก Workshop</div>
+      <div class="tile now"><span class="n">คาบ 4 · วันนี้</span><br>ตั้งกลุ่ม เลือกหัวข้อ · Drill-down หาจุดที่ปัญหากระจุก</div>
+      <div class="tile"><span class="n">คาบ 5</span><br>หาต้นตอ + รายงาน Diagnostic</div>
+      <div class="tile"><span class="n">จันทร์ 11 ม.ค.</span><br>ส่งงาน</div>
+      <div class="tile"><span class="n">15 ม.ค. · คาบ 7</span><br>นำเสนอ</div>
+    </div>
+    <h3>เกณฑ์ประเมิน</h3>
+    <div class="rub"><div style="flex:30;background:var(--l1)">ความถูกต้องของข้อมูล 30%</div><div style="flex:25;background:var(--l2)">ออกแบบแดชบอร์ด 25%</div><div style="flex:30;background:var(--l3)">คุณภาพวิเคราะห์/ข้อเสนอ 30%</div><div style="flex:15;background:var(--l4)">นำเสนอ 15%</div></div>
+    <div class="note warn">เล่า <b>ข้อสรุปและข้อเสนอ</b> ไม่ใช่เดินชมเครื่องมือ · ทุกข้อเสนอมีตัวเลขเป็นเงินหรือเวลา · ทุก “ทำไม” ต้องมีหลักฐานจากข้อมูล</div>
+    <div class="next"><button class="btn ghost" data-go="6">← ย้อนกลับ</button><span></span></div>
+  </div>
+
+</section>
+
+</main>
+
+<div class="foot">Business Data Analytics · ครั้งที่ 4 — Power BI (ต่อ) และ Drill-down · แขนงวิชาการจัดการอุตสาหกรรมพาณิชยนาวี<br>ผู้สอน Namchai Sokai (P'Jack) · คณะโลจิสติกส์ มหาวิทยาลัยบูรพา · ข้อมูลทั้งหมดเป็นข้อมูลสมมติ</div>
+
+<script>
+const OD=[["2501-001",25,1,1,2,1,6,480,18.7,5],["2501-002",25,1,3,0,1,6,576,18.2,12],["2501-003",25,1,5,2,1,3,144,18.9,6],["2501-004",25,1,6,0,2,4,576,20.2,10],["2501-005",25,1,6,1,1,5,372,18.6,16],["2501-006",25,1,6,1,3,3,168,20.9,15],["2501-007",25,1,7,0,2,4,744,24.0,9],["2501-008",25,1,7,0,3,6,288,20.4,11],["2501-009",25,1,11,1,2,4,708,22.3,12],["2501-010",25,1,11,1,2,6,912,22.6,14],["2501-011",25,1,13,0,1,5,348,23.4,8],["2501-012",25,1,13,1,1,3,180,18.1,16],["2501-013",25,1,14,2,2,5,696,19.1,7],["2501-014",25,1,16,1,1,5,264,20.0,13],["2501-015",25,1,18,0,1,4,348,21.2,11],["2501-016",25,1,18,1,2,3,480,24.7,12],["2501-017",25,1,19,1,2,4,684,22.7,12],["2501-018",25,1,20,0,2,6,1020,17.6,12],["2501-019",25,1,20,0,3,5,324,20.7,11],["2501-020",25,1,20,0,3,4,180,20.7,11],["2501-021",25,1,21,0,2,3,600,20.8,13],["2501-022",25,1,22,2,2,5,876,20.3,3],["2501-023",25,1,23,0,1,4,288,19.7,10],["2501-024",25,1,23,1,2,3,372,20.4,15],["2501-025",25,1,24,2,3,5,336,15.6,7],["2501-026",25,1,25,2,1,4,240,21.3,2],["2501-027",25,1,26,1,3,4,204,19.9,15],["2501-028",25,1,26,2,1,5,288,17.3,7],["2501-029",25,1,27,2,3,6,408,16.3,8],["2501-030",25,1,27,2,4,3,432,21.6,4],["2501-031",25,1,28,1,1,3,180,21.2,16],["2502-001",25,2,2,1,1,3,276,18.2,16],["2502-002",25,2,2,2,3,5,276,16.2,8],["2502-003",25,2,3,1,1,6,372,20.8,13],["2502-004",25,2,4,0,2,4,456,20.4,7],["2502-005",25,2,4,0,2,4,588,23.9,9],["2502-006",25,2,4,2,3,3,168,19.0,6],["2502-007",25,2,5,0,1,4,264,17.8,13],["2502-008",25,2,5,0,3,6,312,18.6,12],["2502-009",25,2,5,2,3,4,228,17.2,6],["2502-010",25,2,6,0,1,3,180,19.0,11],["2502-011",25,2,6,0,2,5,624,20.2,12],["2502-012",25,2,6,2,1,4,252,17.5,6],["2502-013",25,2,7,0,3,3,180,21.8,9],["2502-014",25,2,9,2,1,5,372,19.2,6],["2502-015",25,2,11,1,2,6,984,23.6,14],["2502-016",25,2,11,2,1,5,336,19.6,8],["2502-017",25,2,13,0,3,3,180,20.9,9],["2502-018",25,2,13,1,2,6,984,23.5,16],["2502-019",25,2,16,1,3,6,336,16.7,16],["2502-020",25,2,17,1,2,3,468,21.6,14],["2502-021",25,2,19,1,1,3,252,23.0,13],["2502-022",25,2,20,1,4,5,1032,24.5,14],["2502-023",25,2,21,1,2,3,444,22.4,16],["2502-024",25,2,22,0,1,4,348,20.6,9],["2502-025",25,2,23,0,3,4,168,21.9,9],["2502-026",25,2,25,2,3,4,276,18.1,6],["2502-027",25,2,25,2,3,6,324,17.9,6],["2502-028",25,2,26,2,1,5,372,18.1,5],["2502-029",25,2,27,1,4,3,660,24.1,13],["2502-030",25,2,27,1,4,3,648,21.4,15],["2502-031",25,2,27,2,2,5,864,22.7,4],["2502-032",25,2,28,0,2,3,504,23.4,8],["2503-001",25,3,1,0,1,5,264,19.9,11],["2503-002",25,3,2,1,4,5,996,17.9,16],["2503-003",25,3,3,2,3,5,300,18.4,7],["2503-004",25,3,3,2,3,5,336,21.8,5],["2503-005",25,3,4,0,1,5,348,17.9,12],["2503-006",25,3,6,1,1,4,384,25.3,13],["2503-007",25,3,6,2,3,5,252,18.3,7],["2503-008",25,3,8,1,2,3,504,20.5,14],["2503-009",25,3,8,1,4,5,828,25.0,12],["2503-010",25,3,10,0,1,5,408,18.5,11],["2503-011",25,3,10,1,1,3,132,20.0,15],["2503-012",25,3,11,0,1,4,264,21.3,10],["2503-013",25,3,12,0,1,3,252,19.4,11],["2503-014",25,3,12,2,3,5,252,17.1,7],["2503-015",25,3,13,0,2,5,708,22.5,9],["2503-016",25,3,13,1,3,4,228,22.8,14],["2503-017",25,3,14,0,4,4,792,26.2,6],["2503-018",25,3,14,2,3,4,120,18.4,6],["2503-019",25,3,15,2,2,5,744,15.8,5],["2503-020",25,3,15,2,3,3,156,18.4,5],["2503-021",25,3,16,0,4,5,744,21.1,11],["2503-022",25,3,17,1,2,4,504,22.3,14],["2503-023",25,3,19,0,2,3,540,21.9,10],["2503-024",25,3,19,0,2,3,396,21.7,8],["2503-025",25,3,20,0,3,4,216,19.4,9],["2503-026",25,3,20,1,1,6,408,23.2,12],["2503-027",25,3,21,1,2,6,996,21.3,14],["2503-028",25,3,23,2,1,3,300,15.4,7],["2503-029",25,3,24,1,1,4,276,23.0,16],["2503-030",25,3,25,1,1,3,120,18.8,16],["2503-031",25,3,26,0,2,4,780,23.9,9],["2503-032",25,3,26,1,4,4,552,25.9,11],["2503-033",25,3,26,2,1,5,456,19.8,5],["2503-034",25,3,28,2,2,4,720,21.5,4],["2504-001",25,4,1,0,2,3,444,26.4,6],["2504-002",25,4,1,2,3,4,252,15.0,8],["2504-003",25,4,1,2,3,5,240,18.4,6],["2504-004",25,4,2,0,2,5,816,21.2,10],["2504-005",25,4,2,1,2,6,852,24.7,12],["2504-006",25,4,3,0,2,5,744,19.4,9],["2504-007",25,4,3,2,1,5,336,20.5,4],["2504-008",25,4,6,1,4,6,1116,23.6,14],["2504-009",25,4,7,0,4,5,864,21.5,10],["2504-010",25,4,8,2,1,5,324,15.2,6],["2504-011",25,4,9,0,3,6,336,20.9,10],["2504-012",25,4,9,1,2,3,384,21.0,15],["2504-013",25,4,10,0,1,5,432,19.1,10],["2504-014",25,4,10,0,2,4,540,18.1,12],["2504-015",25,4,13,1,1,3,216,18.8,16],["2504-016",25,4,14,1,2,4,576,22.5,14],["2504-017",25,4,16,0,4,4,708,23.0,11],["2504-018",25,4,17,1,2,4,600,24.2,12],["2504-019",25,4,17,1,3,4,276,18.4,16],["2504-020",25,4,17,2,3,5,324,18.3,7],["2504-021",25,4,18,1,2,3,420,23.8,14],["2504-022",25,4,19,1,2,4,648,20.3,14],["2504-023",25,4,20,1,1,5,372,22.6,14],["2504-024",25,4,20,2,2,6,864,17.3,7],["2504-025",25,4,21,2,2,4,720,18.1,9],["2504-026",25,4,22,1,1,5,252,19.7,16],["2504-027",25,4,22,2,2,4,540,20.7,5],["2504-028",25,4,23,0,1,4,312,20.1,12],["2504-029",25,4,25,0,1,3,168,21.0,9],["2504-030",25,4,26,2,2,4,576,19.2,6],["2504-031",25,4,27,1,4,3,420,22.8,15],["2504-032",25,4,28,0,1,3,144,18.3,9],["2505-001",25,5,2,0,3,5,396,22.3,11],["2505-002",25,5,3,2,3,3,144,21.3,5],["2505-003",25,5,5,1,4,3,708,23.4,12],["2505-004",25,5,5,1,4,4,792,19.7,16],["2505-005",25,5,7,0,4,5,696,23.1,7],["2505-006",25,5,7,1,3,5,228,18.8,16],["2505-007",25,5,7,2,3,3,84,17.1,7],["2505-008",25,5,8,2,2,5,672,18.2,7],["2505-009",25,5,8,2,3,4,228,17.9,5],["2505-010",25,5,10,1,1,4,312,24.9,13],["2505-011",25,5,10,1,4,4,804,23.2,14],["2505-012",25,5,10,2,2,3,336,22.0,3],["2505-013",25,5,13,0,2,4,564,23.6,10],["2505-014",25,5,13,0,2,4,636,23.7,7],["2505-015",25,5,14,0,1,5,384,20.9,13],["2505-016",25,5,15,0,4,5,984,24.4,11],["2505-017",25,5,15,1,4,6,888,23.0,12],["2505-018",25,5,17,0,1,3,276,20.4,12],["2505-019",25,5,18,0,1,4,228,21.2,10],["2505-020",25,5,19,0,2,3,420,23.1,9],["2505-021",25,5,20,1,4,6,1200,23.5,14],["2505-022",25,5,20,2,3,3,120,18.7,4],["2505-023",25,5,22,1,2,6,864,23.5,13],["2505-024",25,5,22,2,1,4,312,18.5,6],["2505-025",25,5,23,1,2,4,804,23.3,14],["2505-026",25,5,24,1,1,5,300,21.6,12],["2505-027",25,5,25,0,2,4,576,21.9,9],["2505-028",25,5,25,1,3,4,180,20.0,16],["2505-029",25,5,26,2,1,5,252,20.6,4],["2505-030",25,5,26,2,3,3,132,20.3,6],["2505-031",25,5,27,1,1,5,384,22.9,14],["2505-032",25,5,28,0,2,3,624,17.4,12],["2506-001",25,6,1,0,2,3,444,20.4,11],["2506-002",25,6,3,1,4,4,600,23.4,14],["2506-003",25,6,5,2,3,4,252,17.0,5],["2506-004",25,6,6,0,2,3,420,23.1,10],["2506-005",25,6,6,2,3,3,132,15.3,7],["2506-006",25,6,8,0,1,4,432,17.8,12],["2506-007",25,6,8,0,1,5,480,17.5,11],["2506-008",25,6,8,0,2,3,600,22.1,9],["2506-009",25,6,8,0,4,5,972,23.1,10],["2506-010",25,6,9,1,4,3,456,22.4,14],["2506-011",25,6,10,0,2,4,552,20.3,10],["2506-012",25,6,11,0,1,5,312,21.5,8],["2506-013",25,6,11,1,2,6,768,21.9,14],["2506-014",25,6,11,1,3,6,324,20.8,15],["2506-015",25,6,13,1,1,4,300,23.5,16],["2506-016",25,6,15,2,1,4,384,17.8,6],["2506-017",25,6,17,1,4,6,984,23.1,14],["2506-018",25,6,18,2,2,5,696,17.2,6],["2506-019",25,6,18,2,4,5,684,17.2,4],["2506-020",25,6,20,0,4,5,996,17.9,11],["2506-021",25,6,22,2,1,3,204,17.3,7],["2506-022",25,6,22,2,1,3,312,17.0,6],["2506-023",25,6,23,1,2,4,576,23.9,15],["2506-024",25,6,24,1,1,3,168,19.4,16],["2506-025",25,6,24,1,3,6,300,25.7,12],["2506-026",25,6,26,0,1,4,300,21.8,11],["2506-027",25,6,26,2,1,4,288,17.9,6],["2506-028",25,6,27,1,2,6,816,22.9,15],["2506-029",25,6,27,1,4,3,696,23.2,14],["2506-030",25,6,28,2,1,4,240,21.2,5],["2601-001",26,1,3,0,2,7,840,22.4,9],["2601-002",26,1,3,0,1,5,276,19.8,11],["2601-003",26,1,3,1,3,3,156,19.6,16],["2601-004",26,1,4,1,1,4,324,20.8,16],["2601-005",26,1,4,1,2,7,876,28.0,13],["2601-006",26,1,4,1,2,6,780,23.6,16],["2601-007",26,1,5,1,4,7,744,27.3,12],["2601-008",26,1,6,1,3,4,300,21.4,15],["2601-009",26,1,8,1,1,2,156,18.6,16],["2601-010",26,1,9,1,2,6,840,20.6,16],["2601-011",26,1,10,0,4,7,912,20.0,13],["2601-012",26,1,12,0,2,6,696,21.5,10],["2601-013",26,1,12,2,1,3,312,17.4,6],["2601-014",26,1,12,2,1,3,204,16.2,8],["2601-015",26,1,12,2,4,4,600,15.6,7],["2601-016",26,1,13,2,1,4,324,18.8,6],["2601-017",26,1,14,2,2,6,672,19.9,6],["2601-018",26,1,14,2,1,4,216,18.5,4],["2601-019",26,1,17,0,2,5,600,23.7,9],["2601-020",26,1,19,2,3,3,180,17.3,6],["2601-021",26,1,20,1,1,5,624,21.5,16],["2601-022",26,1,20,1,1,5,312,25.5,15],["2601-023",26,1,23,0,4,7,744,21.1,11],["2601-024",26,1,23,2,3,5,348,21.7,5],["2601-025",26,1,25,0,3,5,456,22.0,9],["2601-026",26,1,26,1,1,4,168,22.1,16],["2601-027",26,1,26,2,3,3,192,14.9,9],["2601-028",26,1,28,0,2,4,372,20.0,9],["2601-029",26,1,28,2,1,2,156,17.6,8],["2601-030",26,1,29,0,3,5,192,19.5,10],["2601-031",26,1,29,0,3,5,312,19.4,13],["2601-032",26,1,30,1,4,4,564,22.0,14],["2601-033",26,1,30,1,4,4,384,20.8,16],["2601-034",26,1,30,1,2,5,660,24.5,16],["2601-035",26,1,31,0,2,4,540,17.5,12],["2601-036",26,1,31,0,3,3,144,17.4,13],["2602-001",26,2,1,0,1,2,108,23.2,10],["2602-002",26,2,1,1,1,5,768,28.8,10],["2602-003",26,2,2,1,1,6,780,26.8,15],["2602-004",26,2,3,0,2,5,804,18.1,12],["2602-005",26,2,3,2,1,3,408,23.6,4],["2602-006",26,2,4,0,2,4,576,17.8,12],["2602-007",26,2,5,1,2,6,840,21.2,16],["2602-008",26,2,6,0,3,5,564,18.2,12],["2602-009",26,2,6,1,1,3,408,21.7,14],["2602-010",26,2,8,1,2,4,252,30.9,12],["2602-011",26,2,9,1,4,3,216,27.7,10],["2602-012",26,2,9,2,1,3,444,21.2,6],["2602-013",26,2,10,1,3,4,156,22.0,14],["2602-014",26,2,11,0,2,6,960,23.6,10],["2602-015",26,2,12,0,3,5,528,19.7,12],["2602-016",26,2,13,2,2,3,108,23.2,4],["2602-017",26,2,14,0,4,5,396,22.1,9],["2602-018",26,2,14,2,2,4,396,17.5,7],["2602-019",26,2,15,2,3,5,336,16.5,6],["2602-020",26,2,16,1,2,6,576,27.2,14],["2602-021",26,2,17,0,2,3,204,26.0,8],["2602-022",26,2,17,2,3,5,396,19.3,7],["2602-023",26,2,18,0,2,6,912,21.6,9],["2602-024",26,2,18,1,4,3,456,22.5,15],["2602-025",26,2,19,1,1,4,528,27.7,12],["2602-026",26,2,20,1,3,4,228,27.2,10],["2602-027",26,2,20,2,2,4,168,15.9,6],["2602-028",26,2,21,1,3,5,396,30.1,12],["2602-029",26,2,22,0,2,6,384,25.1,10],["2602-030",26,2,22,1,2,4,360,25.4,13],["2602-031",26,2,23,0,1,3,276,24.2,8],["2602-032",26,2,23,1,4,4,444,25.9,15],["2602-033",26,2,24,1,1,4,228,29.0,10],["2602-034",26,2,24,2,3,2,72,15.4,9],["2602-035",26,2,25,2,4,4,312,17.2,5],["2602-036",26,2,26,1,2,5,684,25.8,14],["2602-037",26,2,26,2,1,3,456,18.2,6],["2602-038",26,2,27,0,2,6,768,22.1,10],["2602-039",26,2,28,0,2,3,456,22.4,10],["2603-001",26,3,2,2,2,7,876,21.4,4],["2603-002",26,3,3,1,4,4,720,27.6,12],["2603-003",26,3,3,1,4,4,600,24.6,14],["2603-004",26,3,3,2,3,4,336,17.8,8],["2603-005",26,3,4,0,1,4,408,22.9,8],["2603-006",26,3,4,1,2,4,408,26.8,14],["2603-007",26,3,4,2,3,5,288,18.4,6],["2603-008",26,3,5,0,1,3,336,21.5,9],["2603-009",26,3,5,1,4,4,528,24.7,16],["2603-010",26,3,7,0,4,6,492,24.3,7],["2603-011",26,3,7,1,1,4,336,22.3,14],["2603-012",26,3,7,2,4,4,552,16.1,7],["2603-013",26,3,8,1,4,5,636,21.9,16],["2603-014",26,3,9,1,2,5,720,26.8,14],["2603-015",26,3,12,1,1,5,276,27.6,14],["2603-016",26,3,13,1,2,7,960,23.4,14],["2603-017",26,3,15,0,3,3,156,21.5,10],["2603-018",26,3,15,1,4,4,840,25.9,13],["2603-019",26,3,16,0,1,5,336,22.6,7],["2603-020",26,3,16,1,3,2,96,25.2,13],["2603-021",26,3,17,0,2,5,552,21.4,8],["2603-022",26,3,17,0,2,5,708,21.4,10],["2603-023",26,3,18,1,2,6,756,26.9,12],["2603-024",26,3,19,1,1,4,264,22.9,14],["2603-025",26,3,20,2,2,6,636,18.2,7],["2603-026",26,3,21,0,1,3,132,23.0,10],["2603-027",26,3,23,0,1,2,72,20.4,12],["2603-028",26,3,24,1,4,6,444,26.7,11],["2603-029",26,3,24,1,1,5,384,24.9,14],["2603-030",26,3,25,1,3,3,288,26.1,15],["2603-031",26,3,25,2,2,5,660,19.4,4],["2603-032",26,3,26,0,1,2,96,18.6,10],["2603-033",26,3,26,2,4,5,588,22.8,3],["2603-034",26,3,27,2,3,2,108,16.6,8],["2603-035",26,3,28,0,3,4,312,21.2,9],["2603-036",26,3,28,1,3,3,204,22.9,16],["2603-037",26,3,28,2,3,5,372,19.2,5],["2603-038",26,3,29,0,2,5,756,21.8,6],["2603-039",26,3,29,1,2,4,552,25.6,14],["2603-040",26,3,29,1,2,5,696,27.0,13],["2603-041",26,3,30,0,3,3,216,22.5,10],["2603-042",26,3,30,2,4,7,804,18.7,8],["2603-043",26,3,31,1,4,7,804,26.5,13],["2603-044",26,3,31,1,1,2,168,20.8,16],["2603-045",26,3,31,2,1,3,120,18.8,6],["2604-001",26,4,1,0,4,5,588,26.9,6],["2604-002",26,4,3,0,4,7,1236,24.5,8],["2604-003",26,4,3,0,4,7,1020,22.9,8],["2604-004",26,4,5,1,2,7,840,27.2,13],["2604-005",26,4,5,2,2,6,876,18.2,6],["2604-006",26,4,6,2,2,6,828,20.6,4],["2604-007",26,4,7,0,4,7,972,25.6,6],["2604-008",26,4,7,1,4,5,696,27.4,14],["2604-009",26,4,8,0,2,6,780,22.2,10],["2604-010",26,4,9,2,3,2,60,18.6,7],["2604-011",26,4,11,1,2,4,432,25.7,15],["2604-012",26,4,13,0,3,2,120,21.7,11],["2604-013",26,4,13,2,2,5,648,19.3,6],["2604-014",26,4,14,0,2,4,480,19.2,11],["2604-015",26,4,14,1,4,7,576,26.8,16],["2604-016",26,4,14,1,4,4,432,25.0,13],["2604-017",26,4,14,2,2,7,828,19.8,5],["2604-018",26,4,14,2,2,7,888,18.6,7],["2604-019",26,4,15,1,4,5,828,27.0,13],["2604-020",26,4,16,0,4,5,936,23.6,10],["2604-021",26,4,16,0,2,6,912,22.2,8],["2604-022",26,4,16,0,2,7,612,20.7,9],["2604-023",26,4,16,1,2,6,684,28.0,12],["2604-024",26,4,17,1,3,5,324,26.6,12],["2604-025",26,4,18,1,4,7,804,27.6,15],["2604-026",26,4,18,1,4,7,960,30.4,10],["2604-027",26,4,18,1,4,6,612,23.1,14],["2604-028",26,4,18,1,4,4,384,24.1,14],["2604-029",26,4,18,1,2,4,372,28.1,13],["2604-030",26,4,18,2,3,3,228,19.6,8],["2604-031",26,4,19,1,2,6,960,27.6,13],["2604-032",26,4,21,1,4,4,468,28.0,12],["2604-033",26,4,21,1,1,5,312,26.0,14],["2604-034",26,4,22,0,2,5,360,20.3,12],["2604-035",26,4,22,2,2,5,864,19.0,6],["2604-036",26,4,26,1,1,4,240,25.8,16],["2604-037",26,4,26,1,2,6,864,25.6,13],["2604-038",26,4,27,1,4,6,660,25.8,12],["2604-039",26,4,28,1,4,5,912,25.5,15],["2604-040",26,4,28,1,2,7,1140,31.6,11],["2604-041",26,4,29,1,2,7,1008,27.2,11],["2604-042",26,4,30,0,1,4,228,22.6,10],["2604-043",26,4,30,0,2,7,1056,24.7,7],["2604-044",26,4,30,1,4,5,588,24.8,14],["2604-045",26,4,30,2,1,5,276,23.2,3],["2604-046",26,4,30,2,1,5,276,20.3,4],["2605-001",26,5,1,1,4,4,504,26.0,14],["2605-002",26,5,2,2,2,4,756,16.5,7],["2605-003",26,5,3,2,2,6,492,20.6,4],["2605-004",26,5,5,1,3,3,276,22.1,15],["2605-005",26,5,6,1,2,6,924,23.7,15],["2605-006",26,5,6,1,2,7,1152,26.8,12],["2605-007",26,5,7,0,2,7,840,21.9,10],["2605-008",26,5,8,0,3,4,228,23.9,9],["2605-009",26,5,8,1,3,3,156,24.2,15],["2605-010",26,5,9,0,1,3,264,23.6,6],["2605-011",26,5,9,2,3,2,48,19.1,7],["2605-012",26,5,10,2,2,7,792,17.6,5],["2605-013",26,5,11,1,2,6,768,23.7,16],["2605-014",26,5,13,1,4,6,720,28.0,13],["2605-015",26,5,14,1,4,5,552,22.7,16],["2605-016",26,5,14,1,2,5,756,22.5,16],["2605-017",26,5,16,1,3,3,96,22.1,14],["2605-018",26,5,17,2,3,4,192,22.9,4],["2605-019",26,5,18,2,2,4,372,19.5,5],["2605-020",26,5,21,0,1,5,444,22.4,11],["2605-021",26,5,21,2,2,6,708,17.3,8],["2605-022",26,5,22,1,2,4,636,23.8,16],["2605-023",26,5,23,1,2,7,1056,27.2,13],["2605-024",26,5,24,1,4,6,852,21.8,14],["2605-025",26,5,25,0,1,5,468,19.9,11],["2605-026",26,5,26,1,2,4,516,20.9,16],["2605-027",26,5,27,0,1,4,324,21.7,12],["2605-028",26,5,27,0,1,3,228,22.4,10],["2605-029",26,5,27,0,1,2,144,22.1,10],["2605-030",26,5,27,0,4,7,936,22.0,8],["2605-031",26,5,29,1,3,3,192,21.2,16],["2605-032",26,5,29,1,1,2,132,21.4,14],["2605-033",26,5,29,2,3,3,156,20.9,8],["2605-034",26,5,30,0,3,4,228,19.5,14],["2605-035",26,5,30,0,1,4,192,17.5,13],["2605-036",26,5,30,1,2,4,456,25.3,15],["2605-037",26,5,30,2,3,3,252,20.3,6],["2605-038",26,5,30,2,3,2,192,17.4,7],["2605-039",26,5,31,0,4,7,888,19.9,9],["2606-001",26,6,1,1,2,4,336,23.1,16],["2606-002",26,6,3,1,1,5,252,27.2,12],["2606-003",26,6,5,1,1,4,360,24.6,16],["2606-004",26,6,5,2,3,5,348,20.2,6],["2606-005",26,6,7,0,1,3,192,20.4,11],["2606-006",26,6,7,1,2,6,852,20.7,16],["2606-007",26,6,7,1,4,7,1116,24.7,15],["2606-008",26,6,8,1,4,4,444,27.5,12],["2606-009",26,6,8,2,1,5,372,18.0,6],["2606-010",26,6,10,0,2,7,768,21.3,9],["2606-011",26,6,11,0,2,7,852,21.0,11],["2606-012",26,6,11,0,2,7,948,22.8,9],["2606-013",26,6,11,2,2,4,396,18.5,6],["2606-014",26,6,12,1,3,2,288,21.7,16],["2606-015",26,6,12,1,2,5,384,22.1,16],["2606-016",26,6,13,0,2,5,816,21.2,11],["2606-017",26,6,13,2,3,4,228,19.8,6],["2606-018",26,6,14,0,2,4,432,19.9,11],["2606-019",26,6,15,1,3,4,312,25.4,13],["2606-020",26,6,17,1,1,5,396,22.7,16],["2606-021",26,6,18,2,3,3,204,19.3,4],["2606-022",26,6,20,1,2,7,804,25.5,14],["2606-023",26,6,20,2,3,3,240,15.3,9],["2606-024",26,6,22,1,1,3,252,24.4,16],["2606-025",26,6,23,2,2,6,900,21.0,5],["2606-026",26,6,24,0,1,5,384,20.9,11],["2606-027",26,6,24,0,2,7,936,16.0,12],["2606-028",26,6,25,1,3,3,204,24.4,15],["2606-029",26,6,25,1,1,2,144,21.7,15],["2606-030",26,6,26,0,2,7,912,21.5,11],["2606-031",26,6,26,0,3,4,432,19.6,13],["2606-032",26,6,27,0,3,3,252,20.5,9],["2606-033",26,6,27,1,3,3,204,19.0,16],["2606-034",26,6,27,2,3,3,204,17.0,8],["2606-035",26,6,28,2,2,4,516,21.1,5],["2606-036",26,6,29,1,2,5,840,28.5,14]];
+/* ---------- tabs ---------- */
+const pages=[...document.querySelectorAll('section.page')];
+function go(i){
+  i=+i; pages.forEach((p,k)=>p.classList.toggle('on',k===i));
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===i));
+  document.getElementById('pbar').style.width=((i+1)/pages.length*100)+'%';
+  window.scrollTo({top:0});
+  const t=document.querySelector('#tabs button[data-p="'+i+'"]'); if(t) t.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+go(0);
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+const $=id=>document.getElementById(id);
+const nf=(n,d=0)=>Number(n).toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
+const WH=['A','B','C'];
+/* OD row: 0 id,1 yy,2 m,3 d,4 w,5 cust,6 lines,7 qty,8 hours,9 pickers */
+const O=OD.map(r=>({id:'SO-'+r[0],y:2000+r[1],m:r[2],w:r[4],c:r[5],n:r[6],q:r[7],h:r[8],p:r[9],camp:r[2]===3||r[2]===4}));
+const H=(f)=>O.filter(f).map(o=>o.h);
+function seg(el,opts,val,cb){
+  el.innerHTML=opts.map(o=>`<button data-v="${o[0]}" aria-pressed="${String(o[0])===String(val)}">${o[1]}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v);});
+}
+const kc=(t,v,d='')=>`<div class="kc"><div class="t">${t}</div><div class="v">${v}</div>${d?`<div class="d neu">${d}</div>`:''}</div>`;
+
+/* ---------- stats ---------- */
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const mean=a=>sum(a)/a.length;
+const varS=a=>{const m=mean(a);return sum(a.map(x=>(x-m)**2))/(a.length-1);};
+const sdS=a=>Math.sqrt(varS(a));
+const sorted=a=>[...a].sort((x,y)=>x-y);
+function qinc(a,p){const s=sorted(a),pos=(s.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return s[lo]+(s[hi]-s[lo])*(pos-lo);}
+const median=a=>qinc(a,.5);
+function corr(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;for(let i=0;i<x.length;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2;syy+=(y[i]-my)**2;}return sxy/Math.sqrt(sxx*syy);}
+function linfit(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0;for(let i=0;i<x.length;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2;}const b=sxy/sxx;return {b,a:my-b*mx};}
+function lgamma(x){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lgamma(1-x);x-=1;let a=c[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=c[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a);}
+function betacf(a,b,x){const MAXIT=300,EPS=3e-16,FPMIN=1e-300;let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<FPMIN)d=FPMIN;d=1/d;let h=d;
+  for(let m=1;m<=MAXIT;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<EPS)break;}return h;}
+function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));
+  return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+const pT2=(t,df)=>betai(df/2,0.5,df/(df+t*t));
+const pF=(F,d1,d2)=>betai(d2/2,d1/2,d2/(d2+d1*F));
+function inv(f,target,lo,hi){for(let i=0;i<100;i++){const m=(lo+hi)/2;if(f(m)>target)lo=m;else hi=m;}return (lo+hi)/2;}
+function welch(a,b){const n1=a.length,n2=b.length,v1=varS(a),v2=varS(b),se=Math.sqrt(v1/n1+v2/n2),t=(mean(a)-mean(b))/se;
+  const df=(v1/n1+v2/n2)**2/((v1/n1)**2/(n1-1)+(v2/n2)**2/(n2-1));const sp=Math.sqrt(((n1-1)*v1+(n2-1)*v2)/(n1+n2-2));
+  return {n1,n2,m1:mean(a),m2:mean(b),v1,v2,t,df,p:pT2(t,df),d:(mean(a)-mean(b))/sp};}
+function anova(gs){const all=gs.flat(),gm=mean(all);const ssb=sum(gs.map(g=>g.length*(mean(g)-gm)**2));const sst=sum(all.map(x=>(x-gm)**2));const ssw=sst-ssb;
+  const d1=gs.length-1,d2=all.length-gs.length;const F=(ssb/d1)/(ssw/d2);return {ssb,ssw,sst,d1,d2,F,p:pF(F,d1,d2),eta:ssb/sst,fcrit:inv(x=>pF(x,d1,d2),0.05,0,1000)};}
+const fp=p=>p<0.001?(p<1e-4?p.toExponential(2).replace('e','E'):nf(p,4)):nf(p,3);
+const pTxt=p=>p<0.001?'p &lt; 0.001':'p = '+nf(p,3);
+const dLbl=d=>{d=Math.abs(d);return d<0.2?'แทบไม่ต่าง':d<0.5?'เล็ก':d<0.8?'ปานกลาง':'ใหญ่';};
+const rLbl=r=>{r=Math.abs(r);return r<0.3?'อ่อน':r<0.7?'ปานกลาง':'สูง';};
+
+/* ---------- SVG helpers ---------- */
+function axisX(x0,x1,y,lo,hi,step,fmt,X){let s=`<line class="ax" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/>`;for(let v=lo;v<=hi+1e-9;v+=step){s+=`<line class="ax" x1="${X(v)}" y1="${y}" x2="${X(v)}" y2="${y+4}"/><text x="${X(v)}" y="${y+17}" text-anchor="middle">${fmt(v)}</text>`;}return s;}
+
+/* ---------- drill-down (2025) ---------- */
+const CUSTN=['บ้านสุขมาร์ท','ทองดีค้าส่ง','ชายทะเลมินิมาร์ท','ศรีสยามซัพพลาย'],CTYP=['ค้าปลีก','ค้าส่ง','ค้าปลีก','ค้าส่ง'],MONN=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.'];
+const DR={h:'wc',m:'ot',lvl:0,path:[],all:false};
+const DM={ot:{t:'% ตรงเวลา',f:a=>a.length?a.filter(o=>o.h<=24).length/a.length:null,p:true},ct:{t:'Cycle Time เฉลี่ย (ชม.)',f:a=>a.length?mean(a.map(o=>o.h)):null,p:false},n:{t:'จำนวนคำสั่งซื้อ',f:a=>a.length,p:false}};
+const DH={wc:{t:'คลัง → ลูกค้า → คำสั่งซื้อ',lv:['คลัง','ลูกค้า','คำสั่งซื้อ'],
+  key:[o=>o.w,o=>o.c-1],lab:[k=>'คลัง '+WH[k],k=>CUSTN[k]+' ('+CTYP[k]+')'],keys:[[0,1,2],[0,1,2,3]]},
+ tm:{t:'ไตรมาส → เดือน → คำสั่งซื้อ',lv:['ไตรมาส','เดือน','คำสั่งซื้อ'],
+  key:[o=>o.m<=3?0:1,o=>o.m-1],lab:[k=>'Q'+(k+1),k=>MONN[k]],keys:[[0,1],[0,1,2,3,4,5]]}};
+function drawDr(){
+  const h=DH[DR.h],m=DM[DR.m];let base=O.filter(o=>o.y===2025);
+  DR.path.forEach((k,i)=>{base=base.filter(o=>h.key[i](o)===k);});
+  let labels=[],vals=[],cls=[],keys=[];
+  if(DR.lvl<2){
+    if(DR.all&&DR.lvl===1){ // next level across all parents
+      h.keys[0].forEach(k0=>h.keys[1].forEach(k1=>{const a=O.filter(o=>o.y===2025&&h.key[0](o)===k0&&h.key[1](o)===k1);if(a.length){labels.push(h.lab[0](k0).replace('คลัง ','')+' · '+h.lab[1](k1));vals.push(m.f(a));keys.push(null);}}));
+      if(DR.h==='tm'){labels=[];vals=[];h.keys[1].forEach(k1=>{const a=O.filter(o=>o.y===2025&&h.key[1](o)===k1);labels.push(h.lab[1](k1));vals.push(m.f(a));keys.push(null);});}
+    } else h.keys[DR.lvl].forEach(k=>{const a=base.filter(o=>h.key[DR.lvl](o)===k);if(a.length){labels.push(h.lab[DR.lvl](k));vals.push(m.f(a));keys.push(k);}});
+  } else {
+    base.sort((p,q)=>q.h-p.h).slice(0,12).forEach(o=>{labels.push(o.id.slice(3)+' · '+MONN[o.m-1]);vals.push(o.h);cls.push(o.h>24);keys.push(null);});
+  }
+  const isP=DR.lvl<2&&m.p,showH=DR.lvl===2||DR.m==='ct';
+  const mx=isP?1:Math.max(...vals,showH?26:0)*1.1,lw=220,X=v=>lw+v/mx*(720-lw),bh=Math.min(34,250/labels.length);
+  let s='';labels.forEach((l,i)=>{const y=20+i*(bh+4),v=vals[i]??0;
+    s+=`<text x="${lw-8}" y="${y+bh/2+4}" text-anchor="end">${l}</text><rect class="hb${cls.length&&!cls[i]?' alt':''}${keys[i]!=null?' ck':''}" data-i="${i}" x="${lw}" y="${y}" width="${Math.max(1,X(v)-lw)}" height="${bh}" rx="3" style="${cls.length&&cls[i]?'fill:var(--bad)':''}${keys[i]!=null?';cursor:pointer':''}"/>`;
+    s+=`<text class="v" x="${X(v)+5}" y="${y+bh/2+4}">${isP?nf(v*100,1)+'%':nf(v,DR.m==='n'?0:1)}</text>`;});
+  const HH=30+labels.length*(bh+4);
+  if(showH)s+=`<line class="tgt" x1="${X(24)}" x2="${X(24)}" y1="10" y2="${HH-8}"/><text x="${X(24)+4}" y="${HH+4}" style="fill:var(--bad)">24 ชม.</text>`;
+  $('drSvg').setAttribute('viewBox','0 0 760 '+(HH+10)); $('drSvg').innerHTML=s;
+  $('drSvg').querySelectorAll('rect.ck').forEach(r=>r.onclick=()=>{const k=keys[+r.dataset.i];DR.path.push(k);DR.lvl++;DR.all=false;drawDr();});
+  const crumb=DR.path.map((k,i)=>h.lab[i](k)).concat(['<b>'+h.lv[DR.lvl]+'</b>']).join(' › ');
+  $('drCr').innerHTML=(DR.all?'⇊ ':'')+crumb+(DR.lvl<2&&!DR.all?' · กดแท่งเพื่อลงระดับ':'');
+  $('drT').textContent=(DR.lvl===2?'ชั่วโมงดำเนินการ (12 คำสั่งซื้อที่นานที่สุด)':m.t)+' · ม.ค.–มิ.ย. 2568';
+  $('drUp').disabled=DR.lvl===0&&!DR.all; $('drAll').disabled=DR.lvl!==0||DR.all;
+}
+seg($('drH'),Object.keys(DH).map(k=>[k,DH[k].t]),DR.h,v=>{DR.h=v;DR.lvl=0;DR.path=[];DR.all=false;drawDr();});
+seg($('drM'),[['ot','% ตรงเวลา'],['ct','Cycle Time'],['n','คำสั่งซื้อ']],DR.m,v=>{DR.m=v;drawDr();});
+$('drUp').onclick=()=>{if(DR.all){DR.all=false;DR.lvl=0;}else{DR.path.pop();DR.lvl=Math.max(0,DR.lvl-1);}drawDr();};
+$('drAll').onclick=()=>{DR.all=true;DR.lvl=1;DR.path=[];drawDr();};
+drawDr();
+
+/* ---------- light / dark toggle ---------- */
+let tMode=load('bda_theme_mode');
+if(tMode!=='light'&&tMode!=='dark') tMode=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+const themeBtn=document.getElementById('themeBtn');
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',tMode);
+  themeBtn.textContent=tMode==='dark'?'☀️ สว่าง':'🌙 มืด';
+  themeBtn.title=tMode==='dark'?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด';
+}
+themeBtn.onclick=()=>{tMode=tMode==='dark'?'light':'dark';store('bda_theme_mode',tMode);applyTheme();};
+applyTheme();
+</script>
+<script>
+/* ---------- Power BI tabs moved from session 3 (own scope) ---------- */
+(function(){
+const ORD=[["2501-001",25,1,1,2,0,6,480,456,38676,18.7,0],["2501-002",25,1,3,0,0,6,576,576,30408,18.2,1],["2501-003",25,1,5,2,0,3,144,144,5496,18.9,1],["2501-004",25,1,6,0,1,4,576,576,34560,20.2,1],["2501-005",25,1,6,1,0,5,372,372,24648,18.6,1],["2501-006",25,1,6,1,2,3,168,168,7224,20.9,1],["2501-007",25,1,7,0,1,4,744,744,42936,24.0,1],["2501-008",25,1,7,0,2,6,288,288,18876,20.4,1],["2501-009",25,1,11,1,1,4,708,708,35124,22.3,1],["2501-010",25,1,11,1,1,6,912,912,85476,22.6,1],["2501-011",25,1,13,0,0,5,348,348,14604,23.4,1],["2501-012",25,1,13,1,0,3,180,180,9180,18.1,1],["2501-013",25,1,14,2,1,5,696,696,46560,19.1,1],["2501-014",25,1,16,1,0,5,264,264,16368,20.0,1],["2501-015",25,1,18,0,0,4,348,348,19500,21.2,1],["2501-016",25,1,18,1,1,3,480,480,29856,24.7,1],["2501-017",25,1,19,1,1,4,684,684,69036,22.7,1],["2501-018",25,1,20,0,1,6,1020,1020,51876,17.6,1],["2501-019",25,1,20,0,2,5,324,324,20916,20.7,1],["2501-020",25,1,20,0,2,4,180,180,6960,20.7,1],["2501-021",25,1,21,0,1,3,600,600,65880,20.8,1],["2501-022",25,1,22,2,1,5,876,876,52884,20.3,1],["2501-023",25,1,23,0,0,4,288,264,30672,19.7,0],["2501-024",25,1,23,1,1,3,372,372,24888,20.4,1],["2501-025",25,1,24,2,2,5,336,336,21420,15.6,1],["2501-026",25,1,25,2,0,4,240,240,9468,21.3,1],["2501-027",25,1,26,1,2,4,204,204,14484,19.9,1],["2501-028",25,1,26,2,0,5,288,288,20304,17.3,1],["2501-029",25,1,27,2,2,6,408,408,22800,16.3,1],["2501-030",25,1,27,2,3,3,432,432,17088,21.6,1],["2501-031",25,1,28,1,0,3,180,180,10128,21.2,1],["2502-001",25,2,2,1,0,3,276,276,12564,18.2,1],["2502-002",25,2,2,2,2,5,276,276,16200,16.2,1],["2502-003",25,2,3,1,0,6,372,372,29916,20.8,1],["2502-004",25,2,4,0,1,4,456,456,25008,20.4,1],["2502-005",25,2,4,0,1,4,588,588,34092,23.9,1],["2502-006",25,2,4,2,2,3,168,168,14556,19.0,1],["2502-007",25,2,5,0,0,4,264,264,10416,17.8,1],["2502-008",25,2,5,0,2,6,312,312,18252,18.6,1],["2502-009",25,2,5,2,2,4,228,228,12936,17.2,1],["2502-010",25,2,6,0,0,3,180,180,8856,19.0,1],["2502-011",25,2,6,0,1,5,624,624,41376,20.2,1],["2502-012",25,2,6,2,0,4,252,252,10488,17.5,1],["2502-013",25,2,7,0,2,3,180,180,11436,21.8,1],["2502-014",25,2,9,2,0,5,372,372,30372,19.2,1],["2502-015",25,2,11,1,1,6,984,984,58176,23.6,1],["2502-016",25,2,11,2,0,5,336,336,18684,19.6,1],["2502-017",25,2,13,0,2,3,180,180,13944,20.9,1],["2502-018",25,2,13,1,1,6,984,984,87120,23.5,1],["2502-019",25,2,16,1,2,6,336,336,20784,16.7,1],["2502-020",25,2,17,1,1,3,468,396,25740,21.6,0],["2502-021",25,2,19,1,0,3,252,252,29364,23.0,1],["2502-022",25,2,20,1,3,5,1032,1032,82032,24.5,1],["2502-023",25,2,21,1,1,3,444,444,41520,22.4,1],["2502-024",25,2,22,0,0,4,348,348,17592,20.6,1],["2502-025",25,2,23,0,2,4,168,168,9696,21.9,1],["2502-026",25,2,25,2,2,4,276,276,25884,18.1,1],["2502-027",25,2,25,2,2,6,324,324,13356,17.9,1],["2502-028",25,2,26,2,0,5,372,372,22572,18.1,1],["2502-029",25,2,27,1,3,3,660,660,55380,24.1,1],["2502-030",25,2,27,1,3,3,648,648,29616,21.4,1],["2502-031",25,2,27,2,1,5,864,864,64200,22.7,1],["2502-032",25,2,28,0,1,3,504,504,22392,23.4,1],["2503-001",25,3,1,0,0,5,264,264,24912,19.9,1],["2503-002",25,3,2,1,3,5,996,996,61584,17.9,1],["2503-003",25,3,3,2,2,5,300,300,10596,18.4,1],["2503-004",25,3,3,2,2,5,336,336,13944,21.8,1],["2503-005",25,3,4,0,0,5,348,348,13716,17.9,1],["2503-006",25,3,6,1,0,4,384,384,36792,25.3,1],["2503-007",25,3,6,2,2,5,252,252,22440,18.3,1],["2503-008",25,3,8,1,1,3,504,504,19080,20.5,1],["2503-009",25,3,8,1,3,5,828,828,37068,25.0,1],["2503-010",25,3,10,0,0,5,408,408,35148,18.5,1],["2503-011",25,3,10,1,0,3,132,132,9972,20.0,1],["2503-012",25,3,11,0,0,4,264,264,9612,21.3,1],["2503-013",25,3,12,0,0,3,252,252,27468,19.4,1],["2503-014",25,3,12,2,2,5,252,252,20484,17.1,1],["2503-015",25,3,13,0,1,5,708,708,22812,22.5,1],["2503-016",25,3,13,1,2,4,228,228,18360,22.8,1],["2503-017",25,3,14,0,3,4,792,672,67488,26.2,0],["2503-018",25,3,14,2,2,4,120,120,6720,18.4,1],["2503-019",25,3,15,2,1,5,744,744,43308,15.8,1],["2503-020",25,3,15,2,2,3,156,156,5592,18.4,1],["2503-021",25,3,16,0,3,5,744,696,34224,21.1,0],["2503-022",25,3,17,1,1,4,504,504,46056,22.3,1],["2503-023",25,3,19,0,1,3,540,540,27060,21.9,1],["2503-024",25,3,19,0,1,3,396,396,41580,21.7,1],["2503-025",25,3,20,0,2,4,216,216,13776,19.4,1],["2503-026",25,3,20,1,0,6,408,408,25968,23.2,1],["2503-027",25,3,21,1,1,6,996,996,88620,21.3,1],["2503-028",25,3,23,2,0,3,300,300,17160,15.4,1],["2503-029",25,3,24,1,0,4,276,276,12804,23.0,1],["2503-030",25,3,25,1,0,3,120,120,4344,18.8,1],["2503-031",25,3,26,0,1,4,780,780,51780,23.9,1],["2503-032",25,3,26,1,3,4,552,492,16176,25.9,0],["2503-033",25,3,26,2,0,5,456,456,23928,19.8,1],["2503-034",25,3,28,2,1,4,720,720,35040,21.5,1],["2504-001",25,4,1,0,1,3,444,444,27468,26.4,1],["2504-002",25,4,1,2,2,4,252,252,14040,15.0,1],["2504-003",25,4,1,2,2,5,240,240,24180,18.4,1],["2504-004",25,4,2,0,1,5,816,816,75864,21.2,1],["2504-005",25,4,2,1,1,6,852,792,50592,24.7,0],["2504-006",25,4,3,0,1,5,744,744,73320,19.4,1],["2504-007",25,4,3,2,0,5,336,336,30744,20.5,1],["2504-008",25,4,6,1,3,6,1116,1116,58332,23.6,1],["2504-009",25,4,7,0,3,5,864,816,32304,21.5,0],["2504-010",25,4,8,2,0,5,324,324,18180,15.2,1],["2504-011",25,4,9,0,2,6,336,336,20916,20.9,1],["2504-012",25,4,9,1,1,3,384,384,40368,21.0,1],["2504-013",25,4,10,0,0,5,432,432,37200,19.1,1],["2504-014",25,4,10,0,1,4,540,540,34296,18.1,1],["2504-015",25,4,13,1,0,3,216,216,14712,18.8,1],["2504-016",25,4,14,1,1,4,576,576,28944,22.5,1],["2504-017",25,4,16,0,3,4,708,708,53580,23.0,1],["2504-018",25,4,17,1,1,4,600,600,27864,24.2,1],["2504-019",25,4,17,1,2,4,276,276,15288,18.4,1],["2504-020",25,4,17,2,2,5,324,324,17616,18.3,1],["2504-021",25,4,18,1,1,3,420,420,39360,23.8,1],["2504-022",25,4,19,1,1,4,648,648,31608,20.3,1],["2504-023",25,4,20,1,0,5,372,372,30240,22.6,1],["2504-024",25,4,20,2,1,6,864,864,55128,17.3,1],["2504-025",25,4,21,2,1,4,720,720,51648,18.1,1],["2504-026",25,4,22,1,0,5,252,252,13068,19.7,1],["2504-027",25,4,22,2,1,4,540,540,49380,20.7,1],["2504-028",25,4,23,0,0,4,312,252,20592,20.1,0],["2504-029",25,4,25,0,0,3,168,168,14856,21.0,1],["2504-030",25,4,26,2,1,4,576,576,56448,19.2,1],["2504-031",25,4,27,1,3,3,420,420,30180,22.8,1],["2504-032",25,4,28,0,0,3,144,144,11040,18.3,1],["2505-001",25,5,2,0,2,5,396,396,29388,22.3,1],["2505-002",25,5,3,2,2,3,144,144,17520,21.3,1],["2505-003",25,5,5,1,3,3,708,708,26916,23.4,1],["2505-004",25,5,5,1,3,4,792,792,50952,19.7,1],["2505-005",25,5,7,0,3,5,696,696,56496,23.1,1],["2505-006",25,5,7,1,2,5,228,228,9000,18.8,1],["2505-007",25,5,7,2,2,3,84,84,3144,17.1,1],["2505-008",25,5,8,2,1,5,672,672,26232,18.2,1],["2505-009",25,5,8,2,2,4,228,228,16596,17.9,1],["2505-010",25,5,10,1,0,4,312,312,16824,24.9,1],["2505-011",25,5,10,1,3,4,804,804,84492,23.2,1],["2505-012",25,5,10,2,1,3,336,336,19128,22.0,1],["2505-013",25,5,13,0,1,4,564,540,32292,23.6,0],["2505-014",25,5,13,0,1,4,636,636,31596,23.7,1],["2505-015",25,5,14,0,0,5,384,384,28200,20.9,1],["2505-016",25,5,15,0,3,5,984,984,80256,24.4,1],["2505-017",25,5,15,1,3,6,888,888,33444,23.0,1],["2505-018",25,5,17,0,0,3,276,276,21504,20.4,1],["2505-019",25,5,18,0,0,4,228,228,10500,21.2,1],["2505-020",25,5,19,0,1,3,420,420,16032,23.1,1],["2505-021",25,5,20,1,3,6,1200,1200,69960,23.5,1],["2505-022",25,5,20,2,2,3,120,120,6432,18.7,1],["2505-023",25,5,22,1,1,6,864,864,43212,23.5,1],["2505-024",25,5,22,2,0,4,312,312,25320,18.5,1],["2505-025",25,5,23,1,1,4,804,804,39048,23.3,1],["2505-026",25,5,24,1,0,5,300,300,9804,21.6,1],["2505-027",25,5,25,0,1,4,576,468,58008,21.9,0],["2505-028",25,5,25,1,2,4,180,180,12000,20.0,1],["2505-029",25,5,26,2,0,5,252,252,18948,20.6,1],["2505-030",25,5,26,2,2,3,132,132,7572,20.3,1],["2505-031",25,5,27,1,0,5,384,384,25536,22.9,1],["2505-032",25,5,28,0,1,3,624,624,30816,17.4,1],["2506-001",25,6,1,0,1,3,444,444,33084,20.4,1],["2506-002",25,6,3,1,3,4,600,600,38220,23.4,1],["2506-003",25,6,5,2,2,4,252,252,14028,17.0,1],["2506-004",25,6,6,0,1,3,420,420,33300,23.1,1],["2506-005",25,6,6,2,2,3,132,132,9984,15.3,1],["2506-006",25,6,8,0,0,4,432,432,23976,17.8,1],["2506-007",25,6,8,0,0,5,480,480,17160,17.5,1],["2506-008",25,6,8,0,1,3,600,600,21600,22.1,1],["2506-009",25,6,8,0,3,5,972,888,68892,23.1,0],["2506-010",25,6,9,1,3,3,456,456,58296,22.4,1],["2506-011",25,6,10,0,1,4,552,552,54144,20.3,1],["2506-012",25,6,11,0,0,5,312,312,24600,21.5,1],["2506-013",25,6,11,1,1,6,768,768,38328,21.9,1],["2506-014",25,6,11,1,2,6,324,324,33768,20.8,1],["2506-015",25,6,13,1,0,4,300,300,12672,23.5,1],["2506-016",25,6,15,2,0,4,384,384,27600,17.8,1],["2506-017",25,6,17,1,3,6,984,960,81240,23.1,0],["2506-018",25,6,18,2,1,5,696,696,37896,17.2,1],["2506-019",25,6,18,2,3,5,684,684,54636,17.2,1],["2506-020",25,6,20,0,3,5,996,996,47304,17.9,1],["2506-021",25,6,22,2,0,3,204,204,12648,17.3,1],["2506-022",25,6,22,2,0,3,312,312,12096,17.0,1],["2506-023",25,6,23,1,1,4,576,576,34704,23.9,1],["2506-024",25,6,24,1,0,3,168,132,11136,19.4,0],["2506-025",25,6,24,1,2,6,300,300,16728,25.7,1],["2506-026",25,6,26,0,0,4,300,300,20448,21.8,1],["2506-027",25,6,26,2,0,4,288,288,23784,17.9,1],["2506-028",25,6,27,1,1,6,816,816,73176,22.9,1],["2506-029",25,6,27,1,3,3,696,696,72192,23.2,1],["2506-030",25,6,28,2,0,4,240,240,21012,21.2,1],["2601-001",26,1,3,0,1,7,840,840,42348,22.4,1],["2601-002",26,1,3,0,0,5,276,276,13128,19.8,1],["2601-003",26,1,3,1,2,3,156,156,7152,19.6,1],["2601-004",26,1,4,1,0,4,324,264,11316,20.8,0],["2601-005",26,1,4,1,1,7,876,876,65184,28.0,1],["2601-006",26,1,4,1,1,6,780,780,47856,23.6,1],["2601-007",26,1,5,1,3,7,744,696,48264,27.3,0],["2601-008",26,1,6,1,2,4,300,300,8400,21.4,1],["2601-009",26,1,8,1,0,2,156,156,8808,18.6,1],["2601-010",26,1,9,1,1,6,840,804,67416,20.6,0],["2601-011",26,1,10,0,3,7,912,912,68004,20.0,1],["2601-012",26,1,12,0,1,6,696,696,27660,21.5,1],["2601-013",26,1,12,2,0,3,312,312,26472,17.4,1],["2601-014",26,1,12,2,0,3,204,204,6096,16.2,1],["2601-015",26,1,12,2,3,4,600,600,76140,15.6,1],["2601-016",26,1,13,2,0,4,324,324,27864,18.8,1],["2601-017",26,1,14,2,1,6,672,672,48792,19.9,1],["2601-018",26,1,14,2,0,4,216,216,9960,18.5,1],["2601-019",26,1,17,0,1,5,600,600,54624,23.7,1],["2601-020",26,1,19,2,2,3,180,180,5112,17.3,1],["2601-021",26,1,20,1,0,5,624,624,33696,21.5,1],["2601-022",26,1,20,1,0,5,312,228,18552,25.5,0],["2601-023",26,1,23,0,3,7,744,744,27096,21.1,1],["2601-024",26,1,23,2,2,5,348,348,17904,21.7,1],["2601-025",26,1,25,0,2,5,456,456,44472,22.0,1],["2601-026",26,1,26,1,0,4,168,168,8208,22.1,1],["2601-027",26,1,26,2,2,3,192,192,20628,14.9,1],["2601-028",26,1,28,0,1,4,372,372,20460,20.0,1],["2601-029",26,1,28,2,0,2,156,156,8784,17.6,1],["2601-030",26,1,29,0,2,5,192,192,7464,19.5,1],["2601-031",26,1,29,0,2,5,312,312,16536,19.4,1],["2601-032",26,1,30,1,3,4,564,564,21816,22.0,1],["2601-033",26,1,30,1,3,4,384,384,21192,20.8,1],["2601-034",26,1,30,1,1,5,660,660,50820,24.5,1],["2601-035",26,1,31,0,1,4,540,540,27456,17.5,1],["2601-036",26,1,31,0,2,3,144,144,7080,17.4,1],["2602-001",26,2,1,0,0,2,108,108,5472,23.2,1],["2602-002",26,2,1,1,0,5,768,768,81120,28.8,1],["2602-003",26,2,2,1,0,6,780,756,41928,26.8,0],["2602-004",26,2,3,0,1,5,804,804,40356,18.1,1],["2602-005",26,2,3,2,0,3,408,408,64128,23.6,1],["2602-006",26,2,4,0,1,4,576,576,23184,17.8,1],["2602-007",26,2,5,1,1,6,840,840,33336,21.2,1],["2602-008",26,2,6,0,2,5,564,456,25128,18.2,0],["2602-009",26,2,6,1,0,3,408,408,30552,21.7,1],["2602-010",26,2,8,1,1,4,252,252,11760,30.9,1],["2602-011",26,2,9,1,3,3,216,192,14136,27.7,0],["2602-012",26,2,9,2,0,3,444,444,15840,21.2,1],["2602-013",26,2,10,1,2,4,156,156,17316,22.0,1],["2602-014",26,2,11,0,1,6,960,960,46224,23.6,1],["2602-015",26,2,12,0,2,5,528,528,26172,19.7,1],["2602-016",26,2,13,2,1,3,108,108,10116,23.2,1],["2602-017",26,2,14,0,3,5,396,396,25308,22.1,1],["2602-018",26,2,14,2,1,4,396,396,35340,17.5,1],["2602-019",26,2,15,2,2,5,336,336,18444,16.5,1],["2602-020",26,2,16,1,1,6,576,576,40608,27.2,1],["2602-021",26,2,17,0,1,3,204,204,9504,26.0,1],["2602-022",26,2,17,2,2,5,396,396,21180,19.3,1],["2602-023",26,2,18,0,1,6,912,912,39984,21.6,1],["2602-024",26,2,18,1,3,3,456,456,40296,22.5,1],["2602-025",26,2,19,1,0,4,528,528,31104,27.7,1],["2602-026",26,2,20,1,2,4,228,228,10128,27.2,1],["2602-027",26,2,20,2,1,4,168,168,10056,15.9,1],["2602-028",26,2,21,1,2,5,396,396,21612,30.1,1],["2602-029",26,2,22,0,1,6,384,384,11292,25.1,1],["2602-030",26,2,22,1,1,4,360,324,16176,25.4,0],["2602-031",26,2,23,0,0,3,276,276,13956,24.2,1],["2602-032",26,2,23,1,3,4,444,444,55716,25.9,1],["2602-033",26,2,24,1,0,4,228,216,12588,29.0,0],["2602-034",26,2,24,2,2,2,72,72,3384,15.4,1],["2602-035",26,2,25,2,3,4,312,312,22716,17.2,1],["2602-036",26,2,26,1,1,5,684,684,66648,25.8,1],["2602-037",26,2,26,2,0,3,456,456,31224,18.2,1],["2602-038",26,2,27,0,1,6,768,768,57528,22.1,1],["2602-039",26,2,28,0,1,3,456,456,27504,22.4,1],["2603-001",26,3,2,2,1,7,876,876,34392,21.4,1],["2603-002",26,3,3,1,3,4,720,588,37380,27.6,0],["2603-003",26,3,3,1,3,4,600,600,16320,24.6,1],["2603-004",26,3,3,2,2,4,336,336,19224,17.8,1],["2603-005",26,3,4,0,0,4,408,408,24456,22.9,1],["2603-006",26,3,4,1,1,4,408,348,12192,26.8,0],["2603-007",26,3,4,2,2,5,288,264,11172,18.4,0],["2603-008",26,3,5,0,0,3,336,336,22584,21.5,1],["2603-009",26,3,5,1,3,4,528,528,32016,24.7,1],["2603-010",26,3,7,0,3,6,492,492,31272,24.3,1],["2603-011",26,3,7,1,0,4,336,336,17976,22.3,1],["2603-012",26,3,7,2,3,4,552,552,38088,16.1,1],["2603-013",26,3,8,1,3,5,636,636,43836,21.9,1],["2603-014",26,3,9,1,1,5,720,516,40440,26.8,0],["2603-015",26,3,12,1,0,5,276,276,19644,27.6,1],["2603-016",26,3,13,1,1,7,960,960,98820,23.4,1],["2603-017",26,3,15,0,2,3,156,156,9660,21.5,1],["2603-018",26,3,15,1,3,4,840,840,52320,25.9,1],["2603-019",26,3,16,0,0,5,336,336,22632,22.6,1],["2603-020",26,3,16,1,2,2,96,96,11376,25.2,1],["2603-021",26,3,17,0,1,5,552,552,25392,21.4,1],["2603-022",26,3,17,0,1,5,708,708,33228,21.4,1],["2603-023",26,3,18,1,1,6,756,756,44820,26.9,1],["2603-024",26,3,19,1,0,4,264,264,9408,22.9,1],["2603-025",26,3,20,2,1,6,636,636,31524,18.2,1],["2603-026",26,3,21,0,0,3,132,132,9972,23.0,1],["2603-027",26,3,23,0,0,2,72,72,4212,20.4,1],["2603-028",26,3,24,1,3,6,444,372,28008,26.7,0],["2603-029",26,3,24,1,0,5,384,336,13464,24.9,0],["2603-030",26,3,25,1,2,3,288,252,26400,26.1,0],["2603-031",26,3,25,2,1,5,660,660,39444,19.4,1],["2603-032",26,3,26,0,0,2,96,96,4380,18.6,1],["2603-033",26,3,26,2,3,5,588,588,41232,22.8,1],["2603-034",26,3,27,2,2,2,108,108,8292,16.6,1],["2603-035",26,3,28,0,2,4,312,312,14112,21.2,1],["2603-036",26,3,28,1,2,3,204,204,12660,22.9,1],["2603-037",26,3,28,2,2,5,372,372,28176,19.2,1],["2603-038",26,3,29,0,1,5,756,756,57240,21.8,1],["2603-039",26,3,29,1,1,4,552,432,24684,25.6,0],["2603-040",26,3,29,1,1,5,696,564,69516,27.0,0],["2603-041",26,3,30,0,2,3,216,216,7848,22.5,1],["2603-042",26,3,30,2,3,7,804,804,40464,18.7,1],["2603-043",26,3,31,1,3,7,804,744,31020,26.5,0],["2603-044",26,3,31,1,0,2,168,168,4512,20.8,1],["2603-045",26,3,31,2,0,3,120,120,9396,18.8,1],["2604-001",26,4,1,0,3,5,588,588,23532,26.9,1],["2604-002",26,4,3,0,3,7,1236,1164,80820,24.5,0],["2604-003",26,4,3,0,3,7,1020,1020,59340,22.9,1],["2604-004",26,4,5,1,1,7,840,744,59016,27.2,0],["2604-005",26,4,5,2,1,6,876,876,46140,18.2,1],["2604-006",26,4,6,2,1,6,828,804,57588,20.6,0],["2604-007",26,4,7,0,3,7,972,972,87612,25.6,1],["2604-008",26,4,7,1,3,5,696,672,55752,27.4,0],["2604-009",26,4,8,0,1,6,780,744,57036,22.2,0],["2604-010",26,4,9,2,2,2,60,60,6300,18.6,1],["2604-011",26,4,11,1,1,4,432,384,11400,25.7,0],["2604-012",26,4,13,0,2,2,120,120,7080,21.7,1],["2604-013",26,4,13,2,1,5,648,648,30576,19.3,1],["2604-014",26,4,14,0,1,4,480,480,20532,19.2,1],["2604-015",26,4,14,1,3,7,576,516,27060,26.8,0],["2604-016",26,4,14,1,3,4,432,432,30432,25.0,1],["2604-017",26,4,14,2,1,7,828,828,62292,19.8,1],["2604-018",26,4,14,2,1,7,888,888,69096,18.6,1],["2604-019",26,4,15,1,3,5,828,720,45204,27.0,0],["2604-020",26,4,16,0,3,5,936,936,79716,23.6,1],["2604-021",26,4,16,0,1,6,912,912,83664,22.2,1],["2604-022",26,4,16,0,1,7,612,576,28908,20.7,0],["2604-023",26,4,16,1,1,6,684,660,58296,28.0,0],["2604-024",26,4,17,1,2,5,324,300,25500,26.6,0],["2604-025",26,4,18,1,3,7,804,756,82488,27.6,0],["2604-026",26,4,18,1,3,7,960,804,31404,30.4,0],["2604-027",26,4,18,1,3,6,612,588,30648,23.1,0],["2604-028",26,4,18,1,3,4,384,360,14520,24.1,0],["2604-029",26,4,18,1,1,4,372,372,31428,28.1,1],["2604-030",26,4,18,2,2,3,228,228,15588,19.6,1],["2604-031",26,4,19,1,1,6,960,900,45576,27.6,0],["2604-032",26,4,21,1,3,4,468,444,20376,28.0,0],["2604-033",26,4,21,1,0,5,312,252,12000,26.0,0],["2604-034",26,4,22,0,1,5,360,360,14580,20.3,1],["2604-035",26,4,22,2,1,5,864,864,45288,19.0,1],["2604-036",26,4,26,1,0,4,240,216,19632,25.8,0],["2604-037",26,4,26,1,1,6,864,864,64152,25.6,1],["2604-038",26,4,27,1,3,6,660,552,59736,25.8,0],["2604-039",26,4,28,1,3,5,912,768,87336,25.5,0],["2604-040",26,4,28,1,1,7,1140,1068,77712,31.6,0],["2604-041",26,4,29,1,1,7,1008,936,35976,27.2,0],["2604-042",26,4,30,0,0,4,228,228,22812,22.6,1],["2604-043",26,4,30,0,1,7,1056,1056,55464,24.7,1],["2604-044",26,4,30,1,3,5,588,588,26868,24.8,1],["2604-045",26,4,30,2,0,5,276,276,19572,23.2,1],["2604-046",26,4,30,2,0,5,276,276,21744,20.3,1],["2605-001",26,5,1,1,3,4,504,480,38856,26.0,0],["2605-002",26,5,2,2,1,4,756,756,79032,16.5,1],["2605-003",26,5,3,2,1,6,492,492,23856,20.6,1],["2605-004",26,5,5,1,2,3,276,276,17868,22.1,1],["2605-005",26,5,6,1,1,6,924,816,55764,23.7,0],["2605-006",26,5,6,1,1,7,1152,1152,103728,26.8,1],["2605-007",26,5,7,0,1,7,840,840,49908,21.9,1],["2605-008",26,5,8,0,2,4,228,228,9552,23.9,1],["2605-009",26,5,8,1,2,3,156,156,14724,24.2,1],["2605-010",26,5,9,0,0,3,264,264,18528,23.6,1],["2605-011",26,5,9,2,2,2,48,48,2496,19.1,1],["2605-012",26,5,10,2,1,7,792,792,44280,17.6,1],["2605-013",26,5,11,1,1,6,768,720,45252,23.7,0],["2605-014",26,5,13,1,3,6,720,720,47220,28.0,1],["2605-015",26,5,14,1,3,5,552,552,24648,22.7,1],["2605-016",26,5,14,1,1,5,756,756,40320,22.5,1],["2605-017",26,5,16,1,2,3,96,96,9744,22.1,1],["2605-018",26,5,17,2,2,4,192,192,10104,22.9,1],["2605-019",26,5,18,2,1,4,372,372,15816,19.5,1],["2605-020",26,5,21,0,0,5,444,444,15624,22.4,1],["2605-021",26,5,21,2,1,6,708,708,30696,17.3,1],["2605-022",26,5,22,1,1,4,636,636,25692,23.8,1],["2605-023",26,5,23,1,1,7,1056,1056,70440,27.2,1],["2605-024",26,5,24,1,3,6,852,804,37008,21.8,0],["2605-025",26,5,25,0,0,5,468,468,20304,19.9,1],["2605-026",26,5,26,1,1,4,516,456,22260,20.9,0],["2605-027",26,5,27,0,0,4,324,324,20388,21.7,1],["2605-028",26,5,27,0,0,3,228,228,10944,22.4,1],["2605-029",26,5,27,0,0,2,144,144,6288,22.1,1],["2605-030",26,5,27,0,3,7,936,936,60288,22.0,1],["2605-031",26,5,29,1,2,3,192,192,7488,21.2,1],["2605-032",26,5,29,1,0,2,132,132,12048,21.4,1],["2605-033",26,5,29,2,2,3,156,156,6876,20.9,1],["2605-034",26,5,30,0,2,4,228,228,18900,19.5,1],["2605-035",26,5,30,0,0,4,192,192,9960,17.5,1],["2605-036",26,5,30,1,1,4,456,456,24132,25.3,1],["2605-037",26,5,30,2,2,3,252,252,10500,20.3,1],["2605-038",26,5,30,2,2,2,192,192,17424,17.4,1],["2605-039",26,5,31,0,3,7,888,888,63312,19.9,1],["2606-001",26,6,1,1,1,4,336,336,16224,23.1,1],["2606-002",26,6,3,1,0,5,252,252,13872,27.2,1],["2606-003",26,6,5,1,0,4,360,360,14592,24.6,1],["2606-004",26,6,5,2,2,5,348,348,22236,20.2,1],["2606-005",26,6,7,0,0,3,192,192,9144,20.4,1],["2606-006",26,6,7,1,1,6,852,852,55740,20.7,1],["2606-007",26,6,7,1,3,7,1116,1068,67608,24.7,0],["2606-008",26,6,8,1,3,4,444,300,21552,27.5,0],["2606-009",26,6,8,2,0,5,372,372,17556,18.0,1],["2606-010",26,6,10,0,1,7,768,768,45468,21.3,1],["2606-011",26,6,11,0,1,7,852,816,60888,21.0,0],["2606-012",26,6,11,0,1,7,948,948,64356,22.8,1],["2606-013",26,6,11,2,1,4,396,396,15600,18.5,1],["2606-014",26,6,12,1,2,2,288,252,16704,21.7,0],["2606-015",26,6,12,1,1,5,384,360,23712,22.1,0],["2606-016",26,6,13,0,1,5,816,684,37128,21.2,0],["2606-017",26,6,13,2,2,4,228,228,11520,19.8,1],["2606-018",26,6,14,0,1,4,432,432,13584,19.9,1],["2606-019",26,6,15,1,2,4,312,204,12612,25.4,0],["2606-020",26,6,17,1,0,5,396,396,22464,22.7,1],["2606-021",26,6,18,2,2,3,204,180,18684,19.3,0],["2606-022",26,6,20,1,1,7,804,708,65256,25.5,0],["2606-023",26,6,20,2,2,3,240,240,16608,15.3,1],["2606-024",26,6,22,1,0,3,252,252,21420,24.4,1],["2606-025",26,6,23,2,1,6,900,900,63660,21.0,1],["2606-026",26,6,24,0,0,5,384,384,19872,20.9,1],["2606-027",26,6,24,0,1,7,936,936,38304,16.0,1],["2606-028",26,6,25,1,2,3,204,204,13236,24.4,1],["2606-029",26,6,25,1,0,2,144,144,20592,21.7,1],["2606-030",26,6,26,0,1,7,912,912,45564,21.5,1],["2606-031",26,6,26,0,2,4,432,396,18672,19.6,0],["2606-032",26,6,27,0,2,3,252,252,13296,20.5,1],["2606-033",26,6,27,1,2,3,204,204,20172,19.0,1],["2606-034",26,6,27,2,2,3,204,204,10008,17.0,1],["2606-035",26,6,28,2,1,4,516,516,43884,21.1,1],["2606-036",26,6,29,1,1,5,840,840,30408,28.5,1]];
+const $=id=>document.getElementById(id);
+const nf=(n,d=0)=>Number(n).toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(x,d=1)=>x==null||isNaN(x)?'(ว่าง)':nf(x*100,d)+'%';
+const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.'];
+const WH=['A','B','C'];
+const CUST=['บ้านสุขมาร์ท','ทองดีค้าส่ง','ชายทะเลมินิมาร์ท','ศรีสยามซัพพลาย'];
+const CTYPE=['ค้าปลีก','ค้าส่ง','ค้าปลีก','ค้าส่ง'];
+const BE=y=>y+543;
+/* ORD row: 0 id,1 yy,2 m,3 d,4 w,5 c,6 lines,7 qty,8 ship,9 value,10 hours,11 inFull */
+const O=ORD.map(r=>({id:'SO-'+r[0],y:2000+r[1],m:r[2],d:r[3],w:r[4],c:r[5],n:r[6],q:r[7],s:r[8],v:r[9],h:r[10],f:r[11]}));
+function sel(f){return O.filter(o=>(f.y==null||o.y===f.y)&&(f.w==null||o.w===f.w)&&(f.m==null||o.m===f.m)&&(f.c==null||o.c===f.c)&&(f.t==null||CTYPE[o.c]===f.t)&&(f.mmax==null||o.m<=f.mmax));}
+const M={
+  n:{t:'จำนวนคำสั่งซื้อ',f:a=>a.length?a.length:null,fmt:v=>v==null?'(ว่าง)':nf(v),code:'จำนวนคำสั่งซื้อ = <span class="k">DISTINCTCOUNT</span>( FactOrderLine[เลขที่คำสั่งซื้อ] )'},
+  q:{t:'จำนวนชิ้นสั่ง',f:a=>a.length?a.reduce((s,o)=>s+o.q,0):null,fmt:v=>v==null?'(ว่าง)':nf(v),code:'จำนวนชิ้นสั่ง = <span class="k">SUM</span>( FactOrderLine[จำนวนสั่ง] )'},
+  v:{t:'มูลค่าสั่งซื้อ (บาท)',f:a=>a.length?a.reduce((s,o)=>s+o.v,0):null,fmt:v=>v==null?'(ว่าง)':nf(v),code:'มูลค่าสั่งซื้อ = <span class="k">SUMX</span>( FactOrderLine,\n    FactOrderLine[จำนวนสั่ง] * <span class="k">RELATED</span>( DimSKU[ราคาต่อชิ้น] ) )'},
+  fill:{t:'Fill Rate',f:a=>{const q=a.reduce((s,o)=>s+o.q,0);return q?a.reduce((s,o)=>s+o.s,0)/q:null},fmt:v=>pct(v),code:'Fill Rate = <span class="k">DIVIDE</span>( [จำนวนชิ้นส่ง], [จำนวนชิ้นสั่ง] )\n<span class="c">-- จำนวนชิ้นส่ง = SUM( FactOrderLine[จำนวนส่ง] )</span>'},
+  ct:{t:'Cycle Time เฉลี่ย (ชม.)',f:a=>a.length?a.reduce((s,o)=>s+o.h,0)/a.length:null,fmt:v=>v==null?'(ว่าง)':nf(v,1),code:'Cycle Time เฉลี่ย (ชม.) = <span class="k">AVERAGEX</span>(\n    <span class="k">VALUES</span>( FactOrderLine[เลขที่คำสั่งซื้อ] ),\n    <span class="k">CALCULATE</span>( <span class="k">MAX</span>( FactOrderLine[ชั่วโมงดำเนินการ] ) ) )'},
+  ot:{t:'% ตรงเวลา (≤ 24 ชม.)',f:a=>a.length?a.filter(o=>o.h<=24).length/a.length:null,fmt:v=>pct(v),code:'% ตรงเวลา = <span class="k">DIVIDE</span>( [คำสั่งซื้อตรงเวลา], [จำนวนคำสั่งซื้อ] )'},
+  otif:{t:'OTIF %',f:a=>a.length?a.filter(o=>o.h<=24&&o.f).length/a.length:null,fmt:v=>pct(v),code:''}
+};
+function seg(el,opts,val,cb){
+  el.innerHTML=opts.map(o=>`<button data-v="${o[0]}" aria-pressed="${String(o[0])===String(val)}">${o[1]}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v);});
+}
+const YOPT=[[2026,'2569'],[2025,'2568']], WOPT=[['all','ทั้งหมด'],[0,'A'],[1,'B'],[2,'C']];
+const wv=v=>v==='all'?null:+v;
+const nice=mx=>{if(mx<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(mx)));const r=mx/p;return (r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*p;};
+const short=(v,isPct)=>isPct?Math.round(v*100)+'%':(v>=1e6?nf(v/1e6,2)+'M':v>=1e4?nf(v/1e3,0)+'k':nf(v,v<100&&v%1?1:0));
+
+/* ---------- bar chart helper ---------- */
+function bars(svg,vals,labels,opt={}){
+  const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.height,pl=8,pr=8,pt=22,pb=opt.pb||26;
+  const isP=opt.pct; const mx=nice(Math.max(...vals.map(v=>v||0),opt.target||0)*1.08)||1;
+  const n=vals.length, bw=(W-pl-pr)/n;
+  let s=`<line class="ax" x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}"/>`;
+  vals.forEach((v,i)=>{const x=pl+i*bw+bw*.18,w=bw*.64; const hh=v==null?0:(H-pb-pt)*v/mx; const y=H-pb-hh;
+    s+=`<g class="${opt.click?'bar':''}" data-i="${i}"><rect class="${opt.cls&&opt.cls[i]||'b1'}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="3"/>`+
+      `<text class="v" x="${x+w/2}" y="${y-5}" text-anchor="middle">${v==null?'':short(v,isP)}</text>`+
+      `<text x="${x+w/2}" y="${H-pb+15}" text-anchor="middle">${labels[i]}</text><rect x="${pl+i*bw}" y="${pt-20}" width="${bw}" height="${H-pt}" fill="transparent"/></g>`;});
+  if(opt.target!=null){const y=H-pb-(H-pb-pt)*opt.target/mx; s+=`<line class="tg" x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}"/><text x="${W-pr}" y="${y-4}" text-anchor="end" style="fill:var(--bad)">${opt.tlabel||''}</text>`;}
+  svg.innerHTML=s;
+  if(opt.click) svg.querySelectorAll('g.bar').forEach(g=>g.onclick=()=>opt.click(+g.dataset.i));
+}
+function hbars(svg,vals,labels,opt={}){
+  const n=vals.length, W=400, rowh=Math.max(18,Math.min(36,200/n)), H=Math.max(120,n*rowh+24); svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const lw=opt.lw||110, mx=nice(Math.max(...vals,opt.target||0)*1.05)||1, isP=opt.pct;
+  let s='';
+  vals.forEach((v,i)=>{const y=8+i*rowh, w=(W-lw-46)*v/mx;
+    s+=`<g class="${opt.click?'bar':''}" data-i="${i}"><text x="${lw-6}" y="${y+rowh*.62}" text-anchor="end">${labels[i]}</text><rect class="${opt.cls&&opt.cls[i]||'b1'}" x="${lw}" y="${y+rowh*.15}" width="${Math.max(w,1)}" height="${rowh*.7}" rx="3"/><text class="v" x="${lw+w+4}" y="${y+rowh*.62}">${short(v,isP)}</text><rect x="0" y="${y}" width="${W}" height="${rowh}" fill="transparent"/></g>`;});
+  if(opt.target!=null){const x=lw+(W-lw-46)*opt.target/mx; s+=`<line class="tg" x1="${x}" y1="2" x2="${x}" y2="${8+n*rowh}"/><text x="${x+3}" y="${H-4}" style="fill:var(--bad)">${opt.tlabel||''}</text>`;}
+  svg.innerHTML=s;
+  if(opt.click) svg.querySelectorAll('g.bar').forEach(g=>g.onclick=()=>opt.click(+g.dataset.i));
+}
+function lines(svg,s1,s0,opt={}){
+  const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.height,pl=44,pr=12,pt=14,pb=26,isP=opt.pct;
+  const all=[...s1,...s0].filter(v=>v!=null); let mx=nice(Math.max(...all,opt.target||0)*1.08)||1; let mn=0;
+  if(isP){mn=0;mx=1;}
+  const n=6, X=i=>pl+(W-pl-pr)*(i+.5)/n, Y=v=>H-pb-(H-pb-pt)*(v-mn)/(mx-mn);
+  let s='';
+  if(opt.hl){s+=`<rect class="hl" x="${X(opt.hl-1)-(W-pl-pr)/n/2}" y="${pt}" width="${(W-pl-pr)/n}" height="${H-pb-pt}"/>`;}
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4; s+=`<line class="ax" x1="${pl}" y1="${Y(v)}" x2="${W-pr}" y2="${Y(v)}" style="opacity:${k?0.5:1}"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end">${short(v,isP)}</text>`;}
+  MON.forEach((m,i)=>s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${m}</text>`);
+  if(opt.target!=null) s+=`<line class="tg" x1="${pl}" y1="${Y(opt.target)}" x2="${W-pr}" y2="${Y(opt.target)}"/>`;
+  const path=(arr)=>arr.map((v,i)=>v==null?'':`${X(i)},${Y(v)}`).filter(Boolean).join(' L');
+  const p0=path(s0),p1=path(s1); if(p0)s+=`<path class="l0" d="M${p0}"/>`; if(p1)s+=`<path class="l1" d="M${p1}"/>`;
+  s0.forEach((v,i)=>{if(v!=null)s+=`<circle class="p0" cx="${X(i)}" cy="${Y(v)}" r="3"/>`});
+  s1.forEach((v,i)=>{if(v!=null)s+=`<circle class="p1" cx="${X(i)}" cy="${Y(v)}" r="4"/><text class="v" x="${X(i)}" y="${Y(v)-8}" text-anchor="middle">${short(v,isP)}</text>`});
+  svg.innerHTML=s;
+}
+
+/* ---------- CALCULATE playground ---------- */
+let cl={y:2026,t:null};
+const CLF=[
+ ['[จำนวนคำสั่งซื้อ]','ตามตัวกรองทุกตัว',(w)=>sel({y:cl.y,t:cl.t,w}).length],
+ ['CALCULATE([จำนวนคำสั่งซื้อ],<br>DimWarehouse[คลัง] = "B")','แทนที่ตัวกรองคลัง',(w)=>sel({y:cl.y,t:cl.t,w:1}).length],
+ ['CALCULATE([จำนวนคำสั่งซื้อ],<br>ALL(DimWarehouse))','ล้างตัวกรองคลัง',(w)=>sel({y:cl.y,t:cl.t}).length],
+ ['% ของทั้งหมด =<br>DIVIDE([…], CALCULATE([…], ALL(DimWarehouse)))','ตัวตั้ง ÷ ตัวหารที่ล้างตัวกรองแล้ว',(w)=>sel({y:cl.y,t:cl.t,w}).length/sel({y:cl.y,t:cl.t}).length],
+ ['CALCULATE([จำนวนคำสั่งซื้อ],<br>DimCustomer[ประเภทลูกค้า] = "ค้าส่ง")','ยึดประเภทลูกค้า = ค้าส่ง',(w)=>sel({y:cl.y,t:'ค้าส่ง',w}).length]];
+function drawCl(){
+  const fact=$('clFact').checked;
+  let h='<tr><th>แถว: '+(fact?'FactOrderLine[คลัง]':'DimWarehouse[คลัง]')+'</th>'+CLF.map(f=>`<th style="font-size:12px;text-align:left">${f[0]}<br><span style="font-weight:600;color:var(--accent)">${f[1]}</span></th>`).join('')+'</tr>';
+  [0,1,2,null].forEach(w=>{h+=`<tr><th>${w==null?'รวม':'คลัง '+WH[w]}</th>`;
+    CLF.forEach((f,j)=>{let v;
+      if(fact&&w!=null&&j===1) v=w===1?f[2](w):null;
+      else if(fact&&w!=null&&j===2) v=CLF[0][2](w);
+      else if(fact&&j===3) v=1; else v=f[2](w);
+      const frozen=!fact&&(j===1||j===2)&&w!=null;
+      h+=`<td class="${w==null?'tot':''} ${frozen?'fz':''} ${fact&&(j>0&&j<4)&&w!=null?'bad':''}">${v==null?'(ว่าง)':j===3?pct(v):nf(v)}</td>`;});
+    h+='</tr>';});
+  $('clT').innerHTML=h;
+  $('clMsg').innerHTML=`ช่องสีเหลือง = <b>นิ่ง</b> ทุกแถว เพราะ CALCULATE ทับหรือล้างตัวกรองคลัง · แต่ยังขยับตาม Slicer ปีและประเภทลูกค้า เพราะ CALCULATE แตะเฉพาะคอลัมน์ที่ระบุ · คอลัมน์สุดท้ายยึด “ค้าส่ง” เสมอ แม้กด Slicer “ค้าปลีก”`;
+  $('clFactMsg').style.display=fact?'block':'none';
+  $('clFactMsg').innerHTML='ALL(DimWarehouse) ไม่ล้างอะไร · คลัง = "B" ว่างในแถว A และ C · % ของทั้งหมดเป็น <b>100%</b> ทุกแถว เพราะแถวกรองที่ <b>FactOrderLine[คลัง]</b> คนละคอลัมน์กับที่ ALL ล้าง → ใช้คอลัมน์จาก Dim เป็นแถวและ Slicer เสมอ';
+}
+seg($('clY'),YOPT,2026,v=>{cl.y=+v;drawCl();});
+seg($('clC'),[['all','ทั้งหมด'],['ค้าปลีก','ค้าปลีก'],['ค้าส่ง','ค้าส่ง']],'all',v=>{cl.t=v==='all'?null:v;drawCl();});
+$('clFact').onchange=drawCl; drawCl();
+
+/* ---------- visual quiz ---------- */
+const VQ=[['คลังไหนมี % ตรงเวลาต่ำที่สุด เรียงให้เห็นชัด','แท่ง',['แท่ง','วงกลม','เส้น','การ์ด'],'เปรียบเทียบและจัดอันดับระหว่างกลุ่ม แท่งอ่านง่ายที่สุด'],
+['ดูแนวโน้มจำนวนคำสั่งซื้อรายเดือนต่อเนื่อง ปีนี้เทียบปีก่อน ว่าขึ้นหรือลงช่วงไหน','เส้น',['แท่ง','เส้น','Treemap','Scatter'],'แกน X เป็นเวลา เน้นแนวโน้มต่อเนื่อง ใช้เส้น · ใส่ปีที่ Legend ได้ 2 เส้น · ถ้าต้องการเทียบ “เดือนเดียวกัน” ทีละเดือน แท่งกลุ่ม (Clustered column) ที่ Legend = ปี ก็ใช้ได้ดี โดยเฉพาะเมื่อมีไม่กี่เดือน'],
+['Fill Rate ครึ่งปีนี้ เทียบปีก่อน ตัวเลขเดียว','การ์ด',['ตาราง','วงกลม','การ์ด','Scatter'],'ตัวเลขสรุปตัวเดียว + ค่าเปรียบเทียบ ใช้การ์ด (หรือวิชวล KPI ที่มีเป้า)'],
+['% ตรงเวลา ไขว้ คลัง × เดือน ให้เห็นช่องที่แย่','Matrix',['Matrix','เส้น','วงกลม','การ์ด'],'2 มิติพร้อมกัน ใช้ Matrix + Conditional formatting'],
+['จำนวน SKU ต่อคำสั่งซื้อ สัมพันธ์กับชั่วโมงดำเนินการไหม','Scatter',['แท่ง','Scatter','วงกลม','Matrix'],'ตัวเลข 2 ตัว 1 จุด = 1 คำสั่งซื้อ'],
+['ให้ผู้จัดการเลือกดูเฉพาะลูกค้าค้าส่ง','Slicer',['Slicer','การ์ด','เส้น','Treemap'],'ให้ผู้ใช้กรองเอง ใช้ Slicer จาก DimCustomer[ประเภทลูกค้า]']];
+const vqA={};
+function drawVq(){
+  $('vq').innerHTML=VQ.map((q,i)=>`<div class="tile"><b>${i+1}. ${q[0]}</b><div class="opts">${q[2].map(o=>`<button data-i="${i}" data-o="${o}" class="${vqA[i]===o?(o===q[1]?'ok':'no'):''}">${o}</button>`).join('')}</div>${vqA[i]?`<div class="fb">${vqA[i]===q[1]?'✓ ':'✗ คำตอบที่เหมาะคือ <b>'+q[1]+'</b> · '}${q[3]}</div>`:''}</div>`).join('');
+  $('vq').querySelectorAll('button').forEach(b=>b.onclick=()=>{vqA[b.dataset.i]=b.dataset.o;drawVq();});
+}
+drawVq();
+
+/* ---------- live dashboard ---------- */
+let D={y:2026,w:null,lm:'n',bm:'ot',lvl:0,pw:null,pc:null};
+const BMS={ot:['% ตรงเวลา','ot',true],ct:['Cycle Time เฉลี่ย (ชม.)','ct',false],n:['จำนวนคำสั่งซื้อ','n',false],fill:['Fill Rate','fill',true]};
+function kcard(t,v,cmp,cls){return `<div class="kc"><div class="t">${t}</div><div class="v">${v}</div><div class="d ${cls}">${cmp}</div></div>`;}
+function drawD(){
+  const y=D.y, py=y-1, w=D.w, a=sel({y,w}), b=sel({y:py,w});
+  const n=a.length, n0=b.length, v=M.v.f(a), v0=M.v.f(b), ot=M.ot.f(a), ot0=M.ot.f(b), fl=M.fill.f(a), fl0=M.fill.f(b);
+  const has0=b.length>0;
+  const dd=(x,x0,isP,goodUp=true)=>{if(!has0||x0==null)return ['ไม่มีข้อมูลปีก่อน','neu']; const d=isP?x-x0:(x-x0)/x0; const up=d>=0; return [(up?'▲ ':'▼ ')+(isP?nf(Math.abs(d*100),1)+' จุด':nf(Math.abs(d*100),1)+'%')+' เทียบปีก่อน', (up===goodUp)?'up':'dn'];};
+  const c1=dd(n,n0,false), c2=dd(v,v0,false), c3=dd(ot,ot0,true), c4=dd(fl,fl0,true);
+  $('dK').innerHTML=kcard('คำสั่งซื้อ',nf(n),c1[0],c1[1]==='up'?'neu':'neu')+
+    kcard('มูลค่าสั่งซื้อ (ล้านบาท)',nf(v/1e6,2),c2[0],'neu')+
+    kcard('% ตรงเวลา',pct(ot),c3[0],c3[1])+kcard('Fill Rate',pct(fl),c4[0],c4[1]);
+  // title as conclusion
+  const worst=[0,1,2].map(i=>[i,M.ot.f(sel({y,w:i}))]).sort((p,q)=>p[1]-q[1])[0];
+  $('dTitle').textContent=w==null?`ครึ่งปีแรก ${BE(y)}: คลัง ${WH[worst[0]]} ส่งตรงเวลาเพียง ${pct(worst[1],0)}`:`คลัง ${WH[w]} ครึ่งปีแรก ${BE(y)}: ตรงเวลา ${pct(ot,0)} · Fill Rate ${pct(fl)}`;
+  // line
+  const LMk=D.lm, LM={n:'จำนวนคำสั่งซื้อ',ot:'% ตรงเวลา',ct:'Cycle Time เฉลี่ย (ชม.)'};
+  const f=LMk==='n'?(x=>x.length||null):M[LMk].f;
+  const s1=MON.map((_,i)=>f(sel({y,w,m:i+1}))), s0=MON.map((_,i)=>f(sel({y:py,w,m:i+1})));
+  $('dLT').textContent=LM[LMk]+' รายเดือน เทียบปีก่อน';
+  lines($('dL'),s1,s0.some(v=>v!=null)?s0:[null,null,null,null,null,null],{pct:LMk==='ot',target:LMk==='ct'?24:null});
+  $('dLy1').textContent=BE(y); $('dLy0').textContent=has0?BE(py)+' (ปีก่อน)':'ไม่มีข้อมูลปีก่อน';
+  // drill bar
+  const bm=BMS[D.bm]; const mf=M[bm[1]];
+  let labels=[],vals=[],cls=[],title='',crumb='';
+  const base={y,w:D.w};
+  if(D.lvl===0){const ws=D.w==null?[0,1,2]:[D.w]; ws.forEach(i=>{labels.push('คลัง '+WH[i]);vals.push(mf.f(sel({y,w:i})));});
+    title=bm[0]+' แยกคลัง'; crumb='';
+    D._keys=ws;}
+  else if(D.lvl===1){const cs=[0,1,2,3].filter(c=>sel({y,w:D.pw,c}).length); cs.forEach(c=>{labels.push(CUST[c]);vals.push(mf.f(sel({y,w:D.pw,c})));});
+    title=`${bm[0]} · คลัง ${WH[D.pw]} แยกลูกค้า`; crumb=`คลัง ${WH[D.pw]} › <b>ลูกค้า</b> · กดแท่งเพื่อดูคำสั่งซื้อ`; D._keys=cs;}
+  else {const os=sel({y,w:D.pw,c:D.pc}).sort((p,q)=>q.h-p.h).slice(0,12);
+    os.forEach(o=>{labels.push(o.id.slice(3)+' '+MON[o.m-1]);vals.push(o.h);cls.push(o.h>24?'b1':'b0');});
+    title=`ชั่วโมงดำเนินการ · คลัง ${WH[D.pw]} · ${CUST[D.pc]} (12 คำสั่งซื้อที่นานที่สุด)`; crumb=`คลัง ${WH[D.pw]} › ${CUST[D.pc]} › <b>คำสั่งซื้อ</b> · สีเข้ม = เกิน 24 ชม.`;}
+  $('dBT').textContent=title; $('dCr').innerHTML=crumb; $('dUp').disabled=D.lvl===0;
+  const isP=D.lvl<2&&bm[2]; const tgt=D.lvl===2||D.bm==='ct'?24:null;
+  hbars($('dB'),vals.map(v=>v||0),labels,{pct:isP,cls:cls.length?cls:null,lw:D.lvl===2?120:110,target:tgt,tlabel:tgt?'24 ชม.':'',click:null});
+  // row 3: late orders table
+  const late=a.filter(o=>o.h>24).sort((p,q)=>q.h-p.h);
+  $('dTT').textContent=`คำสั่งซื้อที่เกินเป้า 24 ชม. · ${nf(late.length)} จาก ${nf(n)} คำสั่งซื้อ (${n?pct(late.length/n,0):'-'}) · แสดง 8 ใบที่นานที่สุด`;
+  $('dT').innerHTML='<tr><th>เลขที่</th><th>เดือน</th><th>คลัง</th><th>ลูกค้า</th><th>ชั่วโมง</th><th>เกินเป้า</th></tr>'+(late.length?late.slice(0,8).map(o=>`<tr><td>${o.id}</td><td>${MON[o.m-1]}</td><td>${WH[o.w]}</td><td>${CUST[o.c]}</td><td class="r bad">${nf(o.h,1)}</td><td class="r bad">+${nf(o.h-24,1)}</td></tr>`).join(''):'<tr><td colspan="6" class="nul">ไม่มีคำสั่งซื้อที่เกินเป้า</td></tr>');
+}
+seg($('dY'),YOPT,2026,v=>{D.y=+v;drawD();});
+seg($('dW'),[['all','ทุกคลัง'],[0,'A'],[1,'B'],[2,'C']],'all',v=>{D.w=wv(v);D.lvl=0;drawD();});
+$('dUp').onclick=()=>{D.lvl=Math.max(0,D.lvl-1);drawD();};
+drawD();
+
+})();
+</script>
+</body>
+</html>
