@@ -437,10 +437,9 @@ pre.m .c{color:#8fb3c9;font-style:italic}
       <button data-p="1" aria-selected="false">Filter Context & CALCULATE</button>
       <button data-p="2" aria-selected="false">Time Intelligence</button>
       <button data-p="3" aria-selected="false">แดชบอร์ด</button>
-      <button data-p="4" aria-selected="false">เคสคลัง B</button>
-      <button data-p="5" aria-selected="false">Drill-down</button>
-      <button data-p="6" aria-selected="false">Workshop</button>
-      <button data-p="7" aria-selected="false">Project 1</button>
+      <button data-p="4" aria-selected="false">Drill-down</button>
+      <button data-p="5" aria-selected="false">Workshop</button>
+      <button data-p="6" aria-selected="false">Project 1</button>
     </nav>
     <button class="tbtn" id="themeBtn" aria-label="สลับโหมดสว่าง/มืด"></button>
   </div>
@@ -456,8 +455,8 @@ pre.m .c{color:#8fb3c9;font-style:italic}
     <p class="lead muted">ทำต่อจากไฟล์ .pbix คาบ 3 จนได้แดชบอร์ด แล้วใช้ Drill-down หาว่าปัญหาของคลัง B อยู่ตรงไหน · เริ่ม Project 1</p>
     <div class="row" style="margin-top:14px">
       <button class="btn" data-go="1">เริ่มบทเรียน →</button>
-      <button class="btn ghost" data-go="6">ดู Workshop</button>
-      <button class="btn ghost" data-go="7">Project 1</button>
+      <button class="btn ghost" data-go="5">ดู Workshop</button>
+      <button class="btn ghost" data-go="6">Project 1</button>
     </div>
   </div>
 
@@ -642,11 +641,11 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
     </div>
     <div class="note">แดชบอร์ดบอกว่า <b>คลัง B ตรงเวลาแย่ลง</b> (เกิดอะไรขึ้น) · ส่วนที่ 2 ใช้ Drill-down หาว่าแย่ที่ลูกค้ารายไหน เดือนไหน</div>
     <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 7 (30 นาที)</b>สร้างแดชบอร์ด 1 หน้า 3 แถว: แถวบน: Card ธรรมดา 2 ใบ (คำสั่งซื้อ · มูลค่าสั่งซื้อ) + วิชวล KPI 2 ใบ (% ตรงเวลา · Fill Rate) ที่มีเป้าหมายเป็นค่าปีก่อน · กราฟเส้นรายเดือน Legend = ปี · กราฟแท่งเทียบ 3 คลัง · ตารางคำสั่งซื้อที่เกิน 24 ชม. · Slicer ปีและคลัง (จาก Dim) → บันทึก .pbix และ Export ภาพ<div class="muted" style="font-size:14px;margin-top:4px">วิชวล KPI: Value = Measure ของปีนี้ · Trend axis = <code>DimDate[เดือน]</code> · Target = Measure ปีก่อน (สร้างด้วย SAMEPERIODLASTYEAR แบบข้อ 6)</div></div>
-    <div class="next"><button class="btn ghost" data-go="2">← ย้อนกลับ</button><button class="btn" data-go="4">ถัดไป: เคสคลัง B →</button></div>
+    <div class="next"><button class="btn ghost" data-go="2">← ย้อนกลับ</button><button class="btn" data-go="4">ถัดไป: Drill-down →</button></div>
   </div>
 </section>
 
-<!-- ================= 4 เคสคลัง B ================= -->
+<!-- ================= 4 DRILL-DOWN ================= -->
 <section class="page" id="p4">
   <div class="card">
     <div class="kicker">ส่วนที่ 2 · Data Analytics 4 ระดับ</div>
@@ -657,27 +656,11 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
       <div class="lvt later"><small>ระดับ 3</small><b>Predictive</b><div class="q">จะเกิดอะไรขึ้น?</div><span class="tag">คาบ 10–13</span></div>
       <div class="lvt later"><small>ระดับ 4</small><b>Prescriptive</b><div class="q">ควรทำอย่างไร?</div><span class="tag">คาบ 14</span></div>
     </div>
-    <p style="margin:0">ระดับ 1 บอกว่า “36%” · ระดับ 2 เริ่มจากหาว่า <b>แย่ที่ไหน เมื่อไร</b> แล้วจึงถามว่า <b>เพราะอะไร</b> (คาบ 5)</p>
+    <p style="margin:0">ระดับ 1 บอกว่า “คลัง B ตรงเวลา 36%” · ระดับ 2 เริ่มจากหาว่า <b>แย่ที่ไหน เมื่อไร</b> แล้วจึงถามว่า <b>เพราะอะไร</b> (คาบ 5)</p>
   </div>
 
   <div class="card">
-    <div class="kicker">เคสของวันนี้</div>
-    <h2>🔎 คลัง B แย่ลงที่ลูกค้ารายไหน เดือนไหน?</h2>
-    <p>ผู้จัดการเห็นแดชบอร์ดแล้วถามต่อทันที · ถ้าชี้จุดผิด อาจเพิ่มคนผิดคลัง หรือโทษแคมเปญผิดเรื่อง</p>
-    <div class="kpi">
-      <div class="kc"><div class="t">คำสั่งซื้อคลัง B (ม.ค.–มิ.ย.)</div><div class="v">69 → 107</div><div class="d dn">+55% จากปีก่อน</div></div>
-      <div class="kc"><div class="t">% ตรงเวลา คลัง B</div><div class="v">86% → 36%</div><div class="d dn">เป้าหมาย ≤ 24 ชม.</div></div>
-      <div class="kc"><div class="t">Cycle Time เฉลี่ย คลัง B</div><div class="v">22.0 → 24.9</div><div class="d dn">ชั่วโมงต่อคำสั่งซื้อ</div></div>
-      <div class="kc"><div class="t">คลัง A และ C</div><div class="v">21.5 · 18.9</div><div class="d neu">ชม. ปี 2569 ยังอยู่ในเป้า</div></div>
-    </div>
-    <div class="next"><button class="btn ghost" data-go="3">← ย้อนกลับ</button><button class="btn" data-go="5">ถัดไป: Drill-down →</button></div>
-  </div>
-</section>
-
-<!-- ================= 5 DRILL-DOWN ================= -->
-<section class="page" id="p5">
-  <div class="card">
-    <div class="kicker">ส่วนที่ 2 · หาจุดที่ปัญหากระจุก</div>
+    <div class="kicker">หาจุดที่ปัญหากระจุก</div>
     <h2>🔽 Drill-down: กดลงไปดูให้ละเอียดขึ้น</h2>
     <p>แดชบอร์ดบอกแค่ว่า “คลัง B แย่ลง” · Drill-down หาว่า <b>แย่ที่ลูกค้ารายไหน เดือนไหน</b> ได้เป็นเบาะแสไปหาต้นตอในคาบ 5</p>
     <div class="note"><b>📖 ศัพท์</b> <b>Hierarchy</b> = คอลัมน์เรียงจากกว้างไปละเอียด เช่น ปี → ไตรมาส → เดือน · <b>Drill-down</b> = กดแท่งเพื่อดูระดับที่ละเอียดกว่าของแท่งนั้น · <b>Drill-up</b> = ย้อนขึ้น</div>
@@ -720,13 +703,13 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
       ตอบ: ลูกค้ารายไหนต่ำที่สุด (ประเภทไหน) · ไตรมาสและเดือนไหนต่ำที่สุด (กี่คำสั่งซื้อ) · จดเบาะแส 2 ข้อ
       <div class="exp"><b>ควรเห็น:</b> 3 แท่ง (A · B · C) → กดแท่งต่ำสุดได้ 4 แท่ง (ลูกค้า) → กดอีกครั้งได้เลขที่คำสั่งซื้อ ครบทุกใบ (ใบที่ส่งช้า = 0%) · กราฟเวลา: ปี 2026 → Q1 · Q2 → เดือน ม.ค.–มิ.ย. · ถ้าเดือนเรียงตามค่าไม่ใช่ตามเวลา: ⋯ → Sort axis → เดือน</div>
     </div>
-    <div class="next"><button class="btn ghost" data-go="4">← ย้อนกลับ</button><button class="btn" data-go="6">ถัดไป: Workshop →</button></div>
+    <div class="next"><button class="btn ghost" data-go="3">← ย้อนกลับ</button><button class="btn" data-go="5">ถัดไป: Workshop →</button></div>
   </div>
 </section>
 
 
-<!-- ================= 6 WORKSHOP ================= -->
-<section class="page" id="p6">
+<!-- ================= 5 WORKSHOP ================= -->
+<section class="page" id="p5">
   <div class="card">
     <div class="kicker">งานที่ส่ง · ทำเดี่ยว</div>
     <h2>🛠️ Workshop: สร้างแดชบอร์ดคลังสินค้าเองตั้งแต่ต้น</h2>
@@ -743,12 +726,12 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
     <div class="exp"><b>ส่ง 2 ไฟล์:</b> <code>BDA_class4_Workshop_รหัสนิสิต.pbix</code> และภาพหน้าจอแดชบอร์ด <code>BDA_class4_Workshop_รหัสนิสิต.png</code></div>
     <div class="note warn">ใช้คอลัมน์จาก Dim เป็นแถวและ Slicer · KPI ต้องตั้ง Target เอง · ถ้าเทียบปีต่อปี ให้กรองเดือนให้ตรงกันทั้งสองปี</div>
     <div class="submitwrap"><a class="btn submit" href="https://docs.google.com/forms/d/e/1FAIpQLSfh4K-dD5MvF-Efh1e7rfzO0-FEjGFpJg5dF_7kfdIn2veWkg/viewform" target="_blank" rel="noopener">📤 ส่งงาน Workshop</a></div>
-    <div class="next"><button class="btn ghost" data-go="5">← ย้อนกลับ</button><button class="btn" data-go="7">ถัดไป: Project 1 →</button></div>
+    <div class="next"><button class="btn ghost" data-go="4">← ย้อนกลับ</button><button class="btn" data-go="6">ถัดไป: Project 1 →</button></div>
   </div>
 </section>
 
-<!-- ================= 7 PROJECT 1 ================= -->
-<section class="page" id="p7">
+<!-- ================= 6 PROJECT 1 ================= -->
+<section class="page" id="p6">
   <div class="card">
     <div class="kicker">งานกลุ่มครึ่งแรก</div>
     <h2>📦 Project 1: รายงานผลการดำเนินงานคลังสินค้า พร้อมคำอธิบายว่า “ทำไม”</h2>
@@ -792,7 +775,7 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
     <h3>เกณฑ์ประเมิน</h3>
     <div class="rub"><div style="flex:30;background:var(--l1)">ความถูกต้องของข้อมูล 30%</div><div style="flex:25;background:var(--l2)">ออกแบบแดชบอร์ด 25%</div><div style="flex:30;background:var(--l3)">คุณภาพวิเคราะห์/ข้อเสนอ 30%</div><div style="flex:15;background:var(--l4)">นำเสนอ 15%</div></div>
     <div class="note warn">เล่า <b>ข้อสรุปและข้อเสนอ</b> ไม่ใช่เดินชมเครื่องมือ · ทุกข้อเสนอมีตัวเลขเป็นเงินหรือเวลา · ทุก “ทำไม” ต้องมีหลักฐานจากข้อมูล</div>
-    <div class="next"><button class="btn ghost" data-go="6">← ย้อนกลับ</button><span></span></div>
+    <div class="next"><button class="btn ghost" data-go="5">← ย้อนกลับ</button><span></span></div>
   </div>
 
 </section>
