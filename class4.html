@@ -599,8 +599,8 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
     <div class="kicker">แนวทางที่แนะนำ</div>
     <h2>🧱 แดชบอร์ด 3 แถว · ตอบ 3 คำถามตามลำดับสายตา</h2>
     <div class="layout3">
-      <div class="r"><b>แถวบน · “ตอนนี้เป็นอย่างไร”</b> การ์ด KPI 3–5 ใบ มีค่าเปรียบเทียบทุกใบ
-        <div class="r4"><div>คำสั่งซื้อ<br>▲ เทียบปีก่อน</div><div>มูลค่าสั่งซื้อ<br>▲ เทียบปีก่อน</div><div>% ตรงเวลา</div><div>Fill Rate</div></div></div>
+      <div class="r"><b>แถวบน · “ตอนนี้เป็นอย่างไร”</b> Card ตัวเลขสรุป + KPI ที่เทียบกับเป้าหมาย
+        <div class="r4"><div>คำสั่งซื้อ<br>Card</div><div>มูลค่าสั่งซื้อ<br>Card</div><div>% ตรงเวลา<br>KPI เทียบปีก่อน</div><div>Fill Rate<br>KPI เทียบปีก่อน</div></div></div>
       <div class="r"><b>แถวกลาง · “ทำไมถึงเป็นแบบนั้น”</b> แนวโน้มและเทียบระหว่างคลัง
         <div class="r2"><div>กราฟเส้นรายเดือน 2 ปี</div><div>กราฟแท่งเทียบ 3 คลัง</div></div></div>
       <div class="r"><b>แถวล่าง · “ต้องทำอะไรต่อ”</b> ตารางคำสั่งซื้อที่เกินเป้า</div>
@@ -609,7 +609,7 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
     <div class="dodont" style="margin-top:12px">
       <div class="tile do"><b>✅ ทำ</b><ul>
         <li>KPI สำคัญที่สุดไว้มุมบนซ้าย</li>
-        <li>ใส่ค่าเปรียบเทียบเสมอ: ปีก่อน หรือ เป้าหมาย</li>
+        <li>ตัวเลขที่ต้องบอกว่าดีหรือแย่ ใช้ KPI ที่มีเป้าหมาย (ปีก่อน หรือ เป้าที่ตั้งไว้)</li>
         <li>ใช้สีสื่อความหมายเท่านั้น: แดง = ต้องแก้ และใช้ให้น้อย</li>
         <li>1 หน้า = 1 คำถามธุรกิจ · Slicer อยู่ที่เดียวกันทุกหน้า</li></ul></div>
       <div class="tile dont"><b>❌ ไม่ทำ</b><ul>
@@ -617,7 +617,7 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
         <li>กราฟวงกลมที่มีเกิน 5 ชิ้น</li>
         <li>กราฟ 3 มิติ เงา หรือสีรุ้งที่ไม่มีความหมาย</li>
         <li>แกน Y ของกราฟแท่งไม่เริ่มที่ 0</li>
-        <li>การ์ดตัวเลขลอย ๆ ที่ไม่บอกว่าดีหรือแย่</li></ul></div>
+        <li>ทุกตัวเลขเป็นการ์ดลอย ๆ ไม่มีตัวไหนบอกว่าดีหรือแย่</li></ul></div>
     </div>
   </div>
 
@@ -682,9 +682,9 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
     <p>แดชบอร์ดบอกแค่ว่า “คลัง B แย่ลง” · Drill-down หาว่า <b>แย่ที่ลูกค้ารายไหน เดือนไหน</b> ได้เป็นเบาะแสไปหาต้นตอในคาบ 5</p>
     <div class="note"><b>📖 ศัพท์</b> <b>Hierarchy</b> = คอลัมน์เรียงจากกว้างไปละเอียด เช่น ปี → ไตรมาส → เดือน · <b>Drill-down</b> = กดแท่งเพื่อดูระดับที่ละเอียดกว่าของแท่งนั้น · <b>Drill-up</b> = ย้อนขึ้น</div>
     <div class="grid g3">
-      <div class="tile"><b>⬇ Drill down</b>เปิดโหมดที่มุมวิชวล แล้วคลิกแท่ง = ลงเฉพาะแท่งนั้น</div>
+      <div class="tile"><b>↓ Drill down (Drill mode)</b>เปิดโหมดที่มุมวิชวล แล้วคลิกแท่ง = ลงเฉพาะแท่งนั้น</div>
       <div class="tile"><b>⇊ Go to next level</b>ลงทั้งระดับพร้อมกัน · <b>⤵ Expand all</b> แสดง 2 ระดับคู่กัน</div>
-      <div class="tile"><b>⤴ Drill up</b>ขึ้นระดับ · ถ้าไม่เปิดโหมด ⬇ การคลิกแท่งจะกรองวิชวลอื่นแทน</div>
+      <div class="tile"><b>↑ Drill up</b>ขึ้นระดับ · ถ้าไม่เปิดโหมด ↓ การคลิกแท่งจะกรองวิชวลอื่นแทน</div>
     </div>
   </div>
 
@@ -694,7 +694,7 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
     <p>เลือกลำดับชั้นและตัวชี้วัด แล้ว <b>กดแท่ง</b> เพื่อลงระดับ</p>
     <div class="ctl"><span class="lb">ลำดับชั้น</span><div class="seg" id="drH"></div><span class="lb">ตัวชี้วัด</span><div class="seg" id="drM"></div></div>
     <div class="dash">
-      <div class="crumb"><button id="drUp" disabled>⤴ ขึ้น</button><button id="drAll">⇊ ลงทั้งระดับ</button><span id="drCr"></span></div>
+      <div class="crumb"><button id="drUp" disabled>↑ ขึ้น</button><button id="drAll">⇊ ลงทั้งระดับ</button><span id="drCr"></span></div>
       <h4 id="drT" style="margin:8px 0 4px;font-size:15px"></h4>
       <svg class="sv" id="drSvg" viewBox="0 0 760 300" role="img" aria-label="กราฟแท่ง Drill-down"></svg>
     </div>
@@ -715,7 +715,7 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
         <li>กราฟแท่งแนวนอน · X-axis = % ตรงเวลา · Slicer ปี เลือก 2026 (พิมพ์ 2026 ในช่องซ้าย หรือเปลี่ยนเป็น List)</li>
         <li>ลากฟิลด์ลงช่อง <b>Y-axis</b> ซ้อนกัน 3 ชั้น: คลัง → ชื่อลูกค้า → เลขที่คำสั่งซื้อ (ลากทีละตัวจากช่อง Legend ถ้าฟิลด์ไปอยู่ผิดที่) · กด <b>↑ Drill up</b> จนเหลือระดับ คลัง</li>
         <li>เปิด <b>Drill mode (↓)</b> → กดแท่งคลังที่ต่ำที่สุด → กดแท่งลูกค้าที่ต่ำที่สุด</li>
-        <li>ปิด Drill mode → ทำกราฟแท่งตั้ง · X-axis = Hierarchy เวลา · Y-axis = % ตรงเวลา → กด <b>↑</b> ให้เหลือระดับปี → กดแท่งคลังที่ต่ำที่สุดในกราฟแรก → กด <b>⇊ Next level</b> ลงไตรมาส และเดือน</li>
+        <li>ปิด Drill mode → ทำกราฟแท่งตั้ง · X-axis = Hierarchy เวลา · Y-axis = % ตรงเวลา → กด <b>↑</b> ให้เหลือระดับปี → กดแท่งคลังที่ต่ำที่สุดในกราฟแรก → กด <b>⇊ Go to next level</b> ลงไตรมาส และเดือน</li>
       </ol>
       ตอบ: ลูกค้ารายไหนต่ำที่สุด (ประเภทไหน) · ไตรมาสและเดือนไหนต่ำที่สุด (กี่คำสั่งซื้อ) · จดเบาะแส 2 ข้อ
       <div class="exp"><b>ควรเห็น:</b> 3 แท่ง (A · B · C) → กดแท่งต่ำสุดได้ 4 แท่ง (ลูกค้า) → กดอีกครั้งได้เลขที่คำสั่งซื้อ ครบทุกใบ (ใบที่ส่งช้า = 0%) · กราฟเวลา: ปี 2026 → Q1 · Q2 → เดือน ม.ค.–มิ.ย. · ถ้าเดือนเรียงตามค่าไม่ใช่ตามเวลา: ⋯ → Sort axis → เดือน</div>
@@ -737,11 +737,11 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
     <ol class="qlist">
       <li><b>โมเดล:</b> นำเข้า 5 ตาราง · ตรวจ Relationship แบบ Star Schema · สร้าง DimDate และ Mark as date table<small>เครื่องมือ: Get data · Model view · CALENDAR</small></li>
       <li><b>Measure:</b> จำนวนคำสั่งซื้อ · Fill Rate · มูลค่าสั่งซื้อ · % ตรงเวลา · % ของทั้งหมด · คำสั่งซื้อ ปีก่อน · YoY %<small>เครื่องมือ: DISTINCTCOUNT · DIVIDE · SUMX · CALCULATE · ALL · SAMEPERIODLASTYEAR</small></li>
-      <li><b>แดชบอร์ด 1 หน้า 3 แถว:</b> Card 2 ใบ + KPI 2 ใบ ที่มีเป้าหมายเป็นค่าปีก่อน · กราฟเส้นรายเดือนเทียบปีก่อน · กราฟแท่ง 3 คลัง · ตารางคำสั่งซื้อที่เกิน 24 ชม. · Slicer ปี เดือน และคลัง<small>เครื่องมือ: Card · KPI · Line · Bar · Table · Slicer</small></li>
+      <li><b>แดชบอร์ด 1 หน้า 3 แถว:</b> ควรมี Visual ประเภท Card · KPI · กราฟเส้น · กราฟแท่ง · ตาราง · Slicer · เลือกข้อมูลที่จะแสดงเอง<small>เครื่องมือ: Card · KPI · Line · Bar · Table · Slicer</small></li>
       <li><b>Drill-down:</b> กราฟ % ตรงเวลา แบบ คลัง → ลูกค้า → คำสั่งซื้อ และ Hierarchy ปี → ไตรมาส → เดือน<small>เครื่องมือ: Create hierarchy · Drill down</small></li>
     </ol>
     <div class="exp"><b>ส่ง 2 ไฟล์:</b> <code>BDA_class4_Workshop_รหัสนิสิต.pbix</code> และภาพหน้าจอแดชบอร์ด <code>BDA_class4_Workshop_รหัสนิสิต.png</code></div>
-    <div class="note warn">กรองเดือน 1–6 ทั้งสองปีก่อนเทียบ · ใช้คอลัมน์จาก Dim เป็นแถวและ Slicer · KPI ทุกใบต้องมีเป้าหมาย (Target) เป็นค่าปีก่อน</div>
+    <div class="note warn">ใช้คอลัมน์จาก Dim เป็นแถวและ Slicer · KPI ต้องตั้ง Target เอง · ถ้าเทียบปีต่อปี ให้กรองเดือนให้ตรงกันทั้งสองปี</div>
     <div class="submitwrap"><a class="btn submit" href="https://docs.google.com/forms/d/e/1FAIpQLSfh4K-dD5MvF-Efh1e7rfzO0-FEjGFpJg5dF_7kfdIn2veWkg/viewform" target="_blank" rel="noopener">📤 ส่งงาน Workshop</a></div>
     <div class="next"><button class="btn ghost" data-go="5">← ย้อนกลับ</button><button class="btn" data-go="7">ถัดไป: Project 1 →</button></div>
   </div>
@@ -773,9 +773,17 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
       <li>ลูกค้ารายเดิมและรายใหม่: ลูกค้ารายไหนเสี่ยงไม่พอใจ และเสียค่าปรับเท่าไร</li>
       <li>สินค้าคงคลังกับการส่งไม่ครบ: ต้นทุนเก็บรักษาและยอดขายที่เสียไปเท่าไร</li>
     </ul>
+    <h3>แนวทางทำ Project</h3>
+    <ol class="steps-list">
+      <li><b>ตั้งคำถามหลัก 1 ข้อ</b> จากหัวข้อที่เลือก เช่น “คลังไหนแย่ลง และเพราะอะไร”</li>
+      <li><b>เตรียมข้อมูล</b> รวม 18 ไฟล์ด้วย Power Query แล้วโหลดเข้าโมเดลร่วมกับตาราง Dim</li>
+      <li><b>ดูภาพรวมก่อน</b> สร้าง Measure พื้นฐานและแดชบอร์ด แล้ว Drill-down หาว่าปัญหาอยู่ที่ไหน เมื่อไร</li>
+      <li><b>หาต้นตอ</b> ตั้งสมมติฐาน 2–3 ข้อ แล้วตรวจกับข้อมูลทีละข้อ (คาบ 5)</li>
+      <li><b>สรุป 1 หน้า</b> เกิดอะไรขึ้น → ทำไม → ควรทำอะไร พร้อมตัวเลขเป็นเงินหรือเวลา</li>
+    </ol>
     <h3>แต่ละคาบเติมส่วนไหนของ Project 1</h3>
     <div class="ptl">
-      <div class="tile"><span class="n">คาบ 3–4</span><br>ต่อยอดทักษะแดชบอร์ดจาก Workshop</div>
+      <div class="tile"><span class="n">คาบ 1–3</span><br>Excel · Power Query · โมเดลและ Measure ใน Power BI</div>
       <div class="tile now"><span class="n">คาบ 4 · วันนี้</span><br>ตั้งกลุ่ม เลือกหัวข้อ · Drill-down หาจุดที่ปัญหากระจุก</div>
       <div class="tile"><span class="n">คาบ 5</span><br>หาต้นตอ + รายงาน Diagnostic</div>
       <div class="tile"><span class="n">จันทร์ 11 ม.ค.</span><br>ส่งงาน</div>
