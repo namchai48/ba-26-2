@@ -348,6 +348,10 @@ pre.m .c{color:#8fb3c9;font-style:italic}
 .dash .hdr+.drow{margin-top:0}
 .mini td.r{text-align:right}
 .dash .kc{background:var(--surface);border:1px solid var(--border)}
+.kc .ch{float:right;font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:0 7px}
+.kc.kp .sp{display:block;width:100%;height:30px;margin-top:4px}
+.kc.kp .sp path.a{fill:var(--accent-soft);stroke:none}.kc.kp .sp path.l{fill:none;stroke:var(--accent);stroke-width:1.6}
+.kc .g{font-size:12px;color:var(--muted);margin-top:2px}
 .crumb{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .crumb button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:8px;padding:1px 8px;cursor:pointer}
 .crumb button:disabled{opacity:.45;cursor:default}
@@ -488,7 +492,7 @@ pre.m .c{color:#8fb3c9;font-style:italic}
         <li><b>Matrix:</b> Rows = <code>DimWarehouse[คลัง]</code> · Columns = <code>DimDate[ปี]</code> · Values = จำนวนคำสั่งซื้อ · Fill Rate · มูลค่าสั่งซื้อ</li>
         <li><b>Slicer</b> <code>DimDate[เลขเดือน]</code> = 1–6 (ปี 2568 มีครบ 12 เดือน)</li>
       </ol>
-      ตอบ: คลังไหนคำสั่งซื้อเพิ่มมากที่สุด (%) และคลังไหน Fill Rate ลดมากที่สุด
+      ตอบ: คลังไหนคำสั่งซื้อเพิ่มมากที่สุด (%) (คำนวณมือเอง) และคลังไหน Fill Rate ลดมากที่สุด
       <div class="exp"><b>ควรเห็น:</b> แถวรวม 191 → 241 · ถ้าปี 2568 ได้ 393 แปลว่ายังไม่ได้กรองเดือน</div>
     </div>
   </div>
@@ -528,13 +532,13 @@ pre.m .c{color:#8fb3c9;font-style:italic}
     <div class="note warn"><b>ระวัง:</b> ยึดคอลัมน์ไหน Slicer ของคอลัมน์นั้นจะไม่มีผล · ใช้กับ Measure เป็นหลัก · ตั้งชื่อ Measure ให้บอกเงื่อนไข เช่น “คำสั่งซื้อ คลัง B”</div>
 <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 2 · ยึดค่า (5 นาที)</b>เขียน <code>คำสั่งซื้อ คลัง B = CALCULATE([จำนวนคำสั่งซื้อ], DimWarehouse[คลัง] = "B")</code> → Matrix: Rows = <code>DimWarehouse[คลัง]</code> · Values = จำนวนคำสั่งซื้อ และ คำสั่งซื้อ คลัง B · Slicer ปี = 2026 · ตอบ: ทำไมแถว A และ C ของคอลัมน์ใหม่ไม่ใช่ 74 และ 60
       <div class="exp"><b>ควรเห็น:</b> คอลัมน์ใหม่เป็น <b>107</b> ทุกแถว เพราะ CALCULATE ยึดคลัง B ทับตัวกรองของแถว</div></div>
-    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 3 · ล้างตัวกรอง (10 นาที)</b>เขียน <code>% คำสั่งซื้อของทั้งหมด = DIVIDE([จำนวนคำสั่งซื้อ], CALCULATE([จำนวนคำสั่งซื้อ], ALL(DimWarehouse)))</code> → Matrix คลัง × ปี · ตอบ: คลัง B มีสัดส่วนคำสั่งซื้อกี่ % ในปี 2568 และ 2569</div>
+    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 3 · ล้างตัวกรอง (10 นาที)</b>สร้าง Measure <code>% คำสั่งซื้อของทั้งหมด</code> = จำนวนคำสั่งซื้อของคลังในแถวนั้น ÷ จำนวนคำสั่งซื้อของทุกคลังรวมกัน (ต้องล้างตัวกรองคลังออกก่อนหาร) → แสดงใน Matrix คลัง × ปี · ตอบ: คลัง B มีสัดส่วนคำสั่งซื้อกี่ % ในปี 2568 และ 2569<small class="muted"> · เครื่องมือ: DIVIDE · CALCULATE · ALL</small></div>
     <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 4 · เทียบกับภาพรวม (10 นาที)</b>เขียน <code>ส่วนต่าง Fill Rate จากทุกคลัง</code> = Fill Rate − Fill Rate ของทุกคลัง (CALCULATE + ALL) → Matrix คลัง × <code>DimDate[เดือน]</code> · Slicer ปี = 2026 · Conditional formatting ให้ช่องติดลบเป็นสีแดง · ตอบ: คลังไหนต่ำกว่าภาพรวมทุกเดือน และเดือนไหนห่างที่สุด
       <div class="exp"><b>ควรเห็น:</b> คลัง B ติดลบทุกเดือน ห่างที่สุด <b>มี.ค. −3.8</b> และ เม.ย. −3.4 (ช่วงแคมเปญ) · เก็บเป็นเบาะแสไว้ดูต่อใน Drill-down</div></div>
     <h3>ประยุกต์: ใช้หลายคำสั่งรวมกัน</h3>
-    <p class="muted">1 คำสั่งซื้อมีหลายบรรทัด จึงต้องตัดสิน “ตรงเวลา” ทีละคำสั่งซื้อด้วย <code>VALUES</code> + <code>FILTER</code> + <code>CALCULATE</code></p>
+    <p class="muted">1 คำสั่งซื้อมีหลายบรรทัด จึงต้องตัดสิน “ตรงเวลา” ทีละคำสั่งซื้อด้วย <code>VALUES</code> + <code>FILTER</code> + <code>CALCULATE</code> · <code>+ 0</code> ท้ายสูตร = ให้ค่า 0 แทนค่าว่าง ไม่งั้นคำสั่งซื้อที่ส่งช้าจะหายไปจากกราฟตอน Drill-down</p>
     <pre class="m">คำสั่งซื้อตรงเวลา = <span class="k">COUNTROWS</span>( <span class="k">FILTER</span>( <span class="k">VALUES</span>(FactOrderLine[เลขที่คำสั่งซื้อ]),
-                     <span class="k">CALCULATE</span>( <span class="k">MAX</span>(FactOrderLine[ชั่วโมงดำเนินการ]) ) &lt;= 24 ) )
+                     <span class="k">CALCULATE</span>( <span class="k">MAX</span>(FactOrderLine[ชั่วโมงดำเนินการ]) ) &lt;= 24 ) ) <span class="k">+ 0</span>
 % ตรงเวลา       = <span class="k">DIVIDE</span>( [คำสั่งซื้อตรงเวลา], [จำนวนคำสั่งซื้อ] )</pre>
     <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 5 (15 นาที)</b>เขียน 2 Measure ตามโค้ดด้านบน → Matrix คลัง × <code>DimDate[เดือน]</code> · Slicer ปี = 2026 · Conditional formatting ให้ช่องที่ต่ำเป็นสีแดง · ตอบ: เดือนไหนคลังไหน % ตรงเวลาต่ำที่สุด</div>
     <div class="next"><button class="btn ghost" data-go="0">← ย้อนกลับ</button><button class="btn" data-go="2">ถัดไป: Time Intelligence →</button></div>
@@ -547,7 +551,8 @@ pre.m .c{color:#8fb3c9;font-style:italic}
     <div class="kicker">เทียบเวลา</div>
     <h2>📅 Time Intelligence: ปีนี้ต่างจากปีก่อนแค่ไหน</h2>
     <p>ฟังก์ชันสำเร็จรูปของ DAX ใช้ได้เมื่อมี DimDate ที่ Mark as date table · เขียนต่อกันเป็นชั้น</p>
-<pre class="m">จำนวนคำสั่งซื้อ     = <span class="k">DISTINCTCOUNT</span>( FactOrderLine[เลขที่คำสั่งซื้อ] )
+<pre class="m"><span class="c">-- ถ้ายังไม่มี Measure นี้ (เคยสร้างไว้แล้วในคาบ 3) ให้สร้างก่อน</span>
+จำนวนคำสั่งซื้อ     = <span class="k">DISTINCTCOUNT</span>( FactOrderLine[เลขที่คำสั่งซื้อ] )
 คำสั่งซื้อ YTD       = <span class="k">TOTALYTD</span>( [จำนวนคำสั่งซื้อ], DimDate[Date] )
 คำสั่งซื้อ ปีก่อน     = <span class="k">CALCULATE</span>( [จำนวนคำสั่งซื้อ], <span class="k">SAMEPERIODLASTYEAR</span>( DimDate[Date] ) )
 YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั่งซื้อ] - [คำสั่งซื้อ ปีก่อน], [คำสั่งซื้อ ปีก่อน] )
@@ -636,7 +641,7 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
       <div class="pan"><h4 id="dTT">คำสั่งซื้อที่เกินเป้า 24 ชม.</h4><div class="tbl"><table class="mini" id="dT"></table></div></div>
     </div>
     <div class="note">แดชบอร์ดบอกว่า <b>คลัง B ตรงเวลาแย่ลง</b> (เกิดอะไรขึ้น) · ส่วนที่ 2 ใช้ Drill-down หาว่าแย่ที่ลูกค้ารายไหน เดือนไหน</div>
-    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 7 (30 นาที)</b>สร้างแดชบอร์ด 1 หน้า 3 แถว: การ์ด 4 ใบที่มีค่าเปรียบเทียบ · กราฟเส้นรายเดือน Legend = ปี · กราฟแท่งเทียบ 3 คลัง · ตารางคำสั่งซื้อที่เกิน 24 ชม. · Slicer ปีและคลัง (จาก Dim) → บันทึก .pbix และ Export ภาพ</div>
+    <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 7 (30 นาที)</b>สร้างแดชบอร์ด 1 หน้า 3 แถว: แถวบน: Card ธรรมดา 2 ใบ (คำสั่งซื้อ · มูลค่าสั่งซื้อ) + วิชวล KPI 2 ใบ (% ตรงเวลา · Fill Rate) ที่มีเป้าหมายเป็นค่าปีก่อน · กราฟเส้นรายเดือน Legend = ปี · กราฟแท่งเทียบ 3 คลัง · ตารางคำสั่งซื้อที่เกิน 24 ชม. · Slicer ปีและคลัง (จาก Dim) → บันทึก .pbix และ Export ภาพ<div class="muted" style="font-size:14px;margin-top:4px">วิชวล KPI: Value = Measure ของปีนี้ · Trend axis = <code>DimDate[เดือน]</code> · Target = Measure ปีก่อน (สร้างด้วย SAMEPERIODLASTYEAR แบบข้อ 6)</div></div>
     <div class="next"><button class="btn ghost" data-go="2">← ย้อนกลับ</button><button class="btn" data-go="4">ถัดไป: เคสคลัง B →</button></div>
   </div>
 </section>
@@ -700,18 +705,20 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
     <div class="kicker">ใน Power BI Desktop</div>
     <h2>🛠️ สร้าง Hierarchy</h2>
     <div class="grid g2">
-      <div class="tile"><b>เวลา: ปี → ไตรมาส → เดือน</b>คลิกขวา <code>DimDate[ปี]</code> → <b>Create hierarchy</b> → เพิ่ม ไตรมาส และ เดือน (Add to hierarchy) → ลากไปที่แกน X</div>
-      <div class="tile"><b>ข้ามตาราง: คลัง → ลูกค้า → คำสั่งซื้อ</b>Hierarchy อยู่ได้ในตารางเดียว แต่ลากหลายคอลัมน์ซ้อนกันในช่อง Y-axis ได้ ผลเหมือนกัน</div>
+      <div class="tile"><b>เวลา: ปี → ไตรมาส → เดือน</b>ถ้า DimDate มี <b>ปี Hierarchy</b> อยู่แล้ว ใช้ได้เลย · ถ้ายังไม่มี คลิกขวา <code>DimDate[ปี]</code> → <b>Create hierarchy</b> → คลิกขวา ไตรมาส / เดือน → <b>Add to hierarchy</b> · ในกราฟ <b>ติ๊กที่ชื่อ Hierarchy</b> (ไม่ต้องติ๊กทีละคอลัมน์)</div>
+      <div class="tile"><b>ข้ามตาราง: คลัง → ลูกค้า → คำสั่งซื้อ</b>Hierarchy อยู่ได้ในตารางเดียว จึงลากคอลัมน์ 3 ตัวมาซ้อนกันในช่อง <b>Y-axis</b> แทน · ใช้ <code>DimWarehouse[คลัง]</code> (FactOrderLine ก็มีคอลัมน์ คลัง ห้ามใช้)</div>
     </div>
     <div class="note warn">Drill-down บอก <b>ที่ไหน เมื่อไร</b> ไม่ได้บอก <b>เพราะอะไร</b> · เดือนที่มีคำสั่งซื้อน้อย % จะเหวี่ยงแรง ดูจำนวนคำสั่งซื้อคู่กันเสมอ</div>
     <div class="doit"><b class="h">🖐️ ลงมือ: โจทย์ข้อ 8 (15 นาที)</b>
       <ol class="steps-list">
-        <li>สร้าง Hierarchy ปี → ไตรมาส → เดือน ใน DimDate</li>
-        <li>กราฟแท่ง % ตรงเวลา (Slicer ปี = 2026) · Y-axis ซ้อน คลัง → ชื่อลูกค้า → เลขที่คำสั่งซื้อ · Drill down ที่คลังที่ต่ำที่สุด</li>
-        <li>กราฟ % ตรงเวลาของคลังนั้นตาม Hierarchy เวลา</li>
+        <li>เตรียม Hierarchy ปี → ไตรมาส → เดือน ใน DimDate (ถ้ายังไม่มี)</li>
+        <li>กราฟแท่งแนวนอน · X-axis = % ตรงเวลา · Slicer ปี เลือก 2026 (พิมพ์ 2026 ในช่องซ้าย หรือเปลี่ยนเป็น List)</li>
+        <li>ลากฟิลด์ลงช่อง <b>Y-axis</b> ซ้อนกัน 3 ชั้น: คลัง → ชื่อลูกค้า → เลขที่คำสั่งซื้อ (ลากทีละตัวจากช่อง Legend ถ้าฟิลด์ไปอยู่ผิดที่) · กด <b>↑ Drill up</b> จนเหลือระดับ คลัง</li>
+        <li>เปิด <b>Drill mode (↓)</b> → กดแท่งคลังที่ต่ำที่สุด → กดแท่งลูกค้าที่ต่ำที่สุด</li>
+        <li>ปิด Drill mode → ทำกราฟแท่งตั้ง · X-axis = Hierarchy เวลา · Y-axis = % ตรงเวลา → กด <b>↑</b> ให้เหลือระดับปี → กดแท่งคลังที่ต่ำที่สุดในกราฟแรก → กด <b>⇊ Next level</b> ลงไตรมาส และเดือน</li>
       </ol>
       ตอบ: ลูกค้ารายไหนต่ำที่สุด (ประเภทไหน) · ไตรมาสและเดือนไหนต่ำที่สุด (กี่คำสั่งซื้อ) · จดเบาะแส 2 ข้อ
-      <div class="exp"><b>ควรเห็น:</b> 3 แท่ง → กดแท่งต่ำสุดได้ 4 แท่ง (ลูกค้า) · Q1 · Q2 → กดลงได้ 3 เดือนต่อไตรมาส</div>
+      <div class="exp"><b>ควรเห็น:</b> 3 แท่ง (A · B · C) → กดแท่งต่ำสุดได้ 4 แท่ง (ลูกค้า) → กดอีกครั้งได้เลขที่คำสั่งซื้อ ครบทุกใบ (ใบที่ส่งช้า = 0%) · กราฟเวลา: ปี 2026 → Q1 · Q2 → เดือน ม.ค.–มิ.ย. · ถ้าเดือนเรียงตามค่าไม่ใช่ตามเวลา: ⋯ → Sort axis → เดือน</div>
     </div>
     <div class="next"><button class="btn ghost" data-go="4">← ย้อนกลับ</button><button class="btn" data-go="6">ถัดไป: Workshop →</button></div>
   </div>
@@ -730,11 +737,11 @@ YoY %              = <span class="k">DIVIDE</span>( [จำนวนคำสั
     <ol class="qlist">
       <li><b>โมเดล:</b> นำเข้า 5 ตาราง · ตรวจ Relationship แบบ Star Schema · สร้าง DimDate และ Mark as date table<small>เครื่องมือ: Get data · Model view · CALENDAR</small></li>
       <li><b>Measure:</b> จำนวนคำสั่งซื้อ · Fill Rate · มูลค่าสั่งซื้อ · % ตรงเวลา · % ของทั้งหมด · คำสั่งซื้อ ปีก่อน · YoY %<small>เครื่องมือ: DISTINCTCOUNT · DIVIDE · SUMX · CALCULATE · ALL · SAMEPERIODLASTYEAR</small></li>
-      <li><b>แดชบอร์ด 1 หน้า 3 แถว:</b> การ์ด 4 ใบมีค่าเปรียบเทียบ · กราฟเส้นรายเดือนเทียบปีก่อน · กราฟแท่ง 3 คลัง · ตารางคำสั่งซื้อที่เกิน 24 ชม. · Slicer ปี เดือน และคลัง<small>เครื่องมือ: Card · Line · Bar · Table · Slicer</small></li>
+      <li><b>แดชบอร์ด 1 หน้า 3 แถว:</b> Card 2 ใบ + KPI 2 ใบ ที่มีเป้าหมายเป็นค่าปีก่อน · กราฟเส้นรายเดือนเทียบปีก่อน · กราฟแท่ง 3 คลัง · ตารางคำสั่งซื้อที่เกิน 24 ชม. · Slicer ปี เดือน และคลัง<small>เครื่องมือ: Card · KPI · Line · Bar · Table · Slicer</small></li>
       <li><b>Drill-down:</b> กราฟ % ตรงเวลา แบบ คลัง → ลูกค้า → คำสั่งซื้อ และ Hierarchy ปี → ไตรมาส → เดือน<small>เครื่องมือ: Create hierarchy · Drill down</small></li>
     </ol>
     <div class="exp"><b>ส่ง 2 ไฟล์:</b> <code>BDA_class4_Workshop_รหัสนิสิต.pbix</code> และภาพหน้าจอแดชบอร์ด <code>BDA_class4_Workshop_รหัสนิสิต.png</code></div>
-    <div class="note warn">กรองเดือน 1–6 ทั้งสองปีก่อนเทียบ · ใช้คอลัมน์จาก Dim เป็นแถวและ Slicer · การ์ดทุกใบต้องบอกว่าดีขึ้นหรือแย่ลง</div>
+    <div class="note warn">กรองเดือน 1–6 ทั้งสองปีก่อนเทียบ · ใช้คอลัมน์จาก Dim เป็นแถวและ Slicer · KPI ทุกใบต้องมีเป้าหมาย (Target) เป็นค่าปีก่อน</div>
     <div class="submitwrap"><a class="btn submit" href="https://docs.google.com/forms/d/e/1FAIpQLSfh4K-dD5MvF-Efh1e7rfzO0-FEjGFpJg5dF_7kfdIn2veWkg/viewform" target="_blank" rel="noopener">📤 ส่งงาน Workshop</a></div>
     <div class="next"><button class="btn ghost" data-go="5">← ย้อนกลับ</button><button class="btn" data-go="7">ถัดไป: Project 1 →</button></div>
   </div>
@@ -1018,16 +1025,20 @@ drawVq();
 /* ---------- live dashboard ---------- */
 let D={y:2026,w:null,lm:'n',bm:'ot',lvl:0,pw:null,pc:null};
 const BMS={ot:['% ตรงเวลา','ot',true],ct:['Cycle Time เฉลี่ย (ชม.)','ct',false],n:['จำนวนคำสั่งซื้อ','n',false],fill:['Fill Rate','fill',true]};
-function kcard(t,v,cmp,cls){return `<div class="kc"><div class="t">${t}</div><div class="v">${v}</div><div class="d ${cls}">${cmp}</div></div>`;}
+function kcard(t,v){return `<div class="kc"><div class="t">${t}</div><div class="v">${v}</div></div>`;}
+function spark(ser){const pts=ser.map((v,i)=>[i,v]).filter(p=>p[1]!=null);if(pts.length<2)return '';const lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1])),r=(hi-lo)||1;const X=i=>i/(ser.length-1)*100,Y=v=>28-(v-lo)/r*24;const l=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');return `<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${l} L${X(pts[pts.length-1][0]).toFixed(1)} 30 L${X(pts[0][0]).toFixed(1)} 30Z"/><path class="l" d="${l}"/></svg>`;}
+function kpicard(t,v,goal,cmp,cls,ser){return `<div class="kc kp"><div class="t">${t}<span class="ch">KPI</span></div><div class="v">${v}</div>${spark(ser)}<div class="g d ${cls}">เป้าหมาย (ปีก่อน): ${goal}</div></div>`;}
 function drawD(){
   const y=D.y, py=y-1, w=D.w, a=sel({y,w}), b=sel({y:py,w});
   const n=a.length, n0=b.length, v=M.v.f(a), v0=M.v.f(b), ot=M.ot.f(a), ot0=M.ot.f(b), fl=M.fill.f(a), fl0=M.fill.f(b);
   const has0=b.length>0;
   const dd=(x,x0,isP,goodUp=true)=>{if(!has0||x0==null)return ['ไม่มีข้อมูลปีก่อน','neu']; const d=isP?x-x0:(x-x0)/x0; const up=d>=0; return [(up?'▲ ':'▼ ')+(isP?nf(Math.abs(d*100),1)+' จุด':nf(Math.abs(d*100),1)+'%')+' เทียบปีก่อน', (up===goodUp)?'up':'dn'];};
   const c1=dd(n,n0,false), c2=dd(v,v0,false), c3=dd(ot,ot0,true), c4=dd(fl,fl0,true);
-  $('dK').innerHTML=kcard('คำสั่งซื้อ',nf(n),c1[0],c1[1]==='up'?'neu':'neu')+
-    kcard('มูลค่าสั่งซื้อ (ล้านบาท)',nf(v/1e6,2),c2[0],'neu')+
-    kcard('% ตรงเวลา',pct(ot),c3[0],c3[1])+kcard('Fill Rate',pct(fl),c4[0],c4[1]);
+  const serOt=MON.map((_,i)=>M.ot.f(sel({y,w,m:i+1}))), serFl=MON.map((_,i)=>M.fill.f(sel({y,w,m:i+1})));
+  const g0=(x0)=>(has0&&x0!=null)?pct(x0):'ไม่มี';
+  $('dK').innerHTML=kcard('คำสั่งซื้อ <span class="ch">Card</span>',nf(n))+
+    kcard('มูลค่าสั่งซื้อ (ล้านบาท) <span class="ch">Card</span>',nf(v/1e6,2))+
+    kpicard('% ตรงเวลา',pct(ot),g0(ot0),c3[0],c3[1],serOt)+kpicard('Fill Rate',pct(fl),g0(fl0),c4[0],c4[1],serFl);
   // title as conclusion
   const worst=[0,1,2].map(i=>[i,M.ot.f(sel({y,w:i}))]).sort((p,q)=>p[1]-q[1])[0];
   $('dTitle').textContent=w==null?`ครึ่งปีแรก ${BE(y)}: คลัง ${WH[worst[0]]} ส่งตรงเวลาเพียง ${pct(worst[1],0)}`:`คลัง ${WH[w]} ครึ่งปีแรก ${BE(y)}: ตรงเวลา ${pct(ot,0)} · Fill Rate ${pct(fl)}`;
