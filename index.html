@@ -254,6 +254,14 @@ const SESSIONS = [
            // ชีตคำตอบ "ส่งแบบฝึกหัดครั้งที่ 4 (Responses)" แชร์แบบทุกคนที่มีลิงก์ดูได้ · ดึงเฉพาะคอลัมน์ A (เวลา) และ B (รหัส + ชื่อ)
            csv:"https://docs.google.com/spreadsheets/d/1C2N24dBFo4xfQ2SVfXI1odQyYeqODKplI2cJ2VYwVOQ/gviz/tq?tqx=out:csv&gid=1871745060&tq=select%20A%2CB",
            deadline:"" } },
+  { no:5, icon:"🧭", title:"หาต้นตอปัญหา (RCA) & Data Storytelling",
+    topics:"Hypothesis Tree · Pareto · Waterfall · Scatter & ค่า r · Fishbone · 5 Whys · ตีเป็นเงิน · ตอบ 7 คำถาม",
+    url:"class5",
+    work:{ name:"Workshop ตอบ 7 คำถาม (.pdf 1 หน้า)",
+           form:"https://docs.google.com/forms/d/e/1FAIpQLSctWCIXyN-isfFcXyb_wQRhPzlNNbdzHiY2dj7SL2EzrpV3WQ/viewform",
+           // ยังไม่มีชีตคำตอบ: สร้างชีตจากฟอร์ม แชร์แบบทุกคนที่มีลิงก์ดูได้ แล้วใส่ลิงก์แบบเดียวกับครั้งที่ 4
+           csv:"",
+           deadline:"" } },
 ];
 
 const PLAN = [
@@ -266,7 +274,7 @@ const PLAN = [
   { no:4,  short:"แดชบอร์ด & Drill-down", title:"Power BI (ต่อ): CALCULATE · Time Intelligence · แดชบอร์ด · Drill-down",
     oc:"ใช้ Filter Context / CALCULATE / Time Intelligence ทำแดชบอร์ด KPI 3 แถว Drill-down หาว่าคลัง B แย่ที่ลูกค้ารายไหน เดือนไหน และเริ่ม Project 1" },
   { no:5,  short:"หาต้นตอปัญหา & Storytelling", title:"Diagnostic: หาต้นตอปัญหา (Root Cause Analysis) และ Data Storytelling",
-    oc:"ระวัง Correlation และ Simpson’s Paradox แล้วใช้ Hypothesis Tree, Pareto, Waterfall, Fishbone และ 5 Whys หาต้นตอ และเขียนรายงานที่ตีมูลค่าเป็นเงิน" },
+    oc:"แตกปัญหาด้วย Hypothesis Tree วิเคราะห์ด้วย Pareto, Waterfall, Scatter plot และค่า r (Correlation ≠ Causation) หาต้นตอด้วย Fishbone และ 5 Whys ตีผลกระทบเป็นเงิน และสรุปด้วยการตอบ 7 คำถาม" },
   { no:6,  short:"SQL", title:"SQL: ถามคำถามกับฐานข้อมูลคลังสินค้า",
     oc:"เขียน SELECT / WHERE / GROUP BY / HAVING และ JOIN หลายตารางจาก warehouse_db" },
   { no:7,  short:"Project 1 + ทบทวนกลางภาค", title:"นำเสนอ Project 1 (15 ม.ค. 2570) และทบทวนก่อนสอบกลางภาค",
